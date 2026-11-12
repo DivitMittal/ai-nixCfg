@@ -9,14 +9,10 @@
   apiKeyEnv = "CLIPROXY_API_KEY";
   keyFile = cfg.clientApiKeyFile;
   ## With a runtime key file nothing secret is rendered: Pi runs `!command`
-  ## values, Hermes expands ${VAR} from the shell-exported key.
+  ## values, ZeroClaw aliases the shell variable at launch.
   piApiKey =
     if keyFile != null
     then "!cat ${lib.escapeShellArg keyFile}"
-    else cfg.clientApiKey;
-  hermesApiKey =
-    if keyFile != null
-    then "\${${apiKeyEnv}}"
     else cfg.clientApiKey;
   defaultModel = "gpt-5.6-sol";
 
@@ -52,12 +48,16 @@ in {
         };
       };
 
-      ## Hermes' custom provider takes no key env name, so expand it here.
-      programs.hermes-agent.settings.model = {
-        provider = "custom";
-        base_url = "${baseUrl}/v1";
-        api_key = hermesApiKey;
-        default = defaultModel;
+      programs.zeroclaw = {
+        environmentAliases.ZEROCLAW_providers__models__custom__cliproxy__api_key = apiKeyEnv;
+        settings = {
+          providers.models.custom.cliproxy = {
+            uri = "${baseUrl}/v1";
+            model = defaultModel;
+            native_tools = true;
+          };
+          agents.assistant.model_provider = "custom.cliproxy";
+        };
       };
     })
 

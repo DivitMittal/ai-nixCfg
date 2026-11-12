@@ -218,7 +218,7 @@ in {
         Plain `claude` and its settings are left untouched'';
       openai = mkEnableOption ''
         exporting the proxy key as `CLIPROXY_API_KEY` for harnesses that define
-        their own `cliproxy` provider (jcode, Pi, Hermes, ...). No
+        their own `cliproxy` provider (jcode, Pi, ZeroClaw, ...). No
         `OPENAI_*` variables are set, so default backends stay intact'';
       codex = mkEnableOption ''
         a `cliproxy` model provider and `proxy` profile in Codex's config.
