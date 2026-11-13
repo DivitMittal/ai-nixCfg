@@ -525,6 +525,43 @@
           ibmBobFile = false;
         };
       };
+      testZeroClawOptIn = {
+        expr = (composed {}).home.file ? ".zeroclaw/config.toml";
+        expected = false;
+      };
+      testZeroClawProfile = let
+        cfg = composed {
+          programs.zeroclaw.enable = true;
+          programs.cliproxyapi.clients.openai = lib.mkForce true;
+          programs.cliproxyapi.remote.apiKeyFile = lib.mkForce "/run/secrets/test-key";
+        };
+        inherit (cfg.programs.zeroclaw) settings environmentAliases;
+      in {
+        expr = {
+          files = lib.all (path: builtins.hasAttr ".zeroclaw/${path}" cfg.home.file) [
+            "config.toml"
+            "agents/assistant/workspace/SOUL.md"
+            "agents/assistant/workspace/USER.md"
+          ];
+          risk = settings.risk_profiles.${settings.agents.assistant.risk_profile}.level;
+          provider = settings.agents.assistant.model_provider;
+          inlineKey = settings.providers.models.custom.cliproxy ? api_key;
+          key = environmentAliases.ZEROCLAW_providers__models__custom__cliproxy__api_key;
+          grants = settings.agents.assistant.mcp_bundles;
+          servers = settings.mcp_bundles.research.servers;
+          transports = map (server: server.transport) settings.mcp.servers;
+        };
+        expected = {
+          files = true;
+          risk = "supervised";
+          provider = "custom.cliproxy";
+          inlineKey = false;
+          key = "CLIPROXY_API_KEY";
+          grants = ["research"];
+          servers = ["deepwiki" "exa" "octocode"];
+          transports = ["http" "stdio" "stdio"];
+        };
+      };
       testN8nServiceIsLinuxOnly = {
         expr =
           failedAssertions m.n8n {
