@@ -744,8 +744,6 @@ Home Manager writes `programs.zeroclaw.settings` to `$XDG_CONFIG_HOME/zeroclaw/c
 
 The profile configures DeepWiki, Octocode and Exa MCP servers. When `programs.cliproxyapi.clients.openai` is enabled, the wrapper passes `CLIPROXY_API_KEY` to the custom provider at runtime. Otherwise configure a model provider in `programs.zeroclaw.settings`.
 
-Back up Hermes before switching. Copy any personal memories and skills separately, and recreate scheduled jobs. ZeroClaw does not import Hermes session history. The Hermes HUD is retired. No existing Hermes data is deleted.
-
 ### Updating Sources
 
 ```sh
