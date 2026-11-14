@@ -57,7 +57,7 @@ Pre-configured in `flake.nix` (`nixConfig.extra-substituters`):
 
 ### Supported Systems
 
-Pulled from `nix-systems/default` — Linux (`x86_64`, `aarch64`) + macOS (`x86_64`, `aarch64`). Note: OpenClaw and Hermes Agent bundles are **aarch64-darwin only**; other tools work cross-platform.
+Pulled from `nix-systems/default` — Linux (`x86_64`, `aarch64`) + macOS (`x86_64`, `aarch64`). Note: The OpenClaw bundle is **aarch64-darwin only**; other tools work cross-platform.
 
 ______________________________________________________________________
 
@@ -109,7 +109,6 @@ graph LR
     Cfg[Cfg module] --> Setup[config/setup.nix]
     Setup --> IT[import-tree ./home]
     Setup --> UON[nix-openclaw<br/>homeManagerModules.openclaw]
-    Setup --> UHA[hermes-agent-hm<br/>homeManagerModules.default]
     Setup --> UK[kolu<br/>homeManagerModules.default]
     Setup --> UP[pi-nix<br/>homeManagerModules.default]
     Setup --> MH[homeManagerModules.default<br/>all of modules/home]
@@ -619,7 +618,7 @@ its own login when T3 is down. Clients are opt-in under
 
 | Option | Effect | Default here |
 |--------|--------|--------------|
-| `clients.openai` | exports the key as `CLIPROXY_API_KEY` for harnesses with a named `cliproxy` provider (jcode, Pi, pi-rust, zerostack, Hermes) | on |
+| `clients.openai` | exports the key as `CLIPROXY_API_KEY` for harnesses with a named `cliproxy` provider (jcode, Pi, pi-rust, zerostack, ZeroClaw) | on |
 | `clients.claudeCode` | installs `claude-proxy`, a wrapper that runs Claude Code against the proxy; plain `claude` uses your subscription | on |
 | `clients.codex` | adds a `cliproxy` model provider and `proxy` profile; use `codex -p proxy` | on |
 
@@ -694,6 +693,7 @@ graph TD
 | Package | Description | Source |
 |---------|-------------|--------|
 | `aven` | Local-first task manager for people and coding agents (prebuilt) | `pkgs/custom/aven/package.nix` (nvfetcher) |
+| `zeroclaw-bin` | ZeroClaw agent runtime (prebuilt, Linux and macOS) | `pkgs/custom/zeroclaw/package.nix` |
 | `wacli` | WhatsApp CLI with local sync and search (prebuilt) | `pkgs/custom/wacli/package.nix` (nvfetcher) |
 | `discrawl` | Discord CLI with local SQLite archive (prebuilt) | `pkgs/custom/discrawl/package.nix` (nvfetcher) |
 | `spotify-library-mcp` | Spotify playlist curation MCP server and CLI (Node) | `pkgs/custom/spotify-library-mcp/package.nix` (nvfetcher) |
@@ -734,8 +734,15 @@ graph TD
 | `claude-code` | Claude Code CLI |
 | `ccstatusline` | Claude Code status line |
 | `ccusage` | Claude Code usage tracker |
-| `hermes-agent` | Hermes Agent (Python) |
 | `openclaw`, `summarize`, `gogcli` | (aarch64-darwin only) |
+
+### ZeroClaw
+
+ZeroClaw 0.9.1 is disabled by default. Set `programs.zeroclaw.enable = true;` in Home Manager to install it without starting a daemon.
+
+Home Manager writes `programs.zeroclaw.settings` to `~/.zeroclaw/config.toml` and places documents in `~/.zeroclaw/agents/assistant/workspace/`. The profile configures DeepWiki, Octocode and Exa MCP servers. When `programs.cliproxyapi.clients.openai` is enabled, the wrapper passes `CLIPROXY_API_KEY` to the custom provider at runtime. Otherwise configure a model provider in `programs.zeroclaw.settings`.
+
+Back up Hermes before switching. Copy any personal memories and skills separately, and recreate scheduled jobs. ZeroClaw does not import Hermes session history. The Hermes HUD is retired. No existing Hermes data is deleted.
 
 ### Updating Sources
 
@@ -878,8 +885,8 @@ ______________________________________________________________________
 │       │   ├── antigravity-cli/# Antigravity CLI settings + global skills
 │       │   ├── pi/             # Pi coding agent, pi-rust, pi-durable + 14 extensions
 │       │   └── misc.nix        # Misc CLI tools (happy-coder, zai, mmx-cli, zoetrope)
-│       ├── persistent/         # Persistent (always-on) harnesses
-│       │   ├── hermes-agent/   # Hermes Agent setup
+│       ├── persistent/         # Persistent agents
+│       │   ├── zeroclaw/       # ZeroClaw setup (opt-in)
 │       │   └── openclaw/       # OpenClaw setup (aarch64-darwin)
 │       ├── cli/                # LLM CLI tools
 │       │   ├── fabric.nix      # Pattern-based AI workflows
