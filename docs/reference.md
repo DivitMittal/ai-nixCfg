@@ -740,7 +740,9 @@ graph TD
 
 ZeroClaw 0.9.1 is disabled by default. Set `programs.zeroclaw.enable = true;` in Home Manager to install it without starting a daemon.
 
-Home Manager writes `programs.zeroclaw.settings` to `~/.zeroclaw/config.toml` and places documents in `~/.zeroclaw/agents/assistant/workspace/`. The profile configures DeepWiki, Octocode and Exa MCP servers. When `programs.cliproxyapi.clients.openai` is enabled, the wrapper passes `CLIPROXY_API_KEY` to the custom provider at runtime. Otherwise configure a model provider in `programs.zeroclaw.settings`.
+Home Manager writes `programs.zeroclaw.settings` to `$XDG_CONFIG_HOME/zeroclaw/config.toml`. The wrapper sets `ZEROCLAW_CONFIG_DIR` to `$XDG_STATE_HOME/zeroclaw` (normally `~/.local/state/zeroclaw`). This directory contains a link to the same generated TOML, plus mutable memory, sessions and `agents/assistant/workspace/`. Existing `~/.zeroclaw` data is not moved automatically.
+
+The profile configures DeepWiki, Octocode and Exa MCP servers. When `programs.cliproxyapi.clients.openai` is enabled, the wrapper passes `CLIPROXY_API_KEY` to the custom provider at runtime. Otherwise configure a model provider in `programs.zeroclaw.settings`.
 
 Back up Hermes before switching. Copy any personal memories and skills separately, and recreate scheduled jobs. ZeroClaw does not import Hermes session history. The Hermes HUD is retired. No existing Hermes data is deleted.
 

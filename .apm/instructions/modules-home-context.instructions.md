@@ -14,7 +14,7 @@ Reusable home-manager modules: claude-code, codex, crush, zeroclaw, openclaw. Ea
 | Claude Code module | modules/home/claude-code.nix | output-styles (attrsOf strings → ~/.claude/output-styles/*) |
 | Codex module | modules/home/codex.nix | Emits XDG markdown files (prompts/skills) via xdg.configFile |
 | Crush module | modules/home/crush.nix | lspServerType, mcpServerType, permissionsType; JSON generation |
-| ZeroClaw module | modules/home/zeroclaw.nix | `programs.zeroclaw.settings` → `~/.zeroclaw/config.toml` |
+| ZeroClaw module | modules/home/zeroclaw.nix | `programs.zeroclaw.settings` → `$XDG_CONFIG_HOME/zeroclaw/config.toml` |
 | OpenClaw extension | modules/home/openclaw.nix | Extension for nix-openclaw upstream; extraBootstrapFiles → workspace dir |
 | Auto-import wiring | modules/home/default.nix | import-tree ./home auto-imports all .nix files |
 

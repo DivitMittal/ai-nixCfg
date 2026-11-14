@@ -7,19 +7,18 @@
   inherit (lib) mkIf mkOption types;
   cfg = config.programs.zeroclaw;
   toml = pkgs.formats.toml {};
-  package =
-    if cfg.environmentAliases == {}
-    then cfg.package
-    else
-      pkgs.writeShellScriptBin "zeroclaw" ''
-        ${lib.concatStringsSep "\n" (lib.mapAttrsToList (target: source: ''
-            if [[ -n "''${${source}:-}" ]]; then
-              export ${target}="''${${source}}"
-            fi
-          '')
-          cfg.environmentAliases)}
-        exec ${lib.getExe cfg.package} "$@"
-      '';
+  stateDir = "${config.xdg.stateHome}/zeroclaw";
+  configFile = toml.generate "zeroclaw-config.toml" ({schema_version = 4;} // cfg.settings);
+  package = pkgs.writeShellScriptBin "zeroclaw" ''
+    export ZEROCLAW_CONFIG_DIR=${lib.escapeShellArg stateDir}
+    ${lib.concatStringsSep "\n" (lib.mapAttrsToList (target: source: ''
+        if [[ -n "''${${source}:-}" ]]; then
+          export ${target}="''${${source}}"
+        fi
+      '')
+      cfg.environmentAliases)}
+    exec ${lib.getExe cfg.package} "$@"
+  '';
   variable = types.strMatching "[A-Za-z_][A-Za-z0-9_]*";
 in {
   options.programs.zeroclaw = {
@@ -52,10 +51,13 @@ in {
       }
     ];
     home.packages = [package];
+    # The runtime expects config.toml beside its mutable data. Expose the
+    # same immutable file in both locations, without linking a whole directory.
+    xdg.configFile."zeroclaw/config.toml" = mkIf (cfg.settings != {}) {source = configFile;};
     home.file =
-      lib.mapAttrs' (name: text: lib.nameValuePair ".zeroclaw/agents/assistant/workspace/${name}" {inherit text;}) cfg.documents
+      lib.mapAttrs' (name: text: lib.nameValuePair "${stateDir}/agents/assistant/workspace/${name}" {inherit text;}) cfg.documents
       // lib.optionalAttrs (cfg.settings != {}) {
-        ".zeroclaw/config.toml".source = toml.generate "zeroclaw-config.toml" ({schema_version = 4;} // cfg.settings);
+        "${stateDir}/config.toml".source = configFile;
       };
   };
 }

@@ -526,11 +526,12 @@
         };
       };
       testZeroClawOptIn = {
-        expr = (composed {}).home.file ? ".zeroclaw/config.toml";
+        expr = (composed {}).xdg.configFile ? "zeroclaw/config.toml";
         expected = false;
       };
       testZeroClawProfile = let
         cfg = composed {
+          xdg.stateHome = "${base.home.homeDirectory}/custom-state";
           programs.zeroclaw.enable = true;
           programs.cliproxyapi.clients.openai = lib.mkForce true;
           programs.cliproxyapi.remote.apiKeyFile = lib.mkForce "/run/secrets/test-key";
@@ -538,7 +539,8 @@
         inherit (cfg.programs.zeroclaw) settings environmentAliases;
       in {
         expr = {
-          files = lib.all (path: builtins.hasAttr ".zeroclaw/${path}" cfg.home.file) [
+          configLinked = cfg.xdg.configFile."zeroclaw/config.toml".source == cfg.home.file."${cfg.xdg.stateHome}/zeroclaw/config.toml".source;
+          files = lib.all (path: builtins.hasAttr "${cfg.xdg.stateHome}/zeroclaw/${path}" cfg.home.file) [
             "config.toml"
             "agents/assistant/workspace/SOUL.md"
             "agents/assistant/workspace/USER.md"
@@ -552,6 +554,7 @@
           transports = map (server: server.transport) settings.mcp.servers;
         };
         expected = {
+          configLinked = true;
           files = true;
           risk = "supervised";
           provider = "custom.cliproxy";
