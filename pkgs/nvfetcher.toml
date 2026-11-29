@@ -109,7 +109,7 @@ fetch.url = "https://github.com/kaitranntt/CLIProxyAPIPlus/releases/download/v$v
 
 # zerobrew — ephemeral Homebrew formula runner (zb/zbx binaries), used as the
 # zbx tier in the bunx>uvx>zbx>brew x86_64-darwin fallback cascade.
-# Darwin-only (matches OS-nixCfg's own zerobrew-bin package). Run
+# Darwin-only (matches infra-nixCfg's own zerobrew-bin package). Run
 # `pkgs-update` to refresh hashes and pick up new releases.
 [zerobrew-zb-aarch64]
 src.github = "lucasgelfond/zerobrew"

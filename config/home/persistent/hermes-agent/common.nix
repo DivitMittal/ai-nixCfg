@@ -3,7 +3,7 @@
   lib,
   ...
 }: let
-  common = import ../../coding/_common {inherit lib;};
+  common = import ../../harnesses/_common {inherit lib;};
   inherit (common.lib) memoryInstruction;
   inherit (common.rules) combinedRules;
 
