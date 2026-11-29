@@ -113,6 +113,17 @@ in {
       '';
     };
 
+    manageProviders = mkOption {
+      type = types.bool;
+      default = false;
+      description = ''
+        Whether Nix owns the complete providers table. When enabled, activation
+        removes undeclared profiles and fields (including pinned/default models).
+        Other settings remain writable. Provider key env files are never removed
+        or overwritten.
+      '';
+    };
+
     providers = mkOption {
       type = types.attrsOf providerType;
       default = {};
@@ -159,9 +170,9 @@ in {
     '');
 
     # Merge declarative settings into config.toml without freezing writable state.
-    home.activation.applyJcodeSettings = lib.mkIf (mergedSettings != {}) (lib.hm.dag.entryAfter ["writeBoundary"] ''
+    home.activation.applyJcodeSettings = lib.mkIf (mergedSettings != {} || cfg.manageProviders) (lib.hm.dag.entryAfter ["writeBoundary"] ''
       run ${lib.getExe python} ${./jcode/merge-settings.py} ${settingsFile} \
-        ${lib.escapeShellArg "${jcodeHome}/config.toml"}
+        ${lib.escapeShellArg "${jcodeHome}/config.toml"} ${lib.optionalString cfg.manageProviders "--manage-providers"}
     '');
   };
 }
