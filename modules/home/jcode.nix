@@ -71,7 +71,7 @@ in {
 
     # Merge declarative settings into config.toml without freezing writable state.
     home.activation.applyJcodeSettings = lib.mkIf (cfg.settings != {}) (lib.hm.dag.entryAfter ["writeBoundary"] ''
-      run ${lib.getExe python} ${./merge-settings.py} ${settingsFile} \
+      run ${lib.getExe python} ${./jcode/merge-settings.py} ${settingsFile} \
         ${lib.escapeShellArg "${jcodeHome}/config.toml"}
     '');
   };
