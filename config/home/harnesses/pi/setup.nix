@@ -2,14 +2,18 @@
   config,
   pkgs,
   lib,
+  ai-nixCfg,
   ...
 }: let
+  customPkgs = ai-nixCfg.packages.${pkgs.stdenvNoCC.hostPlatform.system};
   # Preserve platform coverage for the existing extension and LSP bundle.
   hasLegacyPiBundle =
     (pkgs.stdenvNoCC.hostPlatform.isDarwin
       || pkgs.stdenvNoCC.hostPlatform.isLinux)
     && pkgs.stdenvNoCC.hostPlatform.system != "x86_64-darwin";
-  # Match the platforms on which coding/misc.nix installs pi-rust.
+  # pi-agent-rust (binary: pi-rust) is prebuilt for aarch64-darwin/x86_64-linux
+  # and source-built on x86_64-darwin. There is no aarch64-linux release, and the
+  # package reads `source.version` unconditionally, so gate it here.
   hasPiRust = lib.elem pkgs.stdenvNoCC.hostPlatform.system [
     "aarch64-darwin"
     "x86_64-linux"
@@ -190,7 +194,14 @@ in {
       );
   };
 
-  home.packages = lib.optionals hasLegacyPiBundle (
+  home.packages =
+    [
+      ## pi-durable: @earendil-works/pi-durable plus a small crash-safe CLI host.
+      customPkgs.pi-durable
+    ]
+    ## pi-agent-rust: Dicklesworthstone's Rust port of Pi.
+    ++ lib.optional hasPiRust customPkgs.pi-agent-rust
+    ++ lib.optionals hasLegacyPiBundle (
     [
       pkgs.nil
       pkgs.basedpyright
