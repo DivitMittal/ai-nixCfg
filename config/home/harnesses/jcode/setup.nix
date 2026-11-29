@@ -30,18 +30,11 @@ in {
       };
     };
 
-    ## Keys go in `${config.programs.jcode.configDir}/provider-<name>.env`
-    ## as `JCODE_PROVIDER_<NAME>_API_KEY=...`.
-    providers = {
-      ## The LAN-wide CLIProxyAPI on T3 (all OAuth accounts + API-key providers).
-      cliproxy = {
-        baseUrl = "${proxy.endpoint}/v1";
-        defaultModel = "gpt-5.6-sol";
-        models = ["gpt-5.6-sol" "claude-sonnet-4-6" "claude-opus-4-6-thinking" "gemini-3-flash"];
-      };
-      ## Subscribed OpenAI-compatible proxy, used directly so it still works
-      ## when T3 is down.
-      proxion.baseUrl = "https://api.proxion.in/v1";
-    };
+    ## One profile: the LAN-wide CLIProxyAPI on T3. Every upstream (OAuth
+    ## accounts, lappkart, proxion, z-ai, ...) is a model there, so the
+    ## picker shows T3's full /v1/models catalog. No default or pinned models.
+    ## Key: `${config.programs.jcode.configDir}/provider-cliproxy.env` as
+    ## `JCODE_PROVIDER_CLIPROXY_API_KEY=...`.
+    providers.cliproxy.baseUrl = "${proxy.endpoint}/v1";
   };
 }

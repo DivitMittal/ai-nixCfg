@@ -34,7 +34,6 @@ in {
         OPENAI_HOST = baseUrl;
         JCODE_OPENAI_COMPAT_API_BASE = "${baseUrl}/v1";
         JCODE_OPENAI_COMPAT_API_KEY_NAME = apiKeyEnv;
-        JCODE_OPENAI_COMPAT_DEFAULT_MODEL = defaultModel;
       };
 
       ## pi-rust shares ~/.pi/agent/models.json with the TypeScript Pi.
