@@ -32,8 +32,6 @@
     home.packages = lib.attrsets.attrValues {
       #inherit (customPkgs) Perplexity-bin;
 
-      handy = pkgs.brewCasks.handy.override {variation = "tahoe";};
-
       ## Disabled in favor of ChatGPT on the web.
       #chatgpt = pkgs.brewCasks.chatgpt.override (
       #  lib.optionalAttrs pkgs.stdenv.hostPlatform.isx86_64 {variation = "tahoe";}
