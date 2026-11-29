@@ -252,3 +252,12 @@ fetch.url = "https://github.com/elevenlabs/cli/releases/download/v$ver/elevenlab
 [elevenlabs-skills]
 src.git = "https://github.com/elevenlabs/skills"
 fetch.github = "elevenlabs/skills"
+
+# terminal-browser — prebuilt Electron bundle (macOS only for now).
+[terminal-browser-x86_64-darwin]
+src.github = "zenbu-labs/terminal-browser"
+fetch.url = "https://github.com/zenbu-labs/terminal-browser/releases/download/$ver/terminal-browser-darwin-x64.tar.gz"
+
+[terminal-browser-aarch64-darwin]
+src.github = "zenbu-labs/terminal-browser"
+fetch.url = "https://github.com/zenbu-labs/terminal-browser/releases/download/$ver/terminal-browser-darwin-arm64.tar.gz"

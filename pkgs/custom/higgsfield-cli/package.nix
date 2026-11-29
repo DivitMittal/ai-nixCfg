@@ -20,7 +20,7 @@ in
     nativeBuildInputs = [makeWrapper];
 
     # Upstream's primary name is `hf`, which collides with Hugging Face's CLI
-    # (config/home/cloud.nix), so only the `higgsfield`/`higgs` aliases are
+    # (config/home/forge.nix), so only the `higgsfield`/`higgs` aliases are
     # exposed. The store copy can't self-update and shouldn't phone home.
     installPhase = ''
       runHook preInstall

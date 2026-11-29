@@ -24,5 +24,6 @@ in
     lumen = pkgs.callPackage ./lumen/package.nix {inherit sources;};
   }
   // pkgs.lib.optionalAttrs pkgs.stdenvNoCC.hostPlatform.isDarwin {
+    terminal-browser = pkgs.callPackage ./terminal-browser/package.nix {inherit sources;};
     zerobrew-bin = pkgs.callPackage ./zerobrew-bin/package.nix {inherit sources;};
   }

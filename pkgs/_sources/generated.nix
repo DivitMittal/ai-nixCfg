@@ -203,6 +203,22 @@
       sha256 = "sha256-dSc5HEefMj65ERuDSwEtkaiQV1KMKO8Cd0GyFzmxIpk=";
     };
   };
+  terminal-browser-aarch64-darwin = {
+    pname = "terminal-browser-aarch64-darwin";
+    version = "v0.16.3";
+    src = fetchurl {
+      url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.3/terminal-browser-darwin-arm64.tar.gz";
+      sha256 = "sha256-QuiUpBH1TKmlUjf2xlTJx6kPRZZv901NmzauDWCNvoc=";
+    };
+  };
+  terminal-browser-x86_64-darwin = {
+    pname = "terminal-browser-x86_64-darwin";
+    version = "v0.16.3";
+    src = fetchurl {
+      url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.3/terminal-browser-darwin-x64.tar.gz";
+      sha256 = "sha256-6Gcjj/PEcX6hKaKvmW37v40ng7tZPXJ3mxWP6saL+yQ=";
+    };
+  };
   lightpanda-x86_64-darwin = {
     pname = "lightpanda-x86_64-darwin";
     version = "1.0.5";

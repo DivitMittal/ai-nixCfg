@@ -98,7 +98,7 @@ graph TD
     CHome --> CSet[setup.nix]
     CHome --> CCoding[coding/]
     CHome --> CCli[cli/]
-    CHome --> CCld[cloud.nix]
+    CHome --> CCld[forge.nix]
     CHome --> CMcp[mcp.nix]
     CHome --> CAsst[assistants/]
     CHome --> CVoic[voice/]
@@ -261,7 +261,7 @@ graph LR
 
     IT --> A[assistants/]
     IT --> B[browser.nix]
-    IT --> C[cloud.nix]
+    IT --> C[forge.nix]
     IT --> Cd[coding/]
     IT --> Cl[cli/]
     IT --> G[gui.nix]
@@ -287,7 +287,7 @@ Or import specific subsets by path:
   imports = [
     (inputs.ai-nixCfg + "/config/home/coding")        # Agentic assistants only
     (inputs.ai-nixCfg + "/config/home/cli")           # LLM CLI tools only
-    (inputs.ai-nixCfg + "/config/home/cloud.nix")      # Cloud platform CLIs only
+    (inputs.ai-nixCfg + "/config/home/forge.nix")      # ML/model forge CLIs only
     (inputs.ai-nixCfg + "/config/home/mcp.nix")        # Shared MCP servers only
     (inputs.ai-nixCfg + "/config/home/optimization")   # headroom + rtk + ponytail
   ];
@@ -617,6 +617,7 @@ The Talon cask downloads an unversioned `latest` DMG, so `voice/default.nix` pin
 |------|--------|---------|
 | `lightpanda` | `customPkgs.lightpanda` | Headless browser built for AI (Zig) |
 | `agent-browser` | Upstream Nix package on Linux; `bun x` on Darwin | Browser automation CLI for agents |
+| `terminal-browser` | `customPkgs.terminal-browser` (Darwin) | Real Chromium browser rendered inside the terminal (kitty graphics) |
 | `playwright-mcp` | `bun x @playwright/mcp` | Playwright-driven MCP server |
 
 `LIGHTPANDA_DISABLE_TELEMETRY=true` is set as a session variable to opt out of usage telemetry.
@@ -993,10 +994,10 @@ ______________________________________________________________________
 │       ├── cliproxyapi/        # CLIProxyAPI(Plus) settings
 │       ├── usage.nix           # ccusage
 │       ├── workflows.nix       # ralph-tui, gnhf, openspec, openspecui, …
-│       ├── cloud.nix           # kaggle, hf
+│       ├── forge.nix           # kaggle, hf
 │       ├── mcp.nix             # Shared MCP servers (deepwiki, octocode, exa)
-│       ├── browser.nix         # lightpanda, agent-browser, playwright-mcp
-│       ├── gui.nix             # GUI casks (Antigravity, Perplexity, t3-code, handy)
+│       ├── browser.nix         # lightpanda, agent-browser, terminal-browser, playwright-mcp
+│       ├── gui.nix             # GUI casks (Antigravity, Perplexity, t3-code)
 │       └── voice/              # Talon + Wispr Flow (Darwin)
 │
 ├── pkgs/                       # Custom package definitions

@@ -518,6 +518,36 @@
         },
         "version": "8c772fe5628bb63df41ed1358f6d84d20422e49a"
     },
+    "terminal-browser-aarch64-darwin": {
+        "cargoLocks": null,
+        "date": null,
+        "extract": null,
+        "name": "terminal-browser-aarch64-darwin",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-QuiUpBH1TKmlUjf2xlTJx6kPRZZv901NmzauDWCNvoc=",
+            "type": "url",
+            "url": "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.3/terminal-browser-darwin-arm64.tar.gz"
+        },
+        "version": "v0.16.3"
+    },
+    "terminal-browser-x86_64-darwin": {
+        "cargoLocks": null,
+        "date": null,
+        "extract": null,
+        "name": "terminal-browser-x86_64-darwin",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-6Gcjj/PEcX6hKaKvmW37v40ng7tZPXJ3mxWP6saL+yQ=",
+            "type": "url",
+            "url": "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.3/terminal-browser-darwin-x64.tar.gz"
+        },
+        "version": "v0.16.3"
+    },
     "wacli-aarch64-darwin": {
         "cargoLock": null,
         "date": null,

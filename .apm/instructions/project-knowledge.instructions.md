@@ -15,7 +15,7 @@ Nix flake with home-manager modules and personal configs for AI coding assistant
 ./
 ├── flake/                 # flake-parts modules: actions/, apps.nix, checks.nix, devshells.nix, formatters.nix
 ├── modules/home/          # reusable home-manager modules (claude-code, codex, github-copilot, crush)
-├── config/home/           # personal configs: coding/ per tool, cli/, cloud.nix, mcp.nix, workflows.nix
+├── config/home/           # personal configs: coding/ per tool, cli/, forge.nix, mcp.nix, workflows.nix
 ├── pkgs/                  # custom packages (pkgs/custom/wacli) + default export
 ├── .github/workflows/     # autogen from flake/actions (do not hand-edit)
 └── AGENTS.md              # this file
