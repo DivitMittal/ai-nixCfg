@@ -232,14 +232,14 @@
           p = cfg.programs.jcode.providers;
         in {
           cliproxy = p.cliproxy.baseUrl;
-          proxionEnv = p.proxion.apiKeyEnv;
-          proxionFile = p.proxion.envFile;
+          defaultModel = p.cliproxy.defaultModel;
+          names = builtins.attrNames p;
           activation = cfg.home.activation ? jcodeProviderEnvFiles;
         };
         expected = {
           cliproxy = "http://192.168.2.8:8317/v1";
-          proxionEnv = "JCODE_PROVIDER_PROXION_API_KEY";
-          proxionFile = "provider-proxion.env";
+          defaultModel = null;
+          names = ["cliproxy"];
           activation = true;
         };
       };
