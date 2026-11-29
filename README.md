@@ -289,7 +289,7 @@ Or import specific subsets by path:
     (inputs.ai-nixCfg + "/config/home/cli")           # LLM CLI tools only
     (inputs.ai-nixCfg + "/config/home/forge.nix")      # ML/model forge CLIs only
     (inputs.ai-nixCfg + "/config/home/mcp.nix")        # Shared MCP servers only
-    (inputs.ai-nixCfg + "/config/home/optimization")   # headroom + rtk + ponytail
+    (inputs.ai-nixCfg + "/config/home/optimization")   # headroom + rtk + ponytail + caveman
   ];
 }
 ```
@@ -658,6 +658,7 @@ graph LR
 | `optimization/headroom.nix` | `headroom` proxy + shell aliases | Per-agent proxy with `token` mode + `rtk` context tool |
 | `optimization/rtk.nix` | `rtk` CLI | Rust Token Killer — compresses command output 60–90% |
 | `optimization/ponytail.nix` | `~/.config/ponytail/config.json` | Lazy senior-dev plugin — enforces decision ladder |
+| `optimization/caveman.nix` | `caveman` CLI (`bun x`) | Token-compression skill/plugin installer |
 
 #### Headroom Shell Aliases
 
