@@ -27,7 +27,9 @@
 
   port = cfg.settings.port or 8317;
   apiKeys = cfg.settings.api-keys or [];
-  apiKey = lib.findFirst (key: builtins.isString key && key != "") "" apiKeys;
+  localApiKey = lib.findFirst (key: builtins.isString key && key != "") "" apiKeys;
+  isRemote = cfg.remote.url != null;
+  apiKey = cfg.clientApiKey;
   proxyBaseUrl = cfg.endpoint;
 
   mutableConfigMerger = ''
@@ -132,9 +134,32 @@ in {
       '';
     };
 
+    remote = {
+      url = mkOption {
+        type = types.nullOr types.str;
+        default = null;
+        example = "http://192.168.2.8:8317";
+        description = ''
+          Base URL of a shared CLIProxyAPI on another host. When set, clients
+          point there instead of a local instance and the local service is off
+          by default. The binary stays installed for on-demand use.
+        '';
+      };
+      apiKey = mkOption {
+        type = types.nullOr types.str;
+        default = null;
+        example = "cliproxyapi-lan";
+        description = ''
+          Client key accepted by the remote proxy (its `access.api-keys`).
+          It is copied into the Nix store, so only use a LAN-scoped key.
+        '';
+      };
+    };
+
     service.enable = mkOption {
       type = types.bool;
-      default = true;
+      default = !isRemote;
+      defaultText = literalExpression "config.programs.cliproxyapi.remote.url == null";
       description = ''
         Whether to run the proxy as a background user service (launchd agent on
         Darwin, systemd user unit on Linux). Clients wired up through
@@ -155,8 +180,28 @@ in {
     endpoint = mkOption {
       type = types.str;
       readOnly = true;
-      default = "http://127.0.0.1:${toString port}";
-      description = "Base URL of the local proxy, for wiring up further clients.";
+      default =
+        if isRemote
+        then lib.removeSuffix "/" cfg.remote.url
+        else "http://127.0.0.1:${toString port}";
+      defaultText = literalExpression ''remote.url, or "http://127.0.0.1:<port>"'';
+      description = "Base URL clients use (remote proxy if set, else the local one).";
+    };
+
+    clientApiKey = mkOption {
+      type = types.str;
+      readOnly = true;
+      default =
+        if isRemote
+        then
+          (
+            if cfg.remote.apiKey == null
+            then ""
+            else cfg.remote.apiKey
+          )
+        else localApiKey;
+      defaultText = literalExpression "remote.apiKey, or the first settings.api-keys entry";
+      description = "API key clients send to {option}`programs.cliproxyapi.endpoint`.";
     };
 
     settings = mkOption {
@@ -195,12 +240,15 @@ in {
         message = "programs.cliproxyapi.service.enable requires programs.cliproxyapi.package to be non-null.";
       }
       {
-        assertion = cfg.service.enable || !(cfg.clients.claudeCode || cfg.clients.openai);
+        assertion = isRemote || cfg.service.enable || !(cfg.clients.claudeCode || cfg.clients.openai);
         message = "programs.cliproxyapi.clients.* point at the local proxy, which needs programs.cliproxyapi.service.enable.";
       }
       {
         assertion = !(cfg.clients.claudeCode || cfg.clients.openai) || apiKey != "";
-        message = "programs.cliproxyapi.clients requires a non-empty string in programs.cliproxyapi.settings.api-keys.";
+        message =
+          if isRemote
+          then "programs.cliproxyapi.clients requires programs.cliproxyapi.remote.apiKey."
+          else "programs.cliproxyapi.clients requires a non-empty string in programs.cliproxyapi.settings.api-keys.";
       }
     ];
 
@@ -208,11 +256,13 @@ in {
     # are public, so anyone on the LAN could spend the OAuth accounts.
     programs.cliproxyapi.settings.host = lib.mkDefault "127.0.0.1";
 
-    home.packages = lib.optional (cfg.package != null) cfg.package ++ lib.optional (cfg.package != null && !cfg.service.enable) (
-      pkgs.writeShellScriptBin "cliproxyapi-local" ''
-        exec ${lib.getExe cfg.package} -config ${lib.escapeShellArg configPath} "$@"
-      ''
-    );
+    home.packages =
+      lib.optional (cfg.package != null) cfg.package
+      ++ lib.optional (cfg.package != null && !cfg.service.enable) (
+        pkgs.writeShellScriptBin "cliproxyapi-local" ''
+          exec ${lib.getExe cfg.package} -config ${lib.escapeShellArg configPath} "$@"
+        ''
+      );
 
     programs.claude-code.settings.env = mkIf cfg.clients.claudeCode {
       ANTHROPIC_BASE_URL = proxyBaseUrl;

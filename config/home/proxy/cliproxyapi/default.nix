@@ -4,7 +4,17 @@
       enable = true;
       mutableUserSettings = true;
 
-      service.enable = true;
+      ## T3 runs the one LAN-wide proxy (infra-nixCfg hosts/nixos/T3/cliproxyapi.nix)
+      ## and owns every OAuth account and provider key. Clients on all hosts
+      ## point there; a second local instance would have no accounts and only
+      ## hide the real one. The binary and settings below stay for on-demand
+      ## local runs (`cli-proxy-api-plus -config ~/.config/cliproxyapi/config.yaml`).
+      remote = {
+        url = "http://192.168.2.8:8317";
+        ## LAN-scoped client key, also listed in T3's access.api-keys.
+        apiKey = "cliproxyapi-lan";
+      };
+
       clients.openai = true;
       clients.claudeCode = true;
 
@@ -28,49 +38,6 @@
           session-affinity = false;
           session-affinity-ttl = "1h";
         };
-
-        # API-key providers (OpenAI Chat Completions compatible). The proxy
-        # itself acts as an Anthropic- and OpenAI-compatible frontend so all
-        # the five harnesses (claude-code, codex, opencode, forgecode, jcode) can
-        # reach these providers without per-harness provider config.
-        #
-        # `api-key-entries` are deliberately left out so secrets stay out of the
-        # Nix store; the activation merge keys providers by `name`, so entries
-        # added at runtime survive re-activation. Fill them in via the
-        # dashboard at http://localhost:8317 once running, or at runtime via:
-        #   curl -X PATCH http://localhost:8317/v0/management/...
-        # or by editing the mutable config.yaml directly after first activation.
-        openai-compatibility = [
-          {
-            name = "z-ai";
-            base-url = "https://api.z.ai/api/paas/v4";
-            models = [
-              {
-                name = "glm-4.5";
-                alias = "glm-4.5";
-              }
-              {
-                name = "glm-4.6";
-                alias = "glm-4.6";
-              }
-            ];
-          }
-          {
-            name = "minimax";
-            base-url = "https://api.minimax.io/v1";
-            models = [
-              {
-                name = "MiniMax-M3";
-                alias = "minimax-M3";
-              }
-            ];
-          }
-          {
-            name = "openrouter";
-            base-url = "https://openrouter.ai/api/v1";
-            models = [];
-          }
-        ];
       };
     };
   };

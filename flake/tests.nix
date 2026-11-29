@@ -196,6 +196,53 @@
         };
         expected = ["programs.cliproxyapi.clients.* point at the local proxy, which needs programs.cliproxyapi.service.enable."];
       };
+      testProxyRemoteRoutesClients = {
+        expr = let
+          cfg = proxy {
+            remote = {
+              url = "http://10.0.0.2:8317/";
+              apiKey = "lan";
+            };
+            clients.openai = true;
+          };
+        in {
+          inherit (cfg.home.sessionVariables) OPENAI_BASE_URL OPENAI_API_KEY;
+          launchd = cfg.launchd.agents ? cliproxyapi && cfg.launchd.agents.cliproxyapi.enable;
+          systemd = cfg.systemd.user.services ? cliproxyapi;
+        };
+        expected = {
+          OPENAI_BASE_URL = "http://10.0.0.2:8317/v1";
+          OPENAI_API_KEY = "lan";
+          launchd = false;
+          systemd = false;
+        };
+      };
+      testProxyRemoteNeedsApiKey = {
+        expr = proxyFailures {
+          remote.url = "http://10.0.0.2:8317";
+          clients.openai = true;
+        };
+        expected = ["programs.cliproxyapi.clients requires programs.cliproxyapi.remote.apiKey."];
+      };
+
+      ## ---- jcode -------------------------------------------------------------
+      testJcodeProvidersRendered = {
+        expr = let
+          cfg = composed {};
+          p = cfg.programs.jcode.providers;
+        in {
+          cliproxy = p.cliproxy.baseUrl;
+          proxionEnv = p.proxion.apiKeyEnv;
+          proxionFile = p.proxion.envFile;
+          activation = cfg.home.activation ? jcodeProviderEnvFiles;
+        };
+        expected = {
+          cliproxy = "http://192.168.2.8:8317/v1";
+          proxionEnv = "JCODE_PROVIDER_PROXION_API_KEY";
+          proxionFile = "provider-proxion.env";
+          activation = true;
+        };
+      };
       testProxyServiceNeedsPackage = {
         expr = proxyFailures {package = null;};
         expected = ["programs.cliproxyapi.service.enable requires programs.cliproxyapi.package to be non-null."];
