@@ -609,7 +609,7 @@ graph LR
 
 The Talon cask downloads an unversioned `latest` DMG, so `voice/default.nix` pins its hash. When upstream ships a new release the build fails on a hash mismatch; refresh it with `nix store prefetch-file https://talonvoice.com/dl/latest/talon-mac.dmg`.
 
-`programs.talon.files."custom/ai-nixCfg.talon"` carries a personal `.talon` script in `voice/talon/`.
+`programs.talon.files."custom/custom.talon"` carries a personal `.talon` script in `voice/talon/`.
 
 ### Browser (`config/home/browser.nix`)
 
