@@ -234,12 +234,14 @@
           cliproxy = p.cliproxy.baseUrl;
           defaultModel = p.cliproxy.defaultModel;
           names = builtins.attrNames p;
+          managed = cfg.programs.jcode.manageProviders;
           activation = cfg.home.activation ? jcodeProviderEnvFiles;
         };
         expected = {
           cliproxy = "http://192.168.2.8:8317/v1";
           defaultModel = null;
           names = ["cliproxy"];
+          managed = true;
           activation = true;
         };
       };
@@ -339,6 +341,14 @@
         };
       }).home.file;
   in {
+    checks.jcode-settings = pkgs.runCommand "jcode-settings-tests" {
+      nativeBuildInputs = [(pkgs.python3.withPackages (ps: [ps.tomlkit]))];
+    } ''
+      export PYTHONDONTWRITEBYTECODE=1
+      python ${../modules/home/jcode}/test_merge_settings.py
+      touch $out
+    '';
+
     checks.module-tests =
       pkgs.runCommand "ai-nixCfg-module-tests" {
         passAsFile = ["report"];

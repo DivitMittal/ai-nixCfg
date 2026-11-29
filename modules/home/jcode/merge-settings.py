@@ -18,7 +18,7 @@ def merge(current, declared):
             current[key] = value
 
 
-def apply(overlay, target):
+def apply(overlay, target, *, manage_providers=False):
     if target.is_symlink():
         raise ValueError(f"refusing to replace symlink {target}; use a writable file")
     try:
@@ -26,7 +26,14 @@ def apply(overlay, target):
     except FileNotFoundError:
         original = ""
     current = tomlkit.parse(original)
-    merge(current, tomlkit.parse(overlay.read_text(encoding="utf-8")))
+    declared = tomlkit.parse(overlay.read_text(encoding="utf-8"))
+    if manage_providers:
+        # This table is authoritative, not additive: profiles and fields removed
+        # from Nix (including models/default_model) must disappear on activation.
+        # Credentials live in separate env files, which this script never opens.
+        current.pop("providers", None)
+        current["providers"] = declared.get("providers", tomlkit.table())
+    merge(current, declared)
     rendered = tomlkit.dumps(current)
     if rendered == original:
         return
@@ -45,6 +52,10 @@ def apply(overlay, target):
 
 if __name__ == "__main__":
     try:
-        apply(Path(sys.argv[1]), Path(sys.argv[2]))
+        apply(
+            Path(sys.argv[1]),
+            Path(sys.argv[2]),
+            manage_providers="--manage-providers" in sys.argv[3:],
+        )
     except (OSError, ValueError, tomlkit.exceptions.TOMLKitError) as exc:
         sys.exit(f"Jcode settings activation failed: {exc}")

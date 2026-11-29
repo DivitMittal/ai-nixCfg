@@ -757,8 +757,13 @@ goose, Pi, pi-rust, zerostack and Hermes ignore `OPENAI_BASE_URL`, so
 Code's model tiers. Cursor and Antigravity CLI have no base-URL override.
 
 Jcode gets named profiles from `programs.jcode.providers`
-(`config/home/harnesses/jcode/setup.nix`): `cliproxy` (T3) and `proxion`
-(direct). Use `jcode --provider-profile cliproxy -m <model>` or `/model`. Keys
+(`config/home/harnesses/jcode/setup.nix`): only `cliproxy` (T3), with no
+pinned/default models. Lappkart's unique aliases and any configured Proxion
+models are served by T3, not separate Jcode profiles. Use
+`jcode --provider-profile cliproxy -m <model>` or `/model`. The personal
+profile enables `programs.jcode.manageProviders`: activation replaces the
+providers table, removing stale profiles and model defaults while preserving
+unrelated UI/runtime settings. Keys
 go in `provider-<name>.env` under Jcode's config dir
 (`~/Library/Application Support/jcode` on Darwin, `~/.config/jcode` on Linux)
 as `JCODE_PROVIDER_<NAME>_API_KEY=...`. Activation only creates missing

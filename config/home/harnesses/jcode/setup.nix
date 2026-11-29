@@ -35,6 +35,7 @@ in {
     ## picker shows T3's full /v1/models catalog. No default or pinned models.
     ## Key: `${config.programs.jcode.configDir}/provider-cliproxy.env` as
     ## `JCODE_PROVIDER_CLIPROXY_API_KEY=...`.
+    manageProviders = true;
     providers.cliproxy.baseUrl = "${proxy.endpoint}/v1";
   };
 }
