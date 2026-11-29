@@ -13,7 +13,7 @@
 
   # Unwrapped `bun x` shim. Owned here so the themed wrapper below is the
   # single installed `ralph-tui` command.
-  ralph-tui-bin = customLib.mkBunxBin pkgs "ralph-tui" "ralph-tui";
+  ralph-tui-bin = customLib.mkBunxBin "ralph-tui" "ralph-tui";
 
   # `--theme` value: a bundled name or a custom JSON path. `null` means no flag
   # is passed, falling back to ralph-tui's built-in Tokyo Night palette.

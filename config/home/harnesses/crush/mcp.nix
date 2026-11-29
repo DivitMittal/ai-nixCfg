@@ -3,7 +3,7 @@
   customLib,
   ...
 }: let
-  bunxCommand = name: pkg: "${customLib.mkBunxBin pkgs name pkg}/bin/${name}";
+  bunxCommand = name: pkg: "${customLib.mkBunxBin name pkg}/bin/${name}";
 in {
   programs.crush.settings.mcp = {
     sequential-thinking = {

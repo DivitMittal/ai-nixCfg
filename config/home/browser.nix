@@ -6,7 +6,7 @@
   ...
 }: let
   customPkgs = ai-nixCfg.packages.${pkgs.stdenvNoCC.hostPlatform.system};
-  bunxCommand = name: pkg: "${customLib.mkBunxBin pkgs name pkg}/bin/${name}";
+  bunxCommand = name: pkg: "${customLib.mkBunxBin name pkg}/bin/${name}";
 in {
   home.packages =
     [
@@ -15,7 +15,7 @@ in {
       ## agent-browser — headless browser automation CLI for AI agents.
       ## Run the upstream npm package via `bun x` on all platforms, which avoids
       ## the Nix source build and its pnpm dependency fetch.
-      (customLib.mkBunxBin pkgs "agent-browser" "agent-browser")
+      (customLib.mkBunxBin "agent-browser" "agent-browser")
     ]
     ## terminal-browser — real browser rendered in the terminal (kitty graphics);
     ## `terminal-browser action` is an agent-browser compatible CLI.

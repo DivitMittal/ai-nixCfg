@@ -1,11 +1,10 @@
-self: let
+self: {pkgs, ...}: let
+  sharedLib = import (self.inputs.infra-nixCfg + "/lib/custom.nix") {inherit (self.inputs.nixpkgs) lib;};
   customLib =
-    (import (self.inputs.infra-nixCfg + "/lib/custom.nix") {inherit (self.inputs.nixpkgs) lib;})
+    sharedLib
     // {
-      ## bun x <pkg> — faster JS/npm runner, preferred tier 1 in the
-      ## bunx>uvx>zbx>brew x86_64-darwin fallback cascade.
-      mkBunxBin = pkgs: name: pkg:
-        pkgs.writeShellScriptBin name ''exec ${pkgs.bun}/bin/bun x ${pkg} "$@"'';
+      ## mkBunxBin is partially applied the same way infra-nixCfg does in mkCfg.
+      mkBunxBin = sharedLib.mkBunxBin pkgs;
       ## Local variant of infra-nixCfg's mkZbxBin: that one hardcodes
       ## pkgs.customDarwin.zerobrew-bin, an overlay attr this repo doesn't have.
       ## Takes the zerobrew package and target binary name explicitly instead,

@@ -10,7 +10,7 @@
   # gnhf is darwin-broken upstream (fetchPnpmDeps OOMs on macOS — see the
   # `darwinBroken` list in pkgs/default.nix), so install it ephemerally via
   # `bun x`, the same approach config/home/orchestration/ralph.nix used.
-  gnhf-bin = customLib.mkBunxBin pkgs "gnhf" "gnhf";
+  gnhf-bin = customLib.mkBunxBin "gnhf" "gnhf";
 in {
   options.programs.gnhf = {
     enable = lib.mkEnableOption "gnhf — “good night, have fun” agent orchestrator";

@@ -23,7 +23,7 @@ in {
   home.packages = lib.attrValues ({
       ## zeroshot — npm-published; bun x is tier 1 of the bunx>uvx>zbx>brew
       ## fallback cascade.
-      zeroshot = customLib.mkBunxBin pkgs "zeroshot" "@the-open-engine/zeroshot";
+      zeroshot = customLib.mkBunxBin "zeroshot" "@the-open-engine/zeroshot";
 
       ### SDD
       ## Spec Kit
@@ -35,13 +35,13 @@ in {
       ## packages at all, so run it via bun x there instead.
       openspecui =
         if isX86Darwin
-        then customLib.mkBunxBin pkgs "openspecui" "openspecui"
+        then customLib.mkBunxBin "openspecui" "openspecui"
         else customPkgs.openspecui;
 
       ### Complete Orchestration
       ## ruflo — agent meta-harness for Claude Code & Codex (binary: ruflo).
       ## Published on npm as `ruflo`; run `ruflo init` / `ruflo mcp start`.
-      ruflo = customLib.mkBunxBin pkgs "ruflo" "ruflo";
+      ruflo = customLib.mkBunxBin "ruflo" "ruflo";
       ## gastown — Gas Town multi-agent workspace manager. Go binary with native
       ## runtime deps (dolt, sqlite, tmux, icu); llm-agents.nix has no
       ## x86_64-darwin build and there's no npm/pypi fallback. Has a Homebrew
