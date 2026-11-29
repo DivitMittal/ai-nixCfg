@@ -269,7 +269,7 @@ graph LR
     IT --> Mu[multiplexers.nix]
     IT --> O[orchestration.nix]
     IT --> Op[optimization/]
-    IT --> Cpx[cliproxyapi/]
+    IT --> Cpx[proxy/]
     IT --> R[review.nix]
     IT --> T[tasks.nix]
     IT --> U[usage.nix]
@@ -289,7 +289,8 @@ Or import specific subsets by path:
     (inputs.ai-nixCfg + "/config/home/cli")           # LLM CLI tools only
     (inputs.ai-nixCfg + "/config/home/forge.nix")      # ML/model forge CLIs only
     (inputs.ai-nixCfg + "/config/home/mcp.nix")        # Shared MCP servers only
-    (inputs.ai-nixCfg + "/config/home/optimization")   # headroom + rtk + ponytail + caveman
+    (inputs.ai-nixCfg + "/config/home/optimization")   # ponytail + caveman
+    (inputs.ai-nixCfg + "/config/home/proxy")          # headroom + rtk + cliproxyapi
   ];
 }
 ```
@@ -655,8 +656,8 @@ graph LR
 
 | File | Component | Role |
 |------|-----------|------|
-| `optimization/headroom.nix` | `headroom` proxy + shell aliases | Per-agent proxy with `token` mode + `rtk` context tool |
-| `optimization/rtk.nix` | `rtk` CLI | Rust Token Killer — compresses command output 60–90% |
+| `proxy/headroom.nix` | `headroom` proxy + shell aliases | Per-agent proxy with `token` mode + `rtk` context tool |
+| `proxy/rtk.nix` | `rtk` CLI | Rust Token Killer, compresses command output 60–90% |
 | `optimization/ponytail.nix` | `~/.config/ponytail/config.json` | Lazy senior-dev plugin — enforces decision ladder |
 | `optimization/caveman.nix` | `caveman` CLI (`bun x`) | Token-compression skill/plugin installer |
 
@@ -731,7 +732,7 @@ Herdr keybindings:
 |------|---------|
 | `lumen` | AI-assisted git review, diff, and commit helper |
 
-### CLIProxyAPI(Plus) (`config/home/cliproxyapi/`, `modules/home/cliproxyapi.nix`)
+### CLIProxyAPI(Plus) (`config/home/proxy/cliproxyapi/`, `modules/home/cliproxyapi.nix`)
 
 Runs `cli-proxy-api-plus` as a background user service (launchd agent on Darwin,
 systemd user unit on Linux) on `127.0.0.1:8317`, fronting both OAuth-backed
@@ -748,7 +749,7 @@ Clients are opt-in under `programs.cliproxyapi.clients`:
 | `clients.claudeCode` | sets `ANTHROPIC_BASE_URL`/`ANTHROPIC_AUTH_TOKEN` in Claude Code's settings, replacing its own login | off |
 
 goose, jcode, Pi, pi-rust, zerostack and Hermes ignore `OPENAI_BASE_URL`, so
-`config/home/cliproxyapi/harnesses.nix` wires each one up, and pins Claude
+`config/home/proxy/cliproxyapi/harnesses.nix` wires each one up, and pins Claude
 Code's model tiers for when `clients.claudeCode` is on. Cursor and Antigravity
 CLI have no base-URL override.
 
@@ -984,16 +985,17 @@ ______________________________________________________________________
 │       │   ├── retrival.nix    # ck, codegraph, dolt
 │       │   ├── higgsfield.nix  # Higgsfield CLI + opt-in Claude plugin (skills + MCP)
 │       │   └── elevenlabs.nix  # ElevenLabs CLI + opt-in skills (hosted MCP not global)
-│       ├── optimization/       # Token optimization stack
-│       │   ├── headroom.nix    # headroom proxy + shell aliases
-│       │   ├── rtk.nix         # rtk CLI wrapper
+│       ├── optimization/       # Token optimization plugins
 │       │   ├── ponytail.nix    # Ponytail plugin config
 │       │   └── caveman.nix     # caveman CLI
+│       ├── proxy/              # Proxies between agents and models/tools
+│       │   ├── headroom.nix    # headroom proxy + shell aliases
+│       │   ├── rtk.nix         # rtk CLI output proxy
+│       │   └── cliproxyapi/    # CLIProxyAPI(Plus) settings
 │       ├── multiplexers.nix    # herdr + kolu
 │       ├── orchestration.nix   # ruflo, gastown, zeroshot, mardi-gras
 │       ├── tasks.nix           # bead (bd), Beads-Viewer (bv)
 │       ├── review.nix          # lumen
-│       ├── cliproxyapi/        # CLIProxyAPI(Plus) settings
 │       ├── usage.nix           # ccusage
 │       ├── workflows.nix       # ralph-tui, gnhf, openspec, openspecui, …
 │       ├── forge.nix           # kaggle, hf
