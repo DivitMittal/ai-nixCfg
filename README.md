@@ -60,7 +60,7 @@ This repository provides reusable Nix home-manager modules and personal configur
 | **Multiplexers** | `kolu`, `herdr`, `gnhf` |
 | **Browser automation** | `lightpanda`, `agent-browser`, `playwright-mcp` |
 | **Cloud platforms** | `kaggle`, `huggingface_hub` (`hf`) |
-| **Voice** | Talon + `talon-community`, Wispr Flow (darwin cask) |
+| **Voice** | Talon + `talon-community`, Handy (darwin cask), Wispr Flow (Homebrew cask via home-manager-brew) |
 | **Token optimization** | `headroom` proxy, `rtk` (Rust Token Killer), `ponytail` config |
 | **Custom packages** | `wacli` (WhatsApp CLI), `discrawl` (Discord CLI), `zai` (Z.AI CLI), `lightpanda`, `spotify-library-mcp` and `spotify-mcp-server` (Spotify MCP) |
 
@@ -310,7 +310,7 @@ Or import specific subsets by path:
 | **Cloud** | `kaggle`, `hf` (huggingface_hub CLI) |
 | **Retrieval** | `ck`, `codegraph`, `dolt` |
 | **Misc CLI** | `happy-coder`, `zai`, `mmx-cli` |
-| **Voice (Darwin)** | Talon + talon-community, Wispr Flow cask (gated by `aiNixCfg.voice.enable`) |
+| **Voice (Darwin)** | Talon + talon-community, Handy cask, Wispr Flow Homebrew cask (gated by `aiNixCfg.voice.enable`) |
 | **MCP servers** | `deepwiki`, `octocode`, `exa`, `playwright` |
 | **Sandboxed app** | `claude-sandboxed` via `sandnix` (macOS: sandbox-exec, Linux: landrun) |
 
@@ -320,7 +320,7 @@ Or import specific subsets by path:
 {
   aiNixCfg = {
     guiApps.enable = false;   # Disable GUI app casks (Antigravity, Perplexity, …)
-    voice.enable = false;     # Skip Talon + Wispr Flow installation
+    voice.enable = false;     # Skip Talon, Handy and Wispr Flow installation
   };
 }
 ```
@@ -594,7 +594,8 @@ graph LR
     V[aiNixCfg.voice] --> E{enable?}
     E -->|true| Talon[programs.talon]
     E -->|true| Darwin{Darwin?}
-    Darwin -->|yes + installDarwinApps| WF[brewCasks.wispr-flow]
+    Darwin -->|yes + installDarwinApps| HN[brewCasks.handy]
+    Darwin -->|yes + installDarwinApps + homebrew module| WF[homebrew.casks wispr-flow]
     Darwin -->|yes + installDarwinApps| TA[brewCasks.talon → programs.talon.package]
     Talon --> TC{enableTalonCommunity?}
     TC -->|true| TL[talon-community store link]
@@ -605,7 +606,7 @@ graph LR
 | Option | Default | Purpose |
 |--------|---------|---------|
 | `aiNixCfg.voice.enable` | `true` | Master switch |
-| `aiNixCfg.voice.installDarwinApps` | `pkgs.stdenv.isDarwin` | Install Wispr Flow and Talon.app via brew-nix casks (needs the host's `pkgs.brewCasks` overlay) |
+| `aiNixCfg.voice.installDarwinApps` | `pkgs.stdenv.isDarwin` | Install Handy and Talon.app via brew-nix casks (needs `pkgs.brewCasks`), plus Wispr Flow via `homebrew.casks` (needs home-manager-brew imported by the host) |
 | `aiNixCfg.voice.enableTalonCommunity` | `true` | Link `talonhub/community` (read-only, from the Nix store) into `~/.talon/user/community` |
 
 The Talon cask downloads an unversioned `latest` DMG, so `voice/default.nix` pins its hash. When upstream ships a new release the build fails on a hash mismatch; refresh it with `nix store prefetch-file https://talonvoice.com/dl/latest/talon-mac.dmg`.
@@ -1012,7 +1013,7 @@ ______________________________________________________________________
 │       ├── mcp.nix             # Shared MCP servers (deepwiki, octocode, exa)
 │       ├── browser.nix         # lightpanda, agent-browser, terminal-browser, playwright-mcp
 │       ├── gui.nix             # GUI casks (Antigravity, Perplexity, t3-code)
-│       └── voice/              # Talon + Wispr Flow (Darwin)
+│       └── voice/              # Talon + Handy (Darwin)
 │
 ├── pkgs/                       # Custom package definitions
 │   ├── default.nix             # Re-exports all packages per system
