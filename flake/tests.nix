@@ -98,11 +98,11 @@
         expr = let
           cfg = composed {};
           userDir = cfg.programs.talon.userDir;
-          smokeTest = cfg.home.file."${userDir}/custom/ai-nixCfg.talon".source;
+          smokeTest = cfg.home.file."${userDir}/custom/custom.talon".source;
         in
           cfg.programs.talon.enable
           && cfg.home.file ? "${userDir}/community"
-          && builtins.readFile smokeTest == builtins.readFile ../config/home/voice/talon/ai-nixCfg.talon;
+          && builtins.readFile smokeTest == builtins.readFile ../config/home/voice/talon/custom.talon;
         expected = true;
       };
 
