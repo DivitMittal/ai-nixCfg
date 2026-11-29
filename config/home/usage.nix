@@ -12,7 +12,7 @@ in {
     # npm-published, so run it ephemerally via bun x there instead.
     ccusage =
       if pkgs.stdenvNoCC.hostPlatform.system == "x86_64-darwin"
-      then customLib.mkBunxBin pkgs "ccusage" "ccusage"
+      then customLib.mkBunxBin "ccusage" "ccusage"
       else customPkgs.ccusage;
   };
 }

@@ -21,15 +21,15 @@
         else customPkgs.goose-cli;
       grok =
         if isX86Darwin
-        then customLib.mkBunxBin pkgs "grok" "@xai-official/grok@1.0.89"
+        then customLib.mkBunxBin "grok" "@xai-official/grok@1.0.89"
         else customPkgs.grok;
       ax =
         if isX86Darwin
-        then customLib.mkBunxBin pkgs "ax" "github:yusukebe/ax"
+        then customLib.mkBunxBin "ax" "github:yusukebe/ax"
         else customPkgs.ax;
       ## mmx-cli — MiniMax CLI (binary: mmx)
-      mmx-cli = customLib.mkBunxBin pkgs "mmx" "mmx-cli";
-      lazycodex = customLib.mkBunxBin pkgs "lazycodex" "lazycodex-ai";
+      mmx-cli = customLib.mkBunxBin "mmx" "mmx-cli";
+      lazycodex = customLib.mkBunxBin "lazycodex" "lazycodex-ai";
     }
     // lib.optionalAttrs (!isX86Darwin) {inherit (customPkgs) terminal-use;};
 in {

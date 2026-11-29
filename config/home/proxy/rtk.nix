@@ -25,7 +25,7 @@ in {
     )
     (
       if isX86Darwin
-      then customLib.mkBunxBin pkgs "toon" "@toon-format/cli"
+      then customLib.mkBunxBin "toon" "@toon-format/cli"
       else customPkgs.toon
     )
   ];

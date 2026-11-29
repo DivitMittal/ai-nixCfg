@@ -14,7 +14,7 @@ in {
       ## npm-published under a scoped name, so run it via bun x there instead.
       codegraph =
         if isX86Darwin
-        then customLib.mkBunxBin pkgs "codegraph" "@colbymchenry/codegraph"
+        then customLib.mkBunxBin "codegraph" "@colbymchenry/codegraph"
         else customPkgs.codegraph;
       ## dolt — relational database with Git-style branching/merging.
       ## Available directly in nixpkgs-26.05-darwin (the pin already used for

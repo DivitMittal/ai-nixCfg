@@ -12,7 +12,7 @@
   # npm-published, so run it via bun x there instead.
   ccstatuslinePkg =
     if pkgs.stdenvNoCC.hostPlatform.system == "x86_64-darwin"
-    then customLib.mkBunxBin pkgs "ccstatusline" "ccstatusline"
+    then customLib.mkBunxBin "ccstatusline" "ccstatusline"
     else customPkgs.ccstatusline;
 in {
   ## Status Line package
