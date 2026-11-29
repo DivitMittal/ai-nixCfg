@@ -42,8 +42,6 @@ in {
       ## ruflo — agent meta-harness for Claude Code & Codex (binary: ruflo).
       ## Published on npm as `ruflo`; run `ruflo init` / `ruflo mcp start`.
       ruflo = customLib.mkBunxBin pkgs "ruflo" "ruflo";
-      ## caveman — token-compression skill/plugin installer for Claude Code and other agents.
-      caveman = customLib.mkBunxBin pkgs "caveman" "github:JuliusBrussee/caveman";
       ## gastown — Gas Town multi-agent workspace manager. Go binary with native
       ## runtime deps (dolt, sqlite, tmux, icu); llm-agents.nix has no
       ## x86_64-darwin build and there's no npm/pypi fallback. Has a Homebrew
