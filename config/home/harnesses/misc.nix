@@ -41,21 +41,7 @@ in {
     home.sessionVariables.GROK_HOME = "${config.xdg.configHome}/grok";
 
     home.packages =
-      [
-        customPkgs.jcode
-        ## pi-durable — @earendil-works/pi-durable plus a small crash-safe CLI host.
-        customPkgs.pi-durable
-      ]
-      ## pi-agent-rust — Dicklesworthstone's Rust port of Pi (binary: pi-rust).
-      ## Prebuilt only for aarch64-darwin/x86_64-linux, source build on
-      ## x86_64-darwin; no aarch64-linux release, and the package's prebuilt
-      ## branch reads `source.version` unconditionally, so gate it here.
-      ++ lib.optional (lib.elem pkgs.stdenvNoCC.hostPlatform.system [
-        "aarch64-darwin"
-        "x86_64-linux"
-        "x86_64-darwin"
-      ])
-      customPkgs.pi-agent-rust
+      [customPkgs.jcode]
       ++ lib.optionals config.aiCoding.installArchivedTools (lib.attrValues archivedTools);
   };
 }
