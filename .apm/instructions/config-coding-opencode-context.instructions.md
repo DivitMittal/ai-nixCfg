@@ -1,6 +1,6 @@
 ---
 description: OpenCode setup with providers, themes, MCP/LSP servers; oh-my-opencode removed, ocx retained
-applyTo: "config/home/coding/opencode/**"
+applyTo: "config/home/harnesses/opencode/**"
 ---
 
 ## Overview

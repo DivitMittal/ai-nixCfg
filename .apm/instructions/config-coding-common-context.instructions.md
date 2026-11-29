@@ -1,6 +1,6 @@
 ---
 description: Pure data library with shared commands, skills, agents, rules metadata and lib helpers
-applyTo: "config/home/coding/_common/**"
+applyTo: "config/home/harnesses/_common/**"
 ---
 
 ## Overview
@@ -36,5 +36,5 @@ Pure data library: shared metadata, content readers, and lib helpers. Tool-speci
 ## Notes
 
 - Changes to metadata (commandMeta, skillMeta, agentMeta) ripple across all tools via each tool's generator.
-- Validate by evaluating one tool's `common.nix` directly: `nix eval --impure --expr 'import ./config/home/coding/claude/common.nix {...}'`.
+- Validate by evaluating one tool's `common.nix` directly: `nix eval --impure --expr 'import ./config/home/harnesses/claude/common.nix {...}'`.
 - Directory was renamed from `common` to `_common`; update any stale references.

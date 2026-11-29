@@ -96,11 +96,11 @@ graph TD
 
     CFG --> CHome[home/]
     CHome --> CSet[setup.nix]
-    CHome --> CCoding[coding/]
+    CHome --> CCoding[harnesses/]
     CHome --> CCli[cli/]
     CHome --> CCld[forge.nix]
     CHome --> CMcp[mcp.nix]
-    CHome --> CAsst[assistants/]
+    CHome --> CAsst[persistent/]
     CHome --> CVoic[voice/]
     CHome --> CBrws[browser.nix]
     CHome --> CGui[gui.nix]
@@ -141,7 +141,7 @@ The flake has four top-level trees, each auto-imported via `import-tree`:
 | `config/` | Personal `Cfg` home configuration — one composable layer | `import-tree` + `homeManagerModules.default` |
 | `pkgs/` | Custom packages re-exported via `packages.<system>` | Direct attribute set merge |
 
-`config/home/coding/_common/` is a **pure-data library** — it holds shared commands/skills/agents/rules that each tool's `common.nix` generator renders into the tool's native format. Content edits happen once; metadata ripples to every tool.
+`config/home/harnesses/_common/` is a **pure-data library** — it holds shared commands/skills/agents/rules that each tool's `common.nix` generator renders into the tool's native format. Content edits happen once; metadata ripples to every tool.
 
 ______________________________________________________________________
 
@@ -259,10 +259,10 @@ graph LR
     Setup --> UP[pi-nix<br/>homeManagerModules.default]
     Setup --> MH[homeManagerModules.default<br/>all of modules/home]
 
-    IT --> A[assistants/]
+    IT --> A[persistent/]
     IT --> B[browser.nix]
     IT --> C[forge.nix]
-    IT --> Cd[coding/]
+    IT --> Cd[harnesses/]
     IT --> Cl[cli/]
     IT --> G[gui.nix]
     IT --> M[mcp.nix]
@@ -285,7 +285,7 @@ Or import specific subsets by path:
 ```nix
 { inputs, ... }: {
   imports = [
-    (inputs.ai-nixCfg + "/config/home/coding")        # Agentic assistants only
+    (inputs.ai-nixCfg + "/config/home/harnesses")        # Agentic assistants only
     (inputs.ai-nixCfg + "/config/home/cli")           # LLM CLI tools only
     (inputs.ai-nixCfg + "/config/home/forge.nix")      # ML/model forge CLIs only
     (inputs.ai-nixCfg + "/config/home/mcp.nix")        # Shared MCP servers only
@@ -330,7 +330,7 @@ ______________________________________________________________________
 
 ## Tool Configurations
 
-Each tool under `config/home/coding/<tool>/` follows the same shape:
+Each tool under `config/home/harnesses/<tool>/` follows the same shape:
 
 | File | Purpose |
 |------|---------|
@@ -375,7 +375,7 @@ Each tool under `config/home/coding/<tool>/` follows the same shape:
 
 ### Codex background server
 
-Home Manager installs the pinned Codex CLI from `config/home/coding/codex/setup.nix`.
+Home Manager installs the pinned Codex CLI from `config/home/harnesses/codex/setup.nix`.
 This configuration enables `programs.codex.syncDaemon`, which syncs the managed
 background server during activation when it is running and its version differs
 from the CLI.
@@ -409,7 +409,7 @@ programs.codex = {
 
 Home Manager installs the generated manifest and image under `CODEX_HOME/pets`.
 Pico's original v2 sprite sheet is tracked in
-`config/home/coding/codex/pets/pico.png`, so rebuilding never depends on Downloads.
+`config/home/harnesses/codex/pets/pico.png`, so rebuilding never depends on Downloads.
 The module accepts 1536×1872 v1 and 1536×2288 v2 sheets. Codex CLI 0.171.0
 requires nine rows; the build keeps those animation rows and omits v2's two
 look-direction rows from the CLI copy, preserving the original source.
@@ -460,7 +460,7 @@ ______________________________________________________________________
 
 ## Shared Content Library (`_common`)
 
-`config/home/coding/_common/` holds shared commands, skills, agents, and rules as pure data. Each tool's `common.nix` consumes this library and renders content into the tool's native format (YAML frontmatter for Claude/Crush/Copilot, prompts for Codex, skill files for Pi, etc.).
+`config/home/harnesses/_common/` holds shared commands, skills, agents, and rules as pure data. Each tool's `common.nix` consumes this library and renders content into the tool's native format (YAML frontmatter for Claude/Crush/Copilot, prompts for Codex, skill files for Pi, etc.).
 
 ```mermaid
 graph LR
@@ -556,7 +556,7 @@ ______________________________________________________________________
 
 ## MCP Servers
 
-Defined in `config/home/mcp.nix` and applied via `programs.mcp.servers`. Toggleable per-tool via each `coding/<tool>/mcp.nix`.
+Defined in `config/home/mcp.nix` and applied via `programs.mcp.servers`. Toggleable per-tool via each `harnesses/<tool>/mcp.nix`.
 
 | Server | Type | Source | Purpose |
 |--------|------|--------|---------|
@@ -958,7 +958,7 @@ ______________________________________________________________________
 │   ├── default.nix             # Exports: Cfg, default
 │   ├── setup.nix               # Composes config/home/ + upstream modules
 │   └── home/
-│       ├── coding/             # Agentic coding assistants
+│       ├── harnesses/          # Agentic coding harnesses
 │       │   ├── _common/        # Pure data library
 │       │   │   ├── commands/   # 12 reusable commands
 │       │   │   ├── skills/     # 3 skills
@@ -972,24 +972,25 @@ ______________________________________________________________________
 │       │   ├── opencode/       # Providers, themes, formatters, LSP, plugins
 │       │   ├── crush/          # Crush settings, MCP, LSP, permissions
 │       │   ├── antigravity-cli/# Antigravity CLI settings + global skills
-│       │   ├── pi/             # Pi coding agent + 14 extensions
-│       │   ├── higgsfield.nix  # Higgsfield CLI + opt-in Claude plugin (skills + MCP)
-│       │   ├── elevenlabs.nix  # ElevenLabs CLI + opt-in skills (hosted MCP not global)
+│       │   ├── pi/             # Pi coding agent, pi-rust, pi-durable + 14 extensions
 │       │   └── misc.nix        # Misc CLI tools (happy-coder, zai, mmx-cli, zoetrope)
-│       ├── assistants/         # Standalone assistants
+│       ├── persistent/         # Persistent (always-on) harnesses
 │       │   ├── hermes-agent/   # Hermes Agent setup
 │       │   └── openclaw/       # OpenClaw setup (aarch64-darwin)
 │       ├── cli/                # LLM CLI tools
 │       │   ├── aichat.nix      # Multi-provider LLM client (OpenRouter zoo)
 │       │   ├── fabric.nix      # Pattern-based AI workflows
 │       │   ├── vcs.nix         # geminicommit, aicommit2
-│       │   └── retrival.nix    # ck, codegraph, dolt
+│       │   ├── retrival.nix    # ck, codegraph, dolt
+│       │   ├── higgsfield.nix  # Higgsfield CLI + opt-in Claude plugin (skills + MCP)
+│       │   └── elevenlabs.nix  # ElevenLabs CLI + opt-in skills (hosted MCP not global)
 │       ├── optimization/       # Token optimization stack
 │       │   ├── headroom.nix    # headroom proxy + shell aliases
 │       │   ├── rtk.nix         # rtk CLI wrapper
-│       │   └── ponytail.nix    # Ponytail plugin config
+│       │   ├── ponytail.nix    # Ponytail plugin config
+│       │   └── caveman.nix     # caveman CLI
 │       ├── multiplexers.nix    # herdr + kolu
-│       ├── orchestration.nix   # ruflo, caveman, gastown, zeroshot, mardi-gras
+│       ├── orchestration.nix   # ruflo, gastown, zeroshot, mardi-gras
 │       ├── tasks.nix           # bead (bd), Beads-Viewer (bv)
 │       ├── review.nix          # lumen
 │       ├── cliproxyapi/        # CLIProxyAPI(Plus) settings
@@ -1037,7 +1038,7 @@ ______________________________________________________________________
 | **Conditionals** | `mkIf`, `mkMerge`, `optionalAttrs`, `filterAttrs` — no `with` |
 | **Naming** | kebab-case options and attrs; concise locals (`cfg`) |
 | **Paths** | `xdg.configFile` for XDG paths; `home.file` for dotfiles; `pkgs.formats.json {}` / `pkgs.formats.yaml {}` for generated config |
-| **Auto-import** | `customLib.scanPaths` from `OS-nixCfg` for `flake/`, `modules/home/`, `flake/actions/` |
+| **Auto-import** | `customLib.scanPaths` from `infra-nixCfg` for `flake/`, `modules/home/`, `flake/actions/` |
 | **Formatting** | `nix fmt` runs `alejandra` + `deadnix` + `statix` |
 | **EditorConfig** | UTF-8, LF, 2-space indent, trim trailing whitespace |
 
@@ -1101,7 +1102,7 @@ ______________________________________________________________________
 
 ## Related Repositories
 
-- [DivitMittal/OS-nixCfg](https://github.com/DivitMittal/OS-nixCfg) — Main Nix configurations repository (provides `customLib.scanPaths` and `customLib.mkUvxBin`)
+- [DivitMittal/infra-nixCfg](https://github.com/DivitMittal/infra-nixCfg) — Main Nix configurations repository (provides `customLib.scanPaths` and `customLib.mkUvxBin`)
 
 ______________________________________________________________________
 
@@ -1109,4 +1110,4 @@ ______________________________________________________________________
 
 Context files (`AGENTS.md`, `.claude/rules/*.md`) are checked in but `.claude/agents/`, `.codex/`, `.opencode/` per-project state is generated — run `apm compile` before exploring the repo to get directory-level guidance.
 
-The shared content library at `config/home/coding/_common/` is the canonical source for commands/skills/agents/rules — do **not** duplicate content in tool-specific directories; modify the common markdown and let the tool generators re-render.
+The shared content library at `config/home/harnesses/_common/` is the canonical source for commands/skills/agents/rules — do **not** duplicate content in tool-specific directories; modify the common markdown and let the tool generators re-render.

@@ -7,7 +7,7 @@ applyTo: "**"
 
 ## OVERVIEW
 
-Nix flake with home-manager modules and personal configs for AI coding assistants (Claude Code, Codex, GitHub Copilot CLI, Gemini, OpenCode, OpenClaw, Crush), LLM CLI/workflow tools, and custom packages (wacli, discrawl). Uses flake-parts, home-manager, treefmt-nix, git-hooks, actions-nix, nix-direnv; imports customLib from OS-nixCfg for scanPaths.
+Nix flake with home-manager modules and personal configs for AI coding assistants (Claude Code, Codex, GitHub Copilot CLI, Gemini, OpenCode, OpenClaw, Crush), LLM CLI/workflow tools, and custom packages (wacli, discrawl). Uses flake-parts, home-manager, treefmt-nix, git-hooks, actions-nix, nix-direnv; imports customLib from infra-nixCfg for scanPaths.
 
 ## STRUCTURE
 
@@ -15,7 +15,7 @@ Nix flake with home-manager modules and personal configs for AI coding assistant
 ./
 ├── flake/                 # flake-parts modules: actions/, apps.nix, checks.nix, devshells.nix, formatters.nix
 ├── modules/home/          # reusable home-manager modules (claude-code, codex, github-copilot, crush)
-├── config/home/           # personal configs: coding/ per tool, cli/, forge.nix, mcp.nix, workflows.nix
+├── config/home/           # personal configs: harnesses/ per tool, cli/, forge.nix, mcp.nix, workflows.nix
 ├── pkgs/                  # custom packages (pkgs/custom/wacli) + default export
 ├── .github/workflows/     # autogen from flake/actions (do not hand-edit)
 └── AGENTS.md              # this file
@@ -26,10 +26,10 @@ Nix flake with home-manager modules and personal configs for AI coding assistant
 | Task | Location | Notes |
 |------|----------|-------|
 | Add/understand modules | modules/home/*.nix | Follow standard header; typed options; mkIf cfg.enable |
-| AI coding generators | config/home/coding/\_common/default.nix | Shared commands/skills/agents/rules library (pure data) |
-| Tool-specific generators | config/home/coding/{claude,codex,copilot,crush,gemini,opencode}/common.nix | Each owns its mk* generators |
-| Tool configs | config/home/coding/{claude,codex,copilot,crush,gemini,opencode}/ | Per-tool setup/settings/mcp/permissions |
-| Assistant configs | config/home/coding/assistants/{hermes-agent,openclaw}/ | Standalone assistant setup |
+| AI coding generators | config/home/harnesses/\_common/default.nix | Shared commands/skills/agents/rules library (pure data) |
+| Tool-specific generators | config/home/harnesses/{claude,codex,copilot,crush,gemini,opencode}/common.nix | Each owns its mk* generators |
+| Tool configs | config/home/harnesses/{claude,codex,copilot,crush,gemini,opencode}/ | Per-tool setup/settings/mcp/permissions |
+| Persistent harnesses | config/home/persistent/{hermes-agent,openclaw}/ | Always-on persistent agent setup |
 | CLI tools | config/home/cli/*.nix | aichat, fabric, vcs |
 | CI/formatting/hooks | flake/actions/*, flake/formatters.nix, flake/checks.nix | Render workflows via nix run .#render-workflows |
 
@@ -37,9 +37,9 @@ Nix flake with home-manager modules and personal configs for AI coding assistant
 
 | Symbol | Type | Location | Role |
 |--------|------|----------|------|
-| mkClaudeCommand/mkCodexPrompt/... | functions | config/home/coding/{tool}/common.nix | Generate tool-specific frontmatter + files |
+| mkClaudeCommand/mkCodexPrompt/... | functions | config/home/harnesses/{tool}/common.nix | Generate tool-specific frontmatter + files |
 | mcpServerType/permissionsType | submodules | modules/home/{github-copilot,crush}.nix | Typed MCP/LSP/permission configs |
-| commandMeta/skillMeta/agentMeta | attrsets | config/home/coding/\_common/{commands,skills,agents}/default.nix | Shared metadata consumed by all tool generators |
+| commandMeta/skillMeta/agentMeta | attrsets | config/home/harnesses/\_common/{commands,skills,agents}/default.nix | Shared metadata consumed by all tool generators |
 
 ## CONVENTIONS
 
@@ -59,7 +59,7 @@ Nix flake with home-manager modules and personal configs for AI coding assistant
 ## UNIQUE STYLES
 
 - `customLib.scanPaths` auto-import pattern in flake/, modules/home/, flake/actions/.
-- `config/home/coding/_common/` exports pure data (metadata + content readers); tool-specific generation lives in each tool's `common.nix`.
+- `config/home/harnesses/_common/` exports pure data (metadata + content readers); tool-specific generation lives in each tool's `common.nix`.
 
 ## COMMANDS
 
@@ -77,5 +77,5 @@ nix run .#pre-commit
 - Primary validation via flake check; no traditional unit tests.
 - Direnv enabled (.envrc) for nix-direnv; allow before working.
 - If modifying flake/actions, rerun `nix run .#render-workflows` and commit YAML outputs.
-- OpenClaw (`config/home/coding/assistants/openclaw/`) is a minimal tool with only `setup.nix`.
+- OpenClaw (`config/home/persistent/openclaw/`) is a minimal tool with only `setup.nix`.
 - Custom packages live under `pkgs/custom/` (e.g. `pkgs/custom/wacli`); `pkgs/default.nix` re-exports them.
