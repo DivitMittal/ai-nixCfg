@@ -18,8 +18,6 @@
       if isX86Darwin
       then customLib.mkBunxBin "ax" "github:yusukebe/ax"
       else customPkgs.ax;
-    ## mmx-cli — MiniMax CLI (binary: mmx)
-    mmx-cli = customLib.mkBunxBin "mmx" "mmx-cli";
   };
   archivedTools =
     {
@@ -32,6 +30,8 @@
         if isX86Darwin
         then pkgs.goose-cli
         else customPkgs.goose-cli;
+      ## mmx-cli — MiniMax CLI (binary: mmx)
+      mmx-cli = customLib.mkBunxBin "mmx" "mmx-cli";
       lazycodex = customLib.mkBunxBin "lazycodex" "lazycodex-ai";
     }
     // lib.optionalAttrs (!isX86Darwin) {inherit (customPkgs) terminal-use;};
