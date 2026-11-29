@@ -6,7 +6,6 @@ license: MIT
 target:
   - claude
   - codex
-  - opencode
 type: instructions
 
 dependencies:
