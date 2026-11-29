@@ -202,16 +202,16 @@ in {
     ## pi-agent-rust: Dicklesworthstone's Rust port of Pi.
     ++ lib.optional hasPiRust customPkgs.pi-agent-rust
     ++ lib.optionals hasLegacyPiBundle (
-    [
-      pkgs.nil
-      pkgs.basedpyright
-      pkgs.typescript-language-server
-      pkgs.typescript
-      pkgs.gopls
-      pkgs.go
-    ]
-    ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
-      pkgs.wl-clipboard
-    ]
-  );
+      [
+        pkgs.nil
+        pkgs.basedpyright
+        pkgs.typescript-language-server
+        pkgs.typescript
+        pkgs.gopls
+        pkgs.go
+      ]
+      ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
+        pkgs.wl-clipboard
+      ]
+    );
 }

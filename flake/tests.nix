@@ -341,13 +341,14 @@
         };
       }).home.file;
   in {
-    checks.jcode-settings = pkgs.runCommand "jcode-settings-tests" {
-      nativeBuildInputs = [(pkgs.python3.withPackages (ps: [ps.tomlkit]))];
-    } ''
-      export PYTHONDONTWRITEBYTECODE=1
-      python ${../modules/home/jcode}/test_merge_settings.py
-      touch $out
-    '';
+    checks.jcode-settings =
+      pkgs.runCommand "jcode-settings-tests" {
+        nativeBuildInputs = [(pkgs.python3.withPackages (ps: [ps.tomlkit]))];
+      } ''
+        export PYTHONDONTWRITEBYTECODE=1
+        python ${../modules/home/jcode}/test_merge_settings.py
+        touch $out
+      '';
 
     checks.module-tests =
       pkgs.runCommand "ai-nixCfg-module-tests" {

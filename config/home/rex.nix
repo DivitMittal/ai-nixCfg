@@ -1,5 +1,8 @@
-{ lib, options, ... }:
 {
+  lib,
+  options,
+  ...
+}: {
   # Rex ships the Claude Code resume rule. Narrow it rather than registering
   # another rule: never automatically relaunch a permissions-bypassing session.
   # https://www.superlogical.com/rex/docs/features/session-restore
