@@ -12,7 +12,7 @@ in {
   ## also available directly in nixpkgs-26.05-darwin (the pin already used
   ## for x86_64-darwin), unlike the rest of llm-agents.nix's packages.
   ## Wired in as headroom's context tool (HEADROOM_CONTEXT_TOOL = "rtk" in
-  ## optimization/headroom.nix); run `rtk init -g` per agent to install the
+  ## proxy/headroom.nix); run `rtk init -g` per agent to install the
   ## auto-rewrite hook.
   ## toon — token-oriented object notation CLI for compact agent data
   ## exchange. Not in nixpkgs; npm-published as `@toon-format/cli` (bin:
