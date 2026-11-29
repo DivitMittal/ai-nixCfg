@@ -8,7 +8,7 @@
 
   cfg = config.aiNixCfg.voice;
   hasBrewCasks = pkgs ? brewCasks;
-  hasVoiceCasks = hasBrewCasks && pkgs.brewCasks ? wispr-flow && pkgs.brewCasks ? talon;
+  hasVoiceCasks = hasBrewCasks && pkgs.brewCasks ? wispr-flow && pkgs.brewCasks ? talon && pkgs.brewCasks ? handy;
   installCasks = cfg.installDarwinApps && pkgs.stdenv.isDarwin && hasVoiceCasks;
 
   ## The talon cask is `sha256 = no_check` against an unversioned "latest" URL,
@@ -58,8 +58,11 @@ in {
     }
 
     (mkIf installCasks {
-      ## Wispr Flow dictation
-      home.packages = [pkgs.brewCasks.wispr-flow];
+      ## Wispr Flow dictation, Handy offline speech-to-text
+      home.packages = [
+        pkgs.brewCasks.wispr-flow
+        (pkgs.brewCasks.handy.override {variation = "tahoe";})
+      ];
 
       ## programs.talon installs its package; on Darwin talon-nix has none
       programs.talon.package = talonCask;
