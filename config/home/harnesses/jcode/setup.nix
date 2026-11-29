@@ -1,8 +1,11 @@
 {
+  config,
   pkgs,
   ai-nixCfg,
   ...
-}: {
+}: let
+  proxy = config.programs.cliproxyapi;
+in {
   programs.jcode = {
     enable = true;
     package = ai-nixCfg.packages.${pkgs.stdenvNoCC.hostPlatform.system}.jcode;
@@ -27,8 +30,18 @@
       };
     };
 
-    providerSettings = {
-      lappkart = "JCODE_PROVIDER_LAPPKART_API_KEY";
+    ## Keys go in `${config.programs.jcode.configDir}/provider-<name>.env`
+    ## as `JCODE_PROVIDER_<NAME>_API_KEY=...`.
+    providers = {
+      ## The LAN-wide CLIProxyAPI on T3 (all OAuth accounts + API-key providers).
+      cliproxy = {
+        baseUrl = "${proxy.endpoint}/v1";
+        defaultModel = "gpt-5.6-sol";
+        models = ["gpt-5.6-sol" "claude-sonnet-4-6" "claude-opus-4-6-thinking" "gemini-3-flash"];
+      };
+      ## Subscribed OpenAI-compatible proxy, used directly so it still works
+      ## when T3 is down.
+      proxion.baseUrl = "https://api.proxion.in/v1";
     };
   };
 }

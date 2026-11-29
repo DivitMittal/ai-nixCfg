@@ -734,34 +734,39 @@ Herdr keybindings:
 
 ### CLIProxyAPI(Plus) (`config/home/proxy/cliproxyapi/`, `modules/home/cliproxyapi.nix`)
 
-Runs `cli-proxy-api-plus` as a background user service (launchd agent on Darwin,
-systemd user unit on Linux) on `127.0.0.1:8317`, fronting both OAuth-backed
-providers (gemini, codex, agy, qwen, kiro, ghcp, kimi, cursor, etc.) and
-custom OpenAI-compatible providers (z-ai, minimax, openrouter) behind one
-Anthropic- and OpenAI-compatible endpoint. Logs go to
-`~/Library/Logs/cliproxyapi.log` on Darwin and the journal on Linux.
+One LAN-wide `cli-proxy-api-plus` runs on T3 (`http://192.168.2.8:8317`,
+infra-nixCfg `hosts/nixos/T3/cliproxyapi.nix`). It holds every OAuth account
+(codex, antigravity, copilot, kiro, kimi, qwen, xai, ...) and every API-key
+provider, behind one Anthropic- and OpenAI-compatible endpoint. Provider keys
+live on T3 in `/var/lib/cliproxyapi/secrets/<provider-name>-api-key` and are
+merged in at service start, never in git.
+
+Every home config sets `programs.cliproxyapi.remote`, so clients point at T3
+and no local service runs. Unset `remote.url` to go back to a local
+`127.0.0.1:8317` service (launchd agent on Darwin, systemd user unit on Linux).
 
 Clients are opt-in under `programs.cliproxyapi.clients`:
 
 | Option | Effect | Default here |
 |--------|--------|--------------|
-| `clients.openai` | exports `OPENAI_BASE_URL`/`OPENAI_API_KEY` (codex, opencode, jcode, forgecode, …) | on |
-| `clients.claudeCode` | sets `ANTHROPIC_BASE_URL`/`ANTHROPIC_AUTH_TOKEN` in Claude Code's settings, replacing its own login | off |
+| `clients.openai` | exports `OPENAI_BASE_URL`/`OPENAI_API_KEY` (codex, opencode, forgecode, …) | on |
+| `clients.claudeCode` | sets `ANTHROPIC_BASE_URL`/`ANTHROPIC_AUTH_TOKEN` in Claude Code's settings, replacing its own login | on |
 
-goose, jcode, Pi, pi-rust, zerostack and Hermes ignore `OPENAI_BASE_URL`, so
+goose, Pi, pi-rust, zerostack and Hermes ignore `OPENAI_BASE_URL`, so
 `config/home/proxy/cliproxyapi/harnesses.nix` wires each one up, and pins Claude
-Code's model tiers for when `clients.claudeCode` is on. Cursor and Antigravity
-CLI have no base-URL override.
+Code's model tiers. Cursor and Antigravity CLI have no base-URL override.
 
-Only turn on `clients.claudeCode` once the proxy has an account serving the
-models you use (e.g. `cli-proxy-api-plus -claude-login`).
+Jcode gets named profiles from `programs.jcode.providers`
+(`config/home/harnesses/jcode/setup.nix`): `cliproxy` (T3) and `proxion`
+(direct). Use `jcode --provider-profile cliproxy -m <model>` or `/model`. Keys
+go in `provider-<name>.env` under Jcode's config dir
+(`~/Library/Application Support/jcode` on Darwin, `~/.config/jcode` on Linux)
+as `JCODE_PROVIDER_<NAME>_API_KEY=...`. Activation only creates missing
+placeholders and never truncates an existing key file.
 
-OAuth accounts live in `~/.config/cliproxyapi/auth`; add them with the
-binary's login flags (e.g. `cli-proxy-api-plus -codex-login`). Provider API keys are left out
-of the repo by design — populate them via the dashboard at
-`http://localhost:8317` or inject them from a secret manager by overriding
-`programs.cliproxyapi.settings.openai-compatibility` downstream. The
-activation merge keys providers by `name`, so runtime-added keys survive.
+Add OAuth accounts on T3 with the binary's login flags (e.g.
+`cli-proxy-api-plus -config /var/lib/cliproxyapi/config.yaml -codex-login`) or
+the dashboard at `http://192.168.2.8:8317/management.html`.
 
 ### Usage (`config/home/usage.nix`)
 

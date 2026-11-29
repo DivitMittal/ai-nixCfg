@@ -7,7 +7,7 @@
   cfg = config.programs.cliproxyapi;
   baseUrl = cfg.endpoint;
   apiKeyEnv = "OPENAI_API_KEY";
-  apiKey = builtins.elemAt cfg.settings.api-keys 0;
+  apiKey = cfg.clientApiKey;
   defaultModel = "gpt-5.6-sol";
 
   piModels = (pkgs.formats.json {}).generate "pi-models.json" {
