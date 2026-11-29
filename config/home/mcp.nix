@@ -1,5 +1,4 @@
 {
-  pkgs,
   customLib,
   ...
 }: let
