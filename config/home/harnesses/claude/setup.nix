@@ -1,4 +1,5 @@
 {
+  config,
   pkgs,
   lib,
   options,
@@ -7,6 +8,10 @@
   ...
 }: let
   customPkgs = ai-nixCfg.packages.${pkgs.stdenvNoCC.hostPlatform.system};
+  home = config.home.homeDirectory;
+  # XDG location (home-manager's 26.11 default). HM exports CLAUDE_CONFIG_DIR
+  # for any non-~/.claude path, and Claude then keeps .claude.json in it too.
+  configDir = "${config.xdg.configHome}/claude";
 in {
   programs.claude-code =
     {
@@ -26,5 +31,27 @@ in {
     # option, so only set it where it exists.
     // lib.optionalAttrs (options.programs.claude-code ? mutableSettings) {
       mutableSettings = true;
+    }
+    # Older home-manager pins have no configDir option and stay on ~/.claude.
+    // lib.optionalAttrs (options.programs.claude-code ? configDir) {
+      configDir = lib.mkDefault configDir;
     };
+
+  # One-time move of legacy state before HM writes into the new dir. Never
+  # overwrites anything already at the destination.
+  home.activation.migrateClaudeToXdg = lib.mkIf (config.programs.claude-code.configDir or null == configDir) (
+    lib.hm.dag.entryBefore ["writeBoundary"] ''
+      if [ -d "${home}/.claude" ] && [ ! -L "${home}/.claude" ] && [ ! -e "${configDir}" ]; then
+        run mkdir -p "$(dirname "${configDir}")"
+        run mv "${home}/.claude" "${configDir}"
+      fi
+      if [ -f "${home}/.claude.json" ] && [ ! -e "${configDir}/.claude.json" ]; then
+        run mkdir -p "${configDir}"
+        run mv "${home}/.claude.json" "${configDir}/.claude.json"
+      fi
+      if [ -e "${home}/.claude" ] || [ -e "${home}/.claude.json" ]; then
+        warnEcho "Legacy ~/.claude or ~/.claude.json still present; merge into ${configDir} by hand."
+      fi
+    ''
+  );
 }

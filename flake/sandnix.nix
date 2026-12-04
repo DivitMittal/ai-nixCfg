@@ -11,12 +11,12 @@
       };
       cli = {
         rw = [
-          "$HOME/.claude"
-          "$HOME/.claude.json"
+          "$HOME/.config/claude"
         ];
         rwx = ["."];
         env = [
           "HOME"
+          "CLAUDE_CONFIG_DIR"
           "ANTHROPIC_API_KEY"
           "ANTHROPIC_BASE_URL"
           "ANTHROPIC_MODEL"
