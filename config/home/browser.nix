@@ -21,8 +21,14 @@ in {
     ## `terminal-browser action` is an agent-browser compatible CLI.
     ++ lib.optional pkgs.stdenvNoCC.hostPlatform.isDarwin customPkgs.terminal-browser;
 
-  # Lightpanda sends usage telemetry by default; opt out.
-  home.sessionVariables.LIGHTPANDA_DISABLE_TELEMETRY = "true";
+  home.sessionVariables = {
+    # Lightpanda sends usage telemetry by default; opt out.
+    LIGHTPANDA_DISABLE_TELEMETRY = "true";
+    # Make agent-browser drive Lightpanda (found on PATH via customPkgs.lightpanda).
+    # No AGENT_BROWSER_EXECUTABLE_PATH, so `--engine chrome` still works when
+    # a page needs full Chrome (profiles, headed mode).
+    AGENT_BROWSER_ENGINE = "lightpanda";
+  };
 
   programs.mcp.servers.playwright = {
     type = "stdio";
