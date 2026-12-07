@@ -2,6 +2,7 @@
   sources = pkgs.callPackage ../_sources/generated.nix {};
 in
   {
+    agent-browser = pkgs.callPackage ./agent-browser/package.nix {inherit sources;};
     discrawl = pkgs.callPackage ./discrawl/package.nix {inherit sources;};
     elevenlabs-cli = pkgs.callPackage ./elevenlabs-cli/package.nix {inherit sources;};
     elevenlabs-skills = pkgs.callPackage ./elevenlabs-skills/package.nix {inherit sources;};

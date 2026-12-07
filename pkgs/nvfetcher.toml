@@ -263,3 +263,26 @@ fetch.url = "https://github.com/zenbu-labs/terminal-browser/releases/download/$v
 src.github_tag = "zenbu-labs/terminal-browser"
 src.include_regex = "^v[0-9].*"
 fetch.url = "https://github.com/zenbu-labs/terminal-browser/releases/download/$ver/terminal-browser-darwin-arm64.tar.gz"
+
+# agent-browser: prebuilt native release binaries, one entry per platform.
+# The npm package wraps these via a postinstall that bunx skips, which hangs.
+# Linux uses the static musl builds so no patchelf is needed.
+[agent-browser-x86_64-linux]
+src.github = "vercel-labs/agent-browser"
+src.exclude_regex = "-rc|beta|alpha"
+fetch.url = "https://github.com/vercel-labs/agent-browser/releases/download/$ver/agent-browser-linux-musl-x64"
+
+[agent-browser-aarch64-linux]
+src.github = "vercel-labs/agent-browser"
+src.exclude_regex = "-rc|beta|alpha"
+fetch.url = "https://github.com/vercel-labs/agent-browser/releases/download/$ver/agent-browser-linux-musl-arm64"
+
+[agent-browser-x86_64-darwin]
+src.github = "vercel-labs/agent-browser"
+src.exclude_regex = "-rc|beta|alpha"
+fetch.url = "https://github.com/vercel-labs/agent-browser/releases/download/$ver/agent-browser-darwin-x64"
+
+[agent-browser-aarch64-darwin]
+src.github = "vercel-labs/agent-browser"
+src.exclude_regex = "-rc|beta|alpha"
+fetch.url = "https://github.com/vercel-labs/agent-browser/releases/download/$ver/agent-browser-darwin-arm64"

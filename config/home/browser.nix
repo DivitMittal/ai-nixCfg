@@ -13,9 +13,9 @@ in {
       customPkgs.lightpanda
 
       ## agent-browser — headless browser automation CLI for AI agents.
-      ## Run the upstream npm package via `bun x` on all platforms, which avoids
-      ## the Nix source build and its pnpm dependency fetch.
-      (customLib.mkBunxBin "agent-browser" "agent-browser")
+      ## Prebuilt native release binary (pkgs/custom/agent-browser). The bunx
+      ## wrapper hung because bunx skips the npm postinstall that links it.
+      customPkgs.agent-browser
     ]
     ## terminal-browser — real browser rendered in the terminal (kitty graphics);
     ## `terminal-browser action` is an agent-browser compatible CLI.

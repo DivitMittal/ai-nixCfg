@@ -1,4 +1,64 @@
 {
+    "agent-browser-aarch64-darwin": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "agent-browser-aarch64-darwin",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-vdZlzd78xhSI4P/jg9eu4z1Ht6a1s23HWuENHoJ4Jvc=",
+            "type": "url",
+            "url": "https://github.com/vercel-labs/agent-browser/releases/download/v0.45.0/agent-browser-darwin-arm64"
+        },
+        "version": "v0.45.0"
+    },
+    "agent-browser-aarch64-linux": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "agent-browser-aarch64-linux",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-0hmUnPRIAcyRRv00aEmXDYWEWO7I9JvP5TxHX3w5L7M=",
+            "type": "url",
+            "url": "https://github.com/vercel-labs/agent-browser/releases/download/v0.45.0/agent-browser-linux-musl-arm64"
+        },
+        "version": "v0.45.0"
+    },
+    "agent-browser-x86_64-darwin": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "agent-browser-x86_64-darwin",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-RpYWevTJA5TBzR2njUYfOb0HTT4NaGrFfPZ7KeKLIXE=",
+            "type": "url",
+            "url": "https://github.com/vercel-labs/agent-browser/releases/download/v0.45.0/agent-browser-darwin-x64"
+        },
+        "version": "v0.45.0"
+    },
+    "agent-browser-x86_64-linux": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "agent-browser-x86_64-linux",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-L1RtZNz1+sqUuLmO/6eCM//iXeHXt4yDkqxETm6YWLM=",
+            "type": "url",
+            "url": "https://github.com/vercel-labs/agent-browser/releases/download/v0.45.0/agent-browser-linux-musl-x64"
+        },
+        "version": "v0.45.0"
+    },
     "cliproxyapi-plus-aarch64-darwin": {
         "cargoLock": null,
         "date": null,
