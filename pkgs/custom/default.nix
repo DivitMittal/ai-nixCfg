@@ -16,6 +16,7 @@ in
     jcode = pkgs.callPackage ./jcode/package.nix {inherit sources;};
     leetui = pkgs.callPackage ./leetui/package.nix {inherit sources;};
     lightpanda = pkgs.callPackage ./lightpanda/package.nix {inherit sources;};
+    lumen = pkgs.callPackage ./lumen/package.nix {inherit sources;};
     pi-agent-rust = pkgs.callPackage ./pi-agent-rust/package.nix {inherit sources;};
     pi-durable = pkgs.callPackage ./pi-durable/package.nix {};
     zai = pkgs.callPackage ./zai/package.nix {inherit sources;};
@@ -23,7 +24,6 @@ in
   }
   // pkgs.lib.optionalAttrs (pkgs.stdenvNoCC.hostPlatform.system == "x86_64-darwin") {
     antigravity-cli = pkgs.callPackage ./antigravity-cli/package.nix {};
-    lumen = pkgs.callPackage ./lumen/package.nix {inherit sources;};
   }
   // pkgs.lib.optionalAttrs pkgs.stdenvNoCC.hostPlatform.isDarwin {
     terminal-browser = pkgs.callPackage ./terminal-browser/package.nix {inherit sources;};
