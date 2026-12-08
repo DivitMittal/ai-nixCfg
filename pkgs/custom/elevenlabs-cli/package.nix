@@ -5,6 +5,7 @@
   makeWrapper,
   glibc,
   gcc-unwrapped,
+  openssl,
   sources,
 }: let
   # nvfetcher tracks one entry per platform release archive; select by current system.
@@ -27,6 +28,7 @@ in
     buildInputs = lib.optionals stdenvNoCC.hostPlatform.isLinux [
       glibc
       gcc-unwrapped.lib
+      openssl
     ];
 
     # The store copy can't self-update. Telemetry is opt-out upstream
