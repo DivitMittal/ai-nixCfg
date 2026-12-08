@@ -9,7 +9,9 @@
   customPkgs = ai-nixCfg.packages.${pkgs.stdenvNoCC.hostPlatform.system};
   isX86Darwin = pkgs.stdenvNoCC.hostPlatform.system == "x86_64-darwin";
   activeTools = {
-    inherit (customPkgs) jcode zoetrope zehn cursor-agent;
+    inherit (customPkgs) jcode zoetrope cursor-agent;
+    # zehn's zig source no longer builds on zig 0.15 or 0.17 (std.process.Init
+    # was removed). Off until upstream builds again.
     grok =
       if isX86Darwin
       then customLib.mkBunxBin "grok" "@xai-official/grok@1.0.89"
