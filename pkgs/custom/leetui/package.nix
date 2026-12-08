@@ -4,6 +4,7 @@
   autoPatchelfHook,
   glibc,
   gcc-unwrapped,
+  openssl,
   sources,
 }: let
   # Release binary, published for x86_64-linux only.
@@ -23,6 +24,7 @@ in
     buildInputs = [
       glibc
       gcc-unwrapped.lib
+      openssl
     ];
 
     installPhase = ''
