@@ -1,19 +1,30 @@
 {
   lib,
-  stdenv,
-  zig_0_15,
+  stdenvNoCC,
   sources,
 }: let
-  inherit (sources.zehn) version src;
+  # Prebuilt binaries from the rolling `nightly` release tag, pinned by commit
+  # in nvfetcher. The version-tagged source no longer builds on zig 0.15 or 0.17.
+  source = sources.${"zehn-${stdenvNoCC.hostPlatform.system}"} or null;
 in
-  stdenv.mkDerivation {
+  lib.throwIfNot (source != null) "zehn: unsupported system ${stdenvNoCC.hostPlatform.system}"
+  stdenvNoCC.mkDerivation (_finalAttrs: {
     pname = "zehn";
-    inherit version src;
+    version = source.version;
+    inherit (source) src;
 
-    nativeBuildInputs = [zig_0_15.hook];
+    sourceRoot = ".";
+    dontConfigure = true;
+    dontBuild = true;
+
+    installPhase = ''
+      runHook preInstall
+      install -Dm755 */zehn $out/bin/zehn
+      runHook postInstall
+    '';
 
     meta = {
-      description = "Fuzzy-find any prompt across claude, codex, pi & opencode histories, then resume that session";
+      description = "Fuzzy-find any prompt across claude, codex, pi and opencode histories, then resume that session";
       homepage = "https://github.com/al3rez/zehn";
       license = {
         fullName = "PolyForm Noncommercial 1.0.0";
@@ -21,7 +32,8 @@ in
         free = false;
       };
       maintainers = with lib.maintainers; [DivitMittal];
-      platforms = lib.platforms.unix;
+      platforms = ["x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin"];
       mainProgram = "zehn";
+      sourceProvenance = [lib.sourceTypes.binaryNativeCode];
     };
-  }
+  })

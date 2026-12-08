@@ -222,6 +222,14 @@
       sha256 = "sha256-coOkQX/th3Ip/YkEkXOju0aTaKPew3yizDHEiV+zpq0=";
     };
   };
+  leetui-x86_64-linux = {
+    pname = "leetui-x86_64-linux";
+    version = "v0.6.1";
+    src = fetchurl {
+      url = "https://github.com/akarsh1995/leetcode-tui/releases/download/v0.6.1/leetui-v0.6.1-x86_64-unknown-linux-gnu.tar.gz";
+      sha256 = "sha256-fSMA4D0vFYnPKBLJyem+NfWdQ31mmbDVxVNPXU7W8rY=";
+    };
+  };
   lightpanda-aarch64-darwin = {
     pname = "lightpanda-aarch64-darwin";
     version = "1.0.7";
@@ -254,12 +262,36 @@
       sha256 = "sha256-lVSRhjsO7IySogk2lyBdMxqJRBdJZbo/dyxnSS46TRY=";
     };
   };
+  lumen-aarch64-darwin = {
+    pname = "lumen-aarch64-darwin";
+    version = "v2.32.0";
+    src = fetchurl {
+      url = "https://github.com/jnsahaj/lumen/releases/download/v2.32.0/lumen-aarch64-apple-darwin.tar.gz";
+      sha256 = "sha256-RTd+yW8o+bnBgxy1L9XSHj+LxYwvHdirt5ukTT7zNTc=";
+    };
+  };
+  lumen-aarch64-linux = {
+    pname = "lumen-aarch64-linux";
+    version = "v2.32.0";
+    src = fetchurl {
+      url = "https://github.com/jnsahaj/lumen/releases/download/v2.32.0/lumen-aarch64-unknown-linux-musl.tar.gz";
+      sha256 = "sha256-zX1MRiSehRkrdiH5J7aDEbDh7I6dQKf77hjCh/Q48EU=";
+    };
+  };
   lumen-x86_64-darwin = {
     pname = "lumen-x86_64-darwin";
     version = "v2.32.0";
     src = fetchurl {
       url = "https://github.com/jnsahaj/lumen/releases/download/v2.32.0/lumen-x86_64-apple-darwin.tar.gz";
       sha256 = "sha256-JUAQoRj7IlVlWJxWQR1RsnUh/MWpuUpdz5ov5wbZLpY=";
+    };
+  };
+  lumen-x86_64-linux = {
+    pname = "lumen-x86_64-linux";
+    version = "v2.32.0";
+    src = fetchurl {
+      url = "https://github.com/jnsahaj/lumen/releases/download/v2.32.0/lumen-x86_64-unknown-linux-musl.tar.gz";
+      sha256 = "sha256-YMruSCeHYtAXtmJktrAVxwbJVuBiMKdLaBBjyc+lb9Q=";
     };
   };
   pi-agent-rust-aarch64-darwin = {
@@ -320,18 +352,18 @@
   };
   terminal-browser-aarch64-darwin = {
     pname = "terminal-browser-aarch64-darwin";
-    version = "v0.16.7";
+    version = "v0.19.0";
     src = fetchurl {
-      url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.7/terminal-browser-darwin-arm64.tar.gz";
-      sha256 = "sha256-Y9lRkIM689Cm5X+CZDzlvPbb3bFSr6dNbyiK1rqA9Uc=";
+      url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.19.0/terminal-browser-darwin-arm64.tar.gz";
+      sha256 = "sha256-6kibtkqhuQ7b4ysmPo9+zJ2g4P2jjiAKp+/bPENrbjQ=";
     };
   };
   terminal-browser-x86_64-darwin = {
     pname = "terminal-browser-x86_64-darwin";
-    version = "v0.16.7";
+    version = "v0.19.0";
     src = fetchurl {
-      url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.7/terminal-browser-darwin-x64.tar.gz";
-      sha256 = "sha256-LMhGCsOufaqB8BRmP4m58HUtoBXQbE+Tlhs3jbB/NFE=";
+      url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.19.0/terminal-browser-darwin-x64.tar.gz";
+      sha256 = "sha256-6PwNGgvt/Sa6TZYmfqsMk731Q2pzgDvpRVGvG/93bB4=";
     };
   };
   wacli-aarch64-darwin = {
@@ -377,15 +409,36 @@
       sha256 = "sha256-YDcGPGhZE77i3YOlbRhigJ55wv9WXJ0X/P93ksELwSQ=";
     };
   };
-  zehn = {
-    pname = "zehn";
-    version = "v0.3.0";
-    src = fetchFromGitHub {
-      owner = "al3rez";
-      repo = "zehn";
-      rev = "v0.3.0";
-      fetchSubmodules = false;
-      sha256 = "sha256-9upGSbTXgHMtMn2TojBm+Lp8W6gZ5Mz5LM67/VX3CP8=";
+  zehn-aarch64-darwin = {
+    pname = "zehn-aarch64-darwin";
+    version = "nightly";
+    src = fetchurl {
+      url = "https://github.com/al3rez/zehn/releases/download/nightly/zehn-nightly-aarch64-macos.tar.gz";
+      sha256 = "sha256-2yWzrsZyz81tc4v1XsQHtyxv/96tRtMwXbG2dsurRL4=";
+    };
+  };
+  zehn-aarch64-linux = {
+    pname = "zehn-aarch64-linux";
+    version = "nightly";
+    src = fetchurl {
+      url = "https://github.com/al3rez/zehn/releases/download/nightly/zehn-nightly-aarch64-linux.tar.gz";
+      sha256 = "sha256-mz2X7vdK9IxvsViQpzXpokpm1QDwm6lhZQGNcU2vVDI=";
+    };
+  };
+  zehn-x86_64-darwin = {
+    pname = "zehn-x86_64-darwin";
+    version = "nightly";
+    src = fetchurl {
+      url = "https://github.com/al3rez/zehn/releases/download/nightly/zehn-nightly-x86_64-macos.tar.gz";
+      sha256 = "sha256-aETozeAJ+IYARRcEoRJWNg2+TmJRdlZp6FTO9sMB99E=";
+    };
+  };
+  zehn-x86_64-linux = {
+    pname = "zehn-x86_64-linux";
+    version = "nightly";
+    src = fetchurl {
+      url = "https://github.com/al3rez/zehn/releases/download/nightly/zehn-nightly-x86_64-linux.tar.gz";
+      sha256 = "sha256-mRFfpoFwmRFWp3+Iyi7xCT8+T4jxMimg68JSUe/0OhA=";
     };
   };
   zerobrew-zb-aarch64 = {

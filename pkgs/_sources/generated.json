@@ -401,6 +401,21 @@
         },
         "version": "v1.0.3"
     },
+    "leetui-x86_64-linux": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "leetui-x86_64-linux",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-fSMA4D0vFYnPKBLJyem+NfWdQ31mmbDVxVNPXU7W8rY=",
+            "type": "url",
+            "url": "https://github.com/akarsh1995/leetcode-tui/releases/download/v0.6.1/leetui-v0.6.1-x86_64-unknown-linux-gnu.tar.gz"
+        },
+        "version": "v0.6.1"
+    },
     "lightpanda-aarch64-darwin": {
         "cargoLock": null,
         "date": null,
@@ -461,6 +476,36 @@
         },
         "version": "1.0.7"
     },
+    "lumen-aarch64-darwin": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "lumen-aarch64-darwin",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-RTd+yW8o+bnBgxy1L9XSHj+LxYwvHdirt5ukTT7zNTc=",
+            "type": "url",
+            "url": "https://github.com/jnsahaj/lumen/releases/download/v2.32.0/lumen-aarch64-apple-darwin.tar.gz"
+        },
+        "version": "v2.32.0"
+    },
+    "lumen-aarch64-linux": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "lumen-aarch64-linux",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-zX1MRiSehRkrdiH5J7aDEbDh7I6dQKf77hjCh/Q48EU=",
+            "type": "url",
+            "url": "https://github.com/jnsahaj/lumen/releases/download/v2.32.0/lumen-aarch64-unknown-linux-musl.tar.gz"
+        },
+        "version": "v2.32.0"
+    },
     "lumen-x86_64-darwin": {
         "cargoLock": null,
         "date": null,
@@ -473,6 +518,21 @@
             "sha256": "sha256-JUAQoRj7IlVlWJxWQR1RsnUh/MWpuUpdz5ov5wbZLpY=",
             "type": "url",
             "url": "https://github.com/jnsahaj/lumen/releases/download/v2.32.0/lumen-x86_64-apple-darwin.tar.gz"
+        },
+        "version": "v2.32.0"
+    },
+    "lumen-x86_64-linux": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "lumen-x86_64-linux",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-YMruSCeHYtAXtmJktrAVxwbJVuBiMKdLaBBjyc+lb9Q=",
+            "type": "url",
+            "url": "https://github.com/jnsahaj/lumen/releases/download/v2.32.0/lumen-x86_64-unknown-linux-musl.tar.gz"
         },
         "version": "v2.32.0"
     },
@@ -587,11 +647,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-Y9lRkIM689Cm5X+CZDzlvPbb3bFSr6dNbyiK1rqA9Uc=",
+            "sha256": "sha256-6kibtkqhuQ7b4ysmPo9+zJ2g4P2jjiAKp+/bPENrbjQ=",
             "type": "url",
-            "url": "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.7/terminal-browser-darwin-arm64.tar.gz"
+            "url": "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.19.0/terminal-browser-darwin-arm64.tar.gz"
         },
-        "version": "v0.16.7"
+        "version": "v0.19.0"
     },
     "terminal-browser-x86_64-darwin": {
         "cargoLock": null,
@@ -602,11 +662,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-LMhGCsOufaqB8BRmP4m58HUtoBXQbE+Tlhs3jbB/NFE=",
+            "sha256": "sha256-6PwNGgvt/Sa6TZYmfqsMk731Q2pzgDvpRVGvG/93bB4=",
             "type": "url",
-            "url": "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.7/terminal-browser-darwin-x64.tar.gz"
+            "url": "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.19.0/terminal-browser-darwin-x64.tar.gz"
         },
-        "version": "v0.16.7"
+        "version": "v0.19.0"
     },
     "wacli-aarch64-darwin": {
         "cargoLock": null,
@@ -689,26 +749,65 @@
         },
         "version": "v0.4.1"
     },
-    "zehn": {
+    "zehn-aarch64-darwin": {
         "cargoLock": null,
         "date": null,
         "extract": null,
-        "name": "zehn",
+        "name": "zehn-aarch64-darwin",
         "passthru": null,
         "pinned": false,
         "src": {
-            "deepClone": false,
-            "fetchSubmodules": false,
-            "leaveDotGit": false,
             "name": null,
-            "owner": "al3rez",
-            "repo": "zehn",
-            "rev": "v0.3.0",
-            "sha256": "sha256-9upGSbTXgHMtMn2TojBm+Lp8W6gZ5Mz5LM67/VX3CP8=",
-            "sparseCheckout": [],
-            "type": "github"
+            "sha256": "sha256-2yWzrsZyz81tc4v1XsQHtyxv/96tRtMwXbG2dsurRL4=",
+            "type": "url",
+            "url": "https://github.com/al3rez/zehn/releases/download/nightly/zehn-nightly-aarch64-macos.tar.gz"
         },
-        "version": "v0.3.0"
+        "version": "nightly"
+    },
+    "zehn-aarch64-linux": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "zehn-aarch64-linux",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-mz2X7vdK9IxvsViQpzXpokpm1QDwm6lhZQGNcU2vVDI=",
+            "type": "url",
+            "url": "https://github.com/al3rez/zehn/releases/download/nightly/zehn-nightly-aarch64-linux.tar.gz"
+        },
+        "version": "nightly"
+    },
+    "zehn-x86_64-darwin": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "zehn-x86_64-darwin",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-aETozeAJ+IYARRcEoRJWNg2+TmJRdlZp6FTO9sMB99E=",
+            "type": "url",
+            "url": "https://github.com/al3rez/zehn/releases/download/nightly/zehn-nightly-x86_64-macos.tar.gz"
+        },
+        "version": "nightly"
+    },
+    "zehn-x86_64-linux": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "zehn-x86_64-linux",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-mRFfpoFwmRFWp3+Iyi7xCT8+T4jxMimg68JSUe/0OhA=",
+            "type": "url",
+            "url": "https://github.com/al3rez/zehn/releases/download/nightly/zehn-nightly-x86_64-linux.tar.gz"
+        },
+        "version": "nightly"
     },
     "zerobrew-zb-aarch64": {
         "cargoLock": null,

@@ -14,6 +14,7 @@ in
     zoetrope = pkgs.callPackage ./zoetrope/package.nix {inherit sources;};
     cliproxyapi-plus = pkgs.callPackage ./cliproxyapi-plus/package.nix {inherit sources;};
     jcode = pkgs.callPackage ./jcode/package.nix {inherit sources;};
+    leetui = pkgs.callPackage ./leetui/package.nix {inherit sources;};
     lightpanda = pkgs.callPackage ./lightpanda/package.nix {inherit sources;};
     pi-agent-rust = pkgs.callPackage ./pi-agent-rust/package.nix {inherit sources;};
     pi-durable = pkgs.callPackage ./pi-durable/package.nix {};
