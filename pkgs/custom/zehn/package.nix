@@ -1,7 +1,7 @@
 {
   lib,
   stdenv,
-  zig,
+  zig_0_15,
   sources,
 }: let
   inherit (sources.zehn) version src;
@@ -10,7 +10,7 @@ in
     pname = "zehn";
     inherit version src;
 
-    nativeBuildInputs = [zig.hook];
+    nativeBuildInputs = [zig_0_15.hook];
 
     meta = {
       description = "Fuzzy-find any prompt across claude, codex, pi & opencode histories, then resume that session";
