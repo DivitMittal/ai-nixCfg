@@ -30,6 +30,23 @@ in {
     AGENT_BROWSER_ENGINE = "lightpanda";
   };
 
+  # Local MCP spends nothing. The cloud server is the same tools over
+  # streamable HTTP and bills usage. Codex registers it whenever this module
+  # is on, and authenticates with whatever LP_TOKEN is in the environment.
+  # Leave that variable unset to keep the cloud server from authenticating.
+  # Do not put the token in this file.
+  programs.mcp.servers.lightpanda = {
+    type = "stdio";
+    command = lib.getExe customPkgs.lightpanda;
+    args = ["mcp" "--obey-robots"];
+  };
+
+  programs.mcp.servers.lightpanda-cloud = {
+    type = "http";
+    url = "https://euwest.cloud.lightpanda.io/mcp";
+    bearer_token_env_var = "LP_TOKEN";
+  };
+
   programs.mcp.servers.playwright = {
     type = "stdio";
     command = bunxCommand "playwright-mcp" "@playwright/mcp";
