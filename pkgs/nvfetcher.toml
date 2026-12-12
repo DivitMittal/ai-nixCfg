@@ -1,3 +1,19 @@
+[showagent-x86_64-linux]
+src.github = "aytzey/showagent"
+fetch.url = "https://github.com/aytzey/showagent/releases/download/$ver/showagent_$ver_linux_amd64"
+
+[showagent-aarch64-linux]
+src.github = "aytzey/showagent"
+fetch.url = "https://github.com/aytzey/showagent/releases/download/$ver/showagent_$ver_linux_arm64"
+
+[showagent-x86_64-darwin]
+src.github = "aytzey/showagent"
+fetch.url = "https://github.com/aytzey/showagent/releases/download/$ver/showagent_$ver_darwin_amd64"
+
+[showagent-aarch64-darwin]
+src.github = "aytzey/showagent"
+fetch.url = "https://github.com/aytzey/showagent/releases/download/$ver/showagent_$ver_darwin_arm64"
+
 [zai]
 src.github = "dotcommander/zai"
 fetch.github = "dotcommander/zai"

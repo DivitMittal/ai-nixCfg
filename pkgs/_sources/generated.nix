@@ -390,6 +390,38 @@
       sha256 = "sha256-gT6FA+zqZSfO7fRTK2DZnd/aF6Q3K2OBqUSMpl2K/rw=";
     };
   };
+  showagent-aarch64-darwin = {
+    pname = "showagent-aarch64-darwin";
+    version = "v0.19.0";
+    src = fetchurl {
+      url = "https://github.com/aytzey/showagent/releases/download/v0.19.0/showagent_v0.19.0_darwin_arm64";
+      sha256 = "sha256-PhVvJIz8eb5s6cCln9ma57apaVAReIOAsAr01zsXTVs=";
+    };
+  };
+  showagent-aarch64-linux = {
+    pname = "showagent-aarch64-linux";
+    version = "v0.19.0";
+    src = fetchurl {
+      url = "https://github.com/aytzey/showagent/releases/download/v0.19.0/showagent_v0.19.0_linux_arm64";
+      sha256 = "sha256-9ee2MzuOFDDP94u24sypjfTxN+lWXszUMdDndlkbM0E=";
+    };
+  };
+  showagent-x86_64-darwin = {
+    pname = "showagent-x86_64-darwin";
+    version = "v0.19.0";
+    src = fetchurl {
+      url = "https://github.com/aytzey/showagent/releases/download/v0.19.0/showagent_v0.19.0_darwin_amd64";
+      sha256 = "sha256-bpEG83ZsolKfKjrG3ZKxbVG30OzmcFU1MYP2RnN4ALQ=";
+    };
+  };
+  showagent-x86_64-linux = {
+    pname = "showagent-x86_64-linux";
+    version = "v0.19.0";
+    src = fetchurl {
+      url = "https://github.com/aytzey/showagent/releases/download/v0.19.0/showagent_v0.19.0_linux_amd64";
+      sha256 = "sha256-cT6MGDdkmegKZXgjDpfHkrswfUlo2yMJdDixZWHhMy4=";
+    };
+  };
   spotify-library-mcp = {
     pname = "spotify-library-mcp";
     version = "4fde6122b8231965f21d741a4caf0adac655fc56";

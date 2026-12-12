@@ -716,6 +716,66 @@
         },
         "version": "v0.9.0"
     },
+    "showagent-aarch64-darwin": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "showagent-aarch64-darwin",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-PhVvJIz8eb5s6cCln9ma57apaVAReIOAsAr01zsXTVs=",
+            "type": "url",
+            "url": "https://github.com/aytzey/showagent/releases/download/v0.19.0/showagent_v0.19.0_darwin_arm64"
+        },
+        "version": "v0.19.0"
+    },
+    "showagent-aarch64-linux": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "showagent-aarch64-linux",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-9ee2MzuOFDDP94u24sypjfTxN+lWXszUMdDndlkbM0E=",
+            "type": "url",
+            "url": "https://github.com/aytzey/showagent/releases/download/v0.19.0/showagent_v0.19.0_linux_arm64"
+        },
+        "version": "v0.19.0"
+    },
+    "showagent-x86_64-darwin": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "showagent-x86_64-darwin",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-bpEG83ZsolKfKjrG3ZKxbVG30OzmcFU1MYP2RnN4ALQ=",
+            "type": "url",
+            "url": "https://github.com/aytzey/showagent/releases/download/v0.19.0/showagent_v0.19.0_darwin_amd64"
+        },
+        "version": "v0.19.0"
+    },
+    "showagent-x86_64-linux": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "showagent-x86_64-linux",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-cT6MGDdkmegKZXgjDpfHkrswfUlo2yMJdDixZWHhMy4=",
+            "type": "url",
+            "url": "https://github.com/aytzey/showagent/releases/download/v0.19.0/showagent_v0.19.0_linux_amd64"
+        },
+        "version": "v0.19.0"
+    },
     "spotify-library-mcp": {
         "cargoLock": null,
         "date": "2026-10-14",

@@ -21,6 +21,7 @@ in
     lumen = pkgs.callPackage ./lumen/package.nix {inherit sources;};
     pi-agent-rust = pkgs.callPackage ./pi-agent-rust/package.nix {inherit sources;};
     pi-durable = pkgs.callPackage ./pi-durable/package.nix {};
+    showagent = pkgs.callPackage ./showagent/package.nix {inherit sources;};
     zai = pkgs.callPackage ./zai/package.nix {inherit sources;};
     zehn = pkgs.callPackage ./zehn/package.nix {inherit sources;};
   }
