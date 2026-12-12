@@ -8,6 +8,8 @@
   customPkgs = ai-nixCfg.packages.${pkgs.stdenvNoCC.hostPlatform.system};
   bunxCommand = name: pkg: "${customLib.mkBunxBin name pkg}/bin/${name}";
 in {
+  imports = [./lightpanda-token.nix];
+
   home.packages =
     [
       customPkgs.lightpanda
