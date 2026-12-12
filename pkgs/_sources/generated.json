@@ -119,6 +119,66 @@
         },
         "version": "8.1.11-0"
     },
+    "composio-cli-aarch64-darwin": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "composio-cli-aarch64-darwin",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-vHpsQuODJ3M/g+Lm+zuOL7i6O3pNG7DMxlpLwbFKrTk=",
+            "type": "url",
+            "url": "https://github.com/ComposioHQ/composio/releases/download/%40composio%2Fcli%400.6.6/composio-darwin-aarch64.tar.xz"
+        },
+        "version": "0.6.6"
+    },
+    "composio-cli-aarch64-linux": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "composio-cli-aarch64-linux",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-IOBPD+ewE+EWlYXjcf7yEy8sxbckdj04IxluNQ9kKPA=",
+            "type": "url",
+            "url": "https://github.com/ComposioHQ/composio/releases/download/%40composio%2Fcli%400.6.6/composio-linux-aarch64.tar.xz"
+        },
+        "version": "0.6.6"
+    },
+    "composio-cli-x86_64-darwin": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "composio-cli-x86_64-darwin",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-BYXY6Hwmxb1av4IO6jZcEe4fNip4ShfWqadcwqxWhyc=",
+            "type": "url",
+            "url": "https://github.com/ComposioHQ/composio/releases/download/%40composio%2Fcli%400.6.6/composio-darwin-x64.tar.xz"
+        },
+        "version": "0.6.6"
+    },
+    "composio-cli-x86_64-linux": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "composio-cli-x86_64-linux",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-tX5isdQoXGoGLoOpQUwbdwoLexkmZFzRCp0gsoHwGDY=",
+            "type": "url",
+            "url": "https://github.com/ComposioHQ/composio/releases/download/%40composio%2Fcli%400.6.6/composio-linux-x64.tar.xz"
+        },
+        "version": "0.6.6"
+    },
     "discrawl-aarch64-darwin": {
         "cargoLock": null,
         "date": null,

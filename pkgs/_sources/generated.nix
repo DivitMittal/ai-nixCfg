@@ -70,6 +70,38 @@
       sha256 = "sha256-E8Gj7nFbwK1lPZtT8WaNjTsbe82SH06QEGF+fWSkJd8=";
     };
   };
+  composio-cli-aarch64-darwin = {
+    pname = "composio-cli-aarch64-darwin";
+    version = "0.6.6";
+    src = fetchurl {
+      url = "https://github.com/ComposioHQ/composio/releases/download/%40composio%2Fcli%400.6.6/composio-darwin-aarch64.tar.xz";
+      sha256 = "sha256-vHpsQuODJ3M/g+Lm+zuOL7i6O3pNG7DMxlpLwbFKrTk=";
+    };
+  };
+  composio-cli-aarch64-linux = {
+    pname = "composio-cli-aarch64-linux";
+    version = "0.6.6";
+    src = fetchurl {
+      url = "https://github.com/ComposioHQ/composio/releases/download/%40composio%2Fcli%400.6.6/composio-linux-aarch64.tar.xz";
+      sha256 = "sha256-IOBPD+ewE+EWlYXjcf7yEy8sxbckdj04IxluNQ9kKPA=";
+    };
+  };
+  composio-cli-x86_64-darwin = {
+    pname = "composio-cli-x86_64-darwin";
+    version = "0.6.6";
+    src = fetchurl {
+      url = "https://github.com/ComposioHQ/composio/releases/download/%40composio%2Fcli%400.6.6/composio-darwin-x64.tar.xz";
+      sha256 = "sha256-BYXY6Hwmxb1av4IO6jZcEe4fNip4ShfWqadcwqxWhyc=";
+    };
+  };
+  composio-cli-x86_64-linux = {
+    pname = "composio-cli-x86_64-linux";
+    version = "0.6.6";
+    src = fetchurl {
+      url = "https://github.com/ComposioHQ/composio/releases/download/%40composio%2Fcli%400.6.6/composio-linux-x64.tar.xz";
+      sha256 = "sha256-tX5isdQoXGoGLoOpQUwbdwoLexkmZFzRCp0gsoHwGDY=";
+    };
+  };
   discrawl-aarch64-darwin = {
     pname = "discrawl-aarch64-darwin";
     version = "0.22.0";
