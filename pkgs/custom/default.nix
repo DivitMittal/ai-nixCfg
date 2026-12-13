@@ -21,6 +21,7 @@ in
     spotify-mcp-server = pkgs.callPackage ./spotify-mcp-server/package.nix {inherit sources;};
     wacli = pkgs.callPackage ./wacli/package.nix {inherit sources;};
     zoetrope = pkgs.callPackage ./zoetrope/package.nix {inherit sources;};
+    cliproxy-antigravity = pkgs.callPackage ./cliproxy-antigravity/package.nix {inherit sources;};
     cliproxyapi-plus = pkgs.callPackage ./cliproxyapi-plus/package.nix {inherit sources;};
     jcode = pkgs.callPackage ./jcode/package.nix {inherit sources;};
     lightpanda = pkgs.callPackage ./lightpanda/package.nix {inherit sources;};

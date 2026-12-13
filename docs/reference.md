@@ -642,6 +642,23 @@ Add OAuth accounts on T3 with the binary's login flags (e.g.
 `cli-proxy-api-plus -config /var/lib/cliproxyapi/config.yaml -codex-login`) or
 the dashboard at `http://192.168.2.8:8317/management.html`.
 
+#### Antigravity (`modules/home/cliproxyapi-antigravity.nix`, off by default)
+
+`programs.cliproxyapi.plugins.antigravity` wires in the
+[cliproxy-antigravity](https://github.com/adeebahmad01/cliproxy-antigravity)
+plugin, which runs Google's official Antigravity CLI inside the proxy: `agy -p`
+per request (`mode = "print"`, the default) or a resident `agy acp`
+(`mode = "acp"`). Clients pick `agy/<model>` through the usual proxy URL and
+key. When enabled, it links the plugin into `~/.local/share/cliproxyapi/plugins`
+and adds the `plugins:` block to the proxy config, pointing `binary_path` at
+`programs.antigravity-cli`'s `agy`. Accounts stay with `agy`: add them from the
+proxy's management panel, which keeps one agy home per account under
+`accountsDir`. Extra upstream keys go in `settings`.
+
+It stays off because the plugin is a CGO shared library and the
+`cli-proxy-api-plus` `no-plugin` builds packaged here (and run on T3) can't load
+it. Turning it on also needs a CLIProxyAPI build with plugin support.
+
 ### Usage (`config/home/usage.nix`)
 
 Currently exposes `ccusage` for Claude Code usage tracking via `ai-nixCfg.inputs.ccusage`.
@@ -688,6 +705,7 @@ graph TD
 | `gflow-skills` | gflow-cli skills (`gflow-cli`, `video-production`) as a Claude Code marketplace (not enabled globally; MCP can spend Flow credits) | `pkgs/custom/gflow-skills/package.nix` (nvfetcher) |
 | `flow-music-mcp` | Google Flow Music (Lyria) MCP server and CLI (`serve`, `login`, `status`, `doctor`); prebuilt single binary, MCP registered per client (not global) | `pkgs/custom/flow-music-mcp/package.nix` (nvfetcher) |
 | `gc-runtime-rex` | Gas City runtime provider for Rex panes (prebuilt) | `pkgs/custom/gc-runtime-rex/package.nix` (nvfetcher) |
+| `cliproxy-antigravity` | CLIProxyAPI plugin that serves models through the official Antigravity CLI (prebuilt, Linux and macOS) | `pkgs/custom/cliproxy-antigravity/package.nix` (nvfetcher) |
 
 ### `pkgs/darwin/`
 
