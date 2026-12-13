@@ -3,6 +3,10 @@
 
   ## Skill metadata definitions
   skillMeta = {
+    pocock = {
+      name = "pocock";
+      description = "Load a Matt Pocock skill only on explicit request, e.g. pocock tdd or pocock grill-me.";
+    };
     nix-flakes = {
       name = "nix-flakes";
       description = "Deep knowledge of Nix flakes. Use when working with flake.nix, inputs, or outputs.";

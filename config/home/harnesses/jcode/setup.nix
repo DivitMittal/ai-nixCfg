@@ -1,11 +1,17 @@
 {
   config,
+  lib,
   pkgs,
   ai-nixCfg,
   ...
 }: let
   proxy = config.programs.cliproxyapi;
+  common = import ../_common {inherit lib;};
 in {
+  home.file.".jcode/skills/pocock/SKILL.md".text =
+    common.lib.mkYamlFrontmatter common.skills.skillMeta.pocock
+    + common.skills.readSkill "pocock";
+
   programs.jcode = {
     enable = true;
     package = ai-nixCfg.packages.${pkgs.stdenvNoCC.hostPlatform.system}.jcode;
