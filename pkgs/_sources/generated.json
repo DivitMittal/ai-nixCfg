@@ -260,6 +260,66 @@
         },
         "version": "2a0bc1b03965fc70e6ae1990ccb877da4e2187fe"
     },
+    "gc-runtime-rex-aarch64-darwin": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "gc-runtime-rex-aarch64-darwin",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-sh9In9pgAURDfSpQr6jjnuPo0zdu3+OtjLx4MB6ADJ8=",
+            "type": "url",
+            "url": "https://github.com/docbobo/rex-gascity/releases/download/v2026.12.02/gc-runtime-rex_darwin_arm64"
+        },
+        "version": "v2026.12.02"
+    },
+    "gc-runtime-rex-aarch64-linux": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "gc-runtime-rex-aarch64-linux",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-S1oTlcj63tqTsWuy48J+KInWEaV0AWLU/cSaMDCDWSw=",
+            "type": "url",
+            "url": "https://github.com/docbobo/rex-gascity/releases/download/v2026.12.02/gc-runtime-rex_linux_arm64"
+        },
+        "version": "v2026.12.02"
+    },
+    "gc-runtime-rex-x86_64-darwin": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "gc-runtime-rex-x86_64-darwin",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-6N7WroNAZYjxZJT9aTURTReFvMVb0I5qEkY3MUuV0tk=",
+            "type": "url",
+            "url": "https://github.com/docbobo/rex-gascity/releases/download/v2026.12.02/gc-runtime-rex_darwin_amd64"
+        },
+        "version": "v2026.12.02"
+    },
+    "gc-runtime-rex-x86_64-linux": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "gc-runtime-rex-x86_64-linux",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-tGeNOcI/H3Z2CVLvX98y/k/N81+vum+catxFEJL+dJI=",
+            "type": "url",
+            "url": "https://github.com/docbobo/rex-gascity/releases/download/v2026.12.02/gc-runtime-rex_linux_amd64"
+        },
+        "version": "v2026.12.02"
+    },
     "higgsfield-cli-aarch64-darwin": {
         "cargoLock": null,
         "date": null,

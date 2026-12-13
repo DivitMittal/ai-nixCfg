@@ -9,7 +9,7 @@
   fmt = pkgs.formats.yaml {};
   # gnhf is darwin-broken upstream (fetchPnpmDeps OOMs on macOS — see the
   # `darwinBroken` list in pkgs/default.nix), so install it ephemerally via
-  # `bun x`, the same approach config/home/orchestration/ralph.nix used.
+  # `bun x`, as the other npm-published agent CLIs here are.
   gnhf-bin = customLib.mkBunxBin "gnhf" "gnhf";
 in {
   options.programs.gnhf = {

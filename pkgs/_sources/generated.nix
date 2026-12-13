@@ -146,6 +146,38 @@
     };
     date = "2026-12-04";
   };
+  gc-runtime-rex-aarch64-darwin = {
+    pname = "gc-runtime-rex-aarch64-darwin";
+    version = "v2026.12.02";
+    src = fetchurl {
+      url = "https://github.com/docbobo/rex-gascity/releases/download/v2026.12.02/gc-runtime-rex_darwin_arm64";
+      sha256 = "sha256-sh9In9pgAURDfSpQr6jjnuPo0zdu3+OtjLx4MB6ADJ8=";
+    };
+  };
+  gc-runtime-rex-aarch64-linux = {
+    pname = "gc-runtime-rex-aarch64-linux";
+    version = "v2026.12.02";
+    src = fetchurl {
+      url = "https://github.com/docbobo/rex-gascity/releases/download/v2026.12.02/gc-runtime-rex_linux_arm64";
+      sha256 = "sha256-S1oTlcj63tqTsWuy48J+KInWEaV0AWLU/cSaMDCDWSw=";
+    };
+  };
+  gc-runtime-rex-x86_64-darwin = {
+    pname = "gc-runtime-rex-x86_64-darwin";
+    version = "v2026.12.02";
+    src = fetchurl {
+      url = "https://github.com/docbobo/rex-gascity/releases/download/v2026.12.02/gc-runtime-rex_darwin_amd64";
+      sha256 = "sha256-6N7WroNAZYjxZJT9aTURTReFvMVb0I5qEkY3MUuV0tk=";
+    };
+  };
+  gc-runtime-rex-x86_64-linux = {
+    pname = "gc-runtime-rex-x86_64-linux";
+    version = "v2026.12.02";
+    src = fetchurl {
+      url = "https://github.com/docbobo/rex-gascity/releases/download/v2026.12.02/gc-runtime-rex_linux_amd64";
+      sha256 = "sha256-tGeNOcI/H3Z2CVLvX98y/k/N81+vum+catxFEJL+dJI=";
+    };
+  };
   higgsfield-cli-aarch64-darwin = {
     pname = "higgsfield-cli-aarch64-darwin";
     version = "1.2.3";

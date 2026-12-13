@@ -55,8 +55,8 @@ This repository provides reusable Nix home-manager modules and personal configur
 | **Companion tools** | `cliproxyapi-plus`, `ccusage`, `ccstatusline`, `gnhf` |
 | **LLM CLI tools** | `aichat`, `fabric-ai` |
 | **VCS tools** | `geminicommit`, `aicommit2`, `lumen` |
-| **Workflow / SDD** | `ralph-tui`, `openspec`, `openspecui`, `n8n`, `bead` (bd), `Beads-Viewer` (bv), `mardi-gras` |
-| **Orchestration** | `ruflo`, `caveman`, `gastown` (gt), `zeroshot` |
+| **Workflow / SDD** | `openspec`, `openspecui`, `n8n`, `bead` (bd), `Beads-Viewer` (bv), `mardi-gras` |
+| **Orchestration** | `caveman`, `gascity` (gc) with the Rex runtime (`gc-runtime-rex`), `zeroshot` |
 | **Multiplexers** | `kolu`, `herdr`, `gnhf` |
 | **Browser automation** | `lightpanda`, `agent-browser`, `playwright-mcp` |
 | **Cloud platforms** | `kaggle`, `huggingface_hub` (`hf`) |
@@ -90,7 +90,6 @@ graph TD
     MOD --> Mcrush[crush.nix]
     MOD --> Mherdr[herdr.nix]
     MOD --> Mn8n[n8n.nix]
-    MOD --> Mralph[ralph-tui.nix]
     MOD --> Mtalon[talon.nix]
     MOD --> Mghnf[ghnf.nix]
 
@@ -215,7 +214,6 @@ Import individual home-manager modules into your configuration:
     inputs.ai-nixCfg.homeManagerModules.crush
     inputs.ai-nixCfg.homeManagerModules.herdr
     inputs.ai-nixCfg.homeManagerModules.n8n
-    inputs.ai-nixCfg.homeManagerModules.ralph-tui
     inputs.ai-nixCfg.homeManagerModules.talon
     inputs.ai-nixCfg.homeManagerModules.ghnf
   ];
@@ -231,7 +229,6 @@ Import individual home-manager modules into your configuration:
 | `crush` | MCP servers, LSP, permissions, commands (typed submodules) |
 | `herdr` | Terminal multiplexer for AI agents — panes, tabs, agent labels (alias `herdr`) |
 | `n8n` | Workflow automation with SQLite backend via pinned Bunx launcher |
-| `ralph-tui` | AI agent loop orchestrator TUI — high-contrast theme by default |
 | `talon` | Talon voice programming — `~/.talon` user dir, talon-community store link |
 | `ghnf` | (re-export from upstream) |
 
@@ -303,8 +300,8 @@ Or import specific subsets by path:
 | **Companion tools** | `cliproxyapi-plus`, `ccusage`, `ccstatusline`, `gnhf` |
 | **LLM CLI tools** | `aichat` (OpenRouter model zoo), `fabric-ai` |
 | **VCS tools** | `geminicommit`, `aicommit2`, `lumen` |
-| **Workflow / SDD** | `ralph-tui`, `openspec` + `openspecui`, `n8n`, `bead` (bd), `Beads-Viewer` (bv), `mardi-gras` |
-| **Orchestration** | `ruflo`, `caveman`, `gastown` (gt), `zeroshot` |
+| **Workflow / SDD** | `openspec` + `openspecui`, `n8n`, `bead` (bd), `Beads-Viewer` (bv), `mardi-gras` |
+| **Orchestration** | `caveman`, `gascity` (gc) with the Rex runtime (`gc-runtime-rex`), `zeroshot` |
 | **Multiplexers** | `kolu`, `herdr`, `gnhf` |
 | **Browser** | `lightpanda`, `agent-browser`, `playwright-mcp` |
 | **Cloud** | `kaggle`, `hf` (huggingface_hub CLI) |
@@ -710,12 +707,11 @@ Herdr keybindings:
 
 | Tool | Install | Purpose |
 |------|---------|---------|
-| `ruflo` | `bun x ruflo` | Agent meta-harness for Claude Code & Codex (`ruflo init` / `ruflo mcp start`) |
 | `caveman` | `bun x github:JuliusBrussee/caveman` | Token-compression skill/plugin installer |
-| `gastown` | `customPkgs.gastown` (binary `gt`) | Gas Town multi-agent workspace manager |
+| `gascity` | `customPkgs.gascity` (binary `gc`; not on x86_64-darwin) | Gas City orchestration-builder SDK for multi-agent coding workflows |
+| `gc-runtime-rex` | `customPkgs.gc-runtime-rex`, linked into the pack's cache | Gas City runtime provider: agent sessions as native Rex panes ([rex-gascity](https://github.com/docbobo/rex-gascity)); import the pack per city with `gc import add https://github.com/docbobo/rex-gascity//pack --name rex --version <same version>` |
 | `zeroshot` | `bun x @the-open-engine/zeroshot` | Zero-shot orchestration |
 | `mardi-gras` | `customPkgs.mardi-gras` (binary `mg`) | Beads issue-tracker TUI, parade-style |
-| `ralph-tui` | `programs.ralph-tui` | AI Agent Loop Orchestrator TUI (high-contrast theme) |
 | `gnhf` | `programs.gnhf` | Conventional-Commits-preset auto-commit helper |
 | `openspec` | `uvx @fission-ai/openspec@latest` | Spec-driven development CLI |
 | `openspecui` | `customPkgs.openspecui` | Spec browser UI |
@@ -788,7 +784,7 @@ Defined under `pkgs/` and re-exported via `packages.<system>`:
 graph TD
     P["packages per system"] --> Cust["customPkgs<br/>(cross-platform)"]
     P --> Darw["darwinPkgs<br/>aarch64-darwin only"]
-    P --> Llm["llm-agents.nix<br/>apm, beads, beads-viewer,<br/>beads-cli, ck, codegraph,<br/>crush, dolt, gastown,<br/>happy-coder, mardi-gras,<br/>openspecui, rtk, …"]
+    P --> Llm["llm-agents.nix<br/>apm, beads, beads-viewer,<br/>beads-cli, ck, codegraph,<br/>crush, dolt, gascity,<br/>happy-coder, mardi-gras,<br/>openspecui, rtk, …"]
     P --> Stp["nix-steipete-tools<br/>aarch64-darwin:<br/>summarize, gogcli, openclaw"]
 
     Cust --> Wacli["wacli<br/>(WhatsApp CLI, Go)"]
@@ -815,6 +811,7 @@ graph TD
 | `higgsfield-skills` | Higgsfield skills as a Claude Code marketplace, with the hosted MCP server bundled into the plugin | `pkgs/custom/higgsfield-skills/package.nix` (nvfetcher) |
 | `elevenlabs-cli` | ElevenLabs API CLI (`elevenlabs`: agents, speech, music, dubbing); telemetry off by default | `pkgs/custom/elevenlabs-cli/package.nix` (nvfetcher) |
 | `elevenlabs-skills` | ElevenLabs agent skills (not enabled globally); hosted MCP config bundled as `mcp.json` | `pkgs/custom/elevenlabs-skills/package.nix` (nvfetcher) |
+| `gc-runtime-rex` | Gas City runtime provider for Rex panes (prebuilt) | `pkgs/custom/gc-runtime-rex/package.nix` (nvfetcher) |
 
 ### `pkgs/darwin/`
 
@@ -834,7 +831,7 @@ graph TD
 | `codegraph` | Semantic code intelligence for AI agents |
 | `crush` | Charmbracelet Crush coding assistant |
 | `dolt` | Git-style relational database |
-| `gastown` (`gt`) | Gas Town multi-agent workspace manager |
+| `gascity` (`gc`) | Gas City orchestration-builder SDK |
 | `happy-coder` | Mobile/web client for Codex & Claude Code (`happy`, `happy-mcp`) |
 | `openspecui` | OpenSpec browser UI |
 | `rtk` | Rust Token Killer — CLI output compressor |
@@ -956,14 +953,13 @@ ______________________________________________________________________
 │       └── flake-lock-update.nix # flake-lock-update.yml
 │
 ├── modules/                    # Home-manager modules (reusable)
-│   ├── default.nix             # Exports: codex, crush, herdr, n8n, ralph-tui, talon, ghnf
+│   ├── default.nix             # Exports: codex, crush, herdr, n8n, talon, ghnf
 │   └── home/
 │       ├── codex.nix           # Skills + prompts
 │       ├── crush.nix           # MCP/LSP/permissions/commands
 │       ├── ghnf.nix            # gnhf auto-committer
 │       ├── herdr.nix           # Terminal multiplexer for agents
 │       ├── n8n.nix             # n8n workflow automation
-│       ├── ralph-tui.nix       # Agent loop orchestrator TUI
 │       └── talon.nix           # Talon voice programming
 │
 ├── config/                     # Personal home-manager configuration
@@ -1004,11 +1000,11 @@ ______________________________________________________________________
 │       │   ├── rtk.nix         # rtk CLI output proxy
 │       │   └── cliproxyapi/    # CLIProxyAPI(Plus) settings
 │       ├── multiplexers.nix    # herdr + kolu
-│       ├── orchestration.nix   # ruflo, gastown, zeroshot, mardi-gras
+│       ├── orchestration.nix   # gascity + Rex runtime, zeroshot, mardi-gras
 │       ├── tasks.nix           # bead (bd), Beads-Viewer (bv)
 │       ├── review.nix          # lumen
 │       ├── usage.nix           # ccusage
-│       ├── workflows.nix       # ralph-tui, gnhf, openspec, openspecui, …
+│       ├── workflows.nix       # gnhf, openspec, openspecui, …
 │       ├── forge.nix           # kaggle, hf
 │       ├── mcp.nix             # Shared MCP servers (deepwiki, octocode, exa)
 │       ├── browser.nix         # lightpanda, agent-browser, terminal-browser, playwright-mcp
