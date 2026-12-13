@@ -38,6 +38,38 @@
       sha256 = "sha256-L1RtZNz1+sqUuLmO/6eCM//iXeHXt4yDkqxETm6YWLM=";
     };
   };
+  aven-aarch64-darwin = {
+    pname = "aven-aarch64-darwin";
+    version = "v0.1.56";
+    src = fetchurl {
+      url = "https://github.com/raine/aven/releases/download/v0.1.56/aven-darwin-arm64.tar.gz";
+      sha256 = "sha256-gduS2t3O9knU/dmRsBNGadZz76Y3fJ8wELFaKOQdRMc=";
+    };
+  };
+  aven-aarch64-linux = {
+    pname = "aven-aarch64-linux";
+    version = "v0.1.56";
+    src = fetchurl {
+      url = "https://github.com/raine/aven/releases/download/v0.1.56/aven-linux-arm64.tar.gz";
+      sha256 = "sha256-+ONunvYmQvpi9aGZmsr81LsVoRaGmV8j6itRihf0BX8=";
+    };
+  };
+  aven-x86_64-darwin = {
+    pname = "aven-x86_64-darwin";
+    version = "v0.1.56";
+    src = fetchurl {
+      url = "https://github.com/raine/aven/releases/download/v0.1.56/aven-darwin-amd64.tar.gz";
+      sha256 = "sha256-G0VY6ugj4ym94P7/YOqLV4kVRN9BUKbFveMFpAdzlas=";
+    };
+  };
+  aven-x86_64-linux = {
+    pname = "aven-x86_64-linux";
+    version = "v0.1.56";
+    src = fetchurl {
+      url = "https://github.com/raine/aven/releases/download/v0.1.56/aven-linux-amd64.tar.gz";
+      sha256 = "sha256-7DqAZqqi4BS8QL0wlzufeoYDsmLvozaQ9Afe0AI4y7E=";
+    };
+  };
   cliproxyapi-plus-aarch64-darwin = {
     pname = "cliproxyapi-plus-aarch64-darwin";
     version = "8.1.11-0";

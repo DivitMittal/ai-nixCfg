@@ -9,6 +9,14 @@
   isX86Darwin = pkgs.stdenvNoCC.hostPlatform.system == "x86_64-darwin";
 in {
   home.packages = lib.attrsets.attrValues {
+    ### Task Manager
+    ## Aven: one local task queue for you (TUI) and agents (CLI). Agents get
+    ## its skill through the shared _common skills. Its MCP
+    ## server (`aven mcp`) can create, edit and delete personal tasks with no
+    ## read-only mode, so it stays out of programs.mcp.servers; register it per
+    ## client when wanted, e.g. `claude mcp add aven -- aven mcp`.
+    inherit (customPkgs) aven;
+
     ### Memory System (Issue Tracker)
     ## Bead. Available directly in nixpkgs-26.05-darwin (the pin already
     ## used for x86_64-darwin), unlike the rest of llm-agents.nix's

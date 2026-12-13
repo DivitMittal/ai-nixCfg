@@ -142,6 +142,25 @@ src.github = "furkankly/zoetrope"
 src.prefix = "v"
 fetch.url = "https://github.com/furkankly/zoetrope/releases/download/v$ver/zoetrope-$ver-aarch64-apple-darwin.tar.gz"
 
+# aven — local-first task manager for people and coding agents. Prebuilt
+# release archives (Linux builds are static musl); the upstream flake builds
+# from source against unstable nixpkgs, which throws on x86_64-darwin.
+[aven-x86_64-linux]
+src.github = "raine/aven"
+fetch.url = "https://github.com/raine/aven/releases/download/$ver/aven-linux-amd64.tar.gz"
+
+[aven-aarch64-linux]
+src.github = "raine/aven"
+fetch.url = "https://github.com/raine/aven/releases/download/$ver/aven-linux-arm64.tar.gz"
+
+[aven-x86_64-darwin]
+src.github = "raine/aven"
+fetch.url = "https://github.com/raine/aven/releases/download/$ver/aven-darwin-amd64.tar.gz"
+
+[aven-aarch64-darwin]
+src.github = "raine/aven"
+fetch.url = "https://github.com/raine/aven/releases/download/$ver/aven-darwin-arm64.tar.gz"
+
 [spotify-library-mcp]
 src.git = "https://github.com/QuinnFrederick/spotify-library-mcp"
 fetch.github = "QuinnFrederick/spotify-library-mcp"

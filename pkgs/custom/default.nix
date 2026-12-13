@@ -3,6 +3,7 @@
 in
   {
     agent-browser = pkgs.callPackage ./agent-browser/package.nix {inherit sources;};
+    aven = pkgs.callPackage ./aven/package.nix {inherit sources;};
     discrawl = pkgs.callPackage ./discrawl/package.nix {inherit sources;};
     elevenlabs-cli = pkgs.callPackage ./elevenlabs-cli/package.nix {inherit sources;};
     elevenlabs-skills = pkgs.callPackage ./elevenlabs-skills/package.nix {inherit sources;};
