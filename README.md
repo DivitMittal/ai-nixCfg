@@ -774,6 +774,23 @@ Add OAuth accounts on T3 with the binary's login flags (e.g.
 `cli-proxy-api-plus -config /var/lib/cliproxyapi/config.yaml -codex-login`) or
 the dashboard at `http://192.168.2.8:8317/management.html`.
 
+#### Antigravity (`modules/home/cliproxyapi-antigravity.nix`, off by default)
+
+`programs.cliproxyapi.plugins.antigravity` wires in the
+[cliproxy-antigravity](https://github.com/adeebahmad01/cliproxy-antigravity)
+plugin, which runs Google's official Antigravity CLI inside the proxy: `agy -p`
+per request (`mode = "print"`, the default) or a resident `agy acp`
+(`mode = "acp"`). Clients pick `agy/<model>` through the usual proxy URL and
+key. When enabled, it links the plugin into `~/.local/share/cliproxyapi/plugins`
+and adds the `plugins:` block to the proxy config, pointing `binary_path` at
+`programs.antigravity-cli`'s `agy`. Accounts stay with `agy`: add them from the
+proxy's management panel, which keeps one agy home per account under
+`accountsDir`. Extra upstream keys go in `settings`.
+
+It stays off because the plugin is a CGO shared library and the
+`cli-proxy-api-plus` `no-plugin` builds packaged here (and run on T3) can't load
+it. Turning it on also needs a CLIProxyAPI build with plugin support.
+
 ### Usage (`config/home/usage.nix`)
 
 Currently exposes `ccusage` for Claude Code usage tracking via `ai-nixCfg.inputs.ccusage`.
@@ -815,6 +832,7 @@ graph TD
 | `higgsfield-skills` | Higgsfield skills as a Claude Code marketplace, with the hosted MCP server bundled into the plugin | `pkgs/custom/higgsfield-skills/package.nix` (nvfetcher) |
 | `elevenlabs-cli` | ElevenLabs API CLI (`elevenlabs`: agents, speech, music, dubbing); telemetry off by default | `pkgs/custom/elevenlabs-cli/package.nix` (nvfetcher) |
 | `elevenlabs-skills` | ElevenLabs agent skills (not enabled globally); hosted MCP config bundled as `mcp.json` | `pkgs/custom/elevenlabs-skills/package.nix` (nvfetcher) |
+| `cliproxy-antigravity` | CLIProxyAPI plugin that serves models through the official Antigravity CLI (prebuilt, Linux and macOS) | `pkgs/custom/cliproxy-antigravity/package.nix` (nvfetcher) |
 
 ### `pkgs/darwin/`
 
