@@ -101,6 +101,30 @@ src.github = "kaitranntt/CLIProxyAPIPlus"
 src.prefix = "v"
 fetch.url = "https://github.com/kaitranntt/CLIProxyAPIPlus/releases/download/v$ver/CLIProxyAPIPlus_$ver_darwin_aarch64_no-plugin.tar.gz"
 
+# cliproxy-antigravity — CLIProxyAPI plugin (CGO shared library) that serves
+# models through Google's official Antigravity CLI (`agy -p` or `agy acp`).
+# Tags carry a "v" the asset names lack, so strip it via src.prefix and re-add
+# it for the tag path segment.
+[cliproxy-antigravity-x86_64-linux]
+src.github = "adeebahmad01/cliproxy-antigravity"
+src.prefix = "v"
+fetch.url = "https://github.com/adeebahmad01/cliproxy-antigravity/releases/download/v$ver/cliproxy-antigravity_$ver_linux_amd64.zip"
+
+[cliproxy-antigravity-aarch64-linux]
+src.github = "adeebahmad01/cliproxy-antigravity"
+src.prefix = "v"
+fetch.url = "https://github.com/adeebahmad01/cliproxy-antigravity/releases/download/v$ver/cliproxy-antigravity_$ver_linux_arm64.zip"
+
+[cliproxy-antigravity-x86_64-darwin]
+src.github = "adeebahmad01/cliproxy-antigravity"
+src.prefix = "v"
+fetch.url = "https://github.com/adeebahmad01/cliproxy-antigravity/releases/download/v$ver/cliproxy-antigravity_$ver_darwin_amd64.zip"
+
+[cliproxy-antigravity-aarch64-darwin]
+src.github = "adeebahmad01/cliproxy-antigravity"
+src.prefix = "v"
+fetch.url = "https://github.com/adeebahmad01/cliproxy-antigravity/releases/download/v$ver/cliproxy-antigravity_$ver_darwin_arm64.zip"
+
 # zerobrew — ephemeral Homebrew formula runner (zb/zbx binaries), used as the
 # zbx tier in the bunx>uvx>zbx>brew x86_64-darwin fallback cascade.
 # Darwin-only (matches infra-nixCfg's own zerobrew-bin package). Run
