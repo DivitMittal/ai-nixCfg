@@ -363,6 +363,14 @@ Each tool under `config/home/harnesses/<tool>/` follows the same shape:
 | `PreToolUse` | `Read\|Edit\|Write` | Block access to `.env` files (allow `.env.sample`) |
 | `PostToolUse` | `Edit\|Write` | Auto-format `*.nix` files via `nix fmt` |
 
+### Kimi Code CLI
+
+Run `kimi` after activating Home Manager. The `kimi-code` harness uses the
+flake's pinned `llm-agents` package. Under `~/.kimi-code/`, Home Manager
+manages `AGENTS.md`, `mcp.json`, and individual skills. Shared commands and
+agent prompts are skills, e.g. `/skill:command-commit`. Configure providers
+and sign in locally. Kimi retains control of its TOML files and credentials.
+
 ### Codex Profiles
 
 | Profile | Model | Approval | Sandbox | Notes |
