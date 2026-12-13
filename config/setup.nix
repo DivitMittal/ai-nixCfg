@@ -9,7 +9,7 @@ self: {pkgs, ...}: let
       ## pkgs.customDarwin.zerobrew-bin, an overlay attr this repo doesn't have.
       ## Takes the zerobrew package and target binary name explicitly instead,
       ## since a Homebrew formula's name doesn't always match its binary
-      ## (e.g. formula `gastown` installs binary `gt`).
+      ## (e.g. formula `ripgrep` installs binary `rg`).
       mkZbxBin = pkgs: zerobrewPkg: formula: binName:
         pkgs.writeShellScriptBin binName ''exec ${zerobrewPkg}/bin/zbx ${formula} "$@"'';
     };

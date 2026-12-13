@@ -317,6 +317,26 @@ src.manual = "nightly"
 fetch.url = "https://github.com/al3rez/zehn/releases/download/nightly/zehn-nightly-aarch64-macos.tar.gz"
 fetch.force_fetch_rev = "v0.3.0"
 
+# gc-runtime-rex: Gas City's runtime provider for Rex panes (docbobo/rex-gascity).
+# Upstream ships the bare executable per platform; its pack would otherwise
+# download it at first use. Keep this version equal to the version you
+# `gc import add` the pack at.
+[gc-runtime-rex-x86_64-linux]
+src.github = "docbobo/rex-gascity"
+fetch.url = "https://github.com/docbobo/rex-gascity/releases/download/$ver/gc-runtime-rex_linux_amd64"
+
+[gc-runtime-rex-aarch64-linux]
+src.github = "docbobo/rex-gascity"
+fetch.url = "https://github.com/docbobo/rex-gascity/releases/download/$ver/gc-runtime-rex_linux_arm64"
+
+[gc-runtime-rex-x86_64-darwin]
+src.github = "docbobo/rex-gascity"
+fetch.url = "https://github.com/docbobo/rex-gascity/releases/download/$ver/gc-runtime-rex_darwin_amd64"
+
+[gc-runtime-rex-aarch64-darwin]
+src.github = "docbobo/rex-gascity"
+fetch.url = "https://github.com/docbobo/rex-gascity/releases/download/$ver/gc-runtime-rex_darwin_arm64"
+
 # leetcode-tui (leetui) ships a release binary for linux x86_64 only.
 [leetui-x86_64-linux]
 src.github = "akarsh1995/leetcode-tui"
