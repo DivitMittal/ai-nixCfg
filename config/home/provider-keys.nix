@@ -6,6 +6,7 @@
   ...
 }: let
   providers = {
+    ELEVENLABS_API_KEY = "ai/elevenlabs.age";
     GROQ_API_KEY = "ai/groq.age";
     MOONSHOT_API_KEY = "ai/moonshot.age";
     # CLIProxyAPI uses a different credential in ai/openrouter.age.
