@@ -124,6 +124,29 @@
       runHook postInstall
     '';
   };
+
+  # pi and pi-rust both read ~/.pi/agent/mcp.json. Local Lightpanda spends
+  # nothing. Cloud bills usage, so it stays disabled until LP_TOKEN is
+  # exported and the entry is enabled. Do not put the token in this file.
+  #
+  # Seed only a missing file. `pi mcp add` writes the same path, and a
+  # managed home.file would replace those servers on every activation.
+  piMcpJson = (pkgs.formats.json {}).generate "pi-mcp.json" {
+    "$schema" = "https://pi.dev/schemas/mcp.schema.json";
+    mcpServers = {
+      lightpanda = {
+        type = "stdio";
+        command = lib.getExe customPkgs.lightpanda;
+        args = ["mcp" "--obey-robots"];
+      };
+      lightpanda-cloud = {
+        type = "http";
+        url = "https://euwest.cloud.lightpanda.io/mcp";
+        headers.Authorization = "Bearer \${LP_TOKEN}";
+        enabled = false;
+      };
+    };
+  };
 in {
   home.file.".pi/agent/extensions/pi-grok-rust" = lib.mkIf hasPiRust {
     source = piRustGrok;
@@ -183,6 +206,16 @@ in {
       # for modal editing (including Vim-Cfg's U/R), not bare composer keys.
     };
   };
+
+  home.activation.seedPiMcp = lib.hm.dag.entryAfter ["linkGeneration"] (
+    lib.optionalString hasPiRust ''
+      pi_mcp="$HOME/.pi/agent/mcp.json"
+      if [[ ! -e "$pi_mcp" ]]; then
+        mkdir -p "$(dirname "$pi_mcp")"
+        cp ${lib.escapeShellArg piMcpJson} "$pi_mcp"
+      fi
+    ''
+  );
 
   programs.pi.coding-agent = {
     enable = lib.mkDefault (hasLegacyPiBundle && config.aiCoding.installArchivedTools);
