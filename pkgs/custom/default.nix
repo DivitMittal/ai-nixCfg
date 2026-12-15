@@ -8,6 +8,9 @@ in
     elevenlabs-cli = pkgs.callPackage ./elevenlabs-cli/package.nix {inherit sources;};
     elevenlabs-skills = pkgs.callPackage ./elevenlabs-skills/package.nix {inherit sources;};
     gc-runtime-rex = pkgs.callPackage ./gc-runtime-rex/package.nix {inherit sources;};
+    instagram-cli = pkgs.callPackage ./instagram-cli/package.nix {};
+    mattn-bsky = pkgs.callPackage ./mattn-bsky/package.nix {};
+    x-cli = pkgs.callPackage ./x-cli/package.nix {};
     higgsfield-cli = pkgs.callPackage ./higgsfield-cli/package.nix {inherit sources;};
     higgsfield-skills = pkgs.callPackage ./higgsfield-skills/package.nix {inherit sources;};
     spotify-library-mcp = pkgs.callPackage ./spotify-library-mcp/package.nix {inherit sources;};
