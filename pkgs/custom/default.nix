@@ -4,9 +4,14 @@ in
   {
     agent-browser = pkgs.callPackage ./agent-browser/package.nix {inherit sources;};
     aven = pkgs.callPackage ./aven/package.nix {inherit sources;};
+    composio-cli = pkgs.callPackage ./composio-cli/package.nix {inherit sources;};
     discrawl = pkgs.callPackage ./discrawl/package.nix {inherit sources;};
     elevenlabs-cli = pkgs.callPackage ./elevenlabs-cli/package.nix {inherit sources;};
     elevenlabs-skills = pkgs.callPackage ./elevenlabs-skills/package.nix {inherit sources;};
+    gc-runtime-rex = pkgs.callPackage ./gc-runtime-rex/package.nix {inherit sources;};
+    instagram-cli = pkgs.callPackage ./instagram-cli/package.nix {};
+    mattn-bsky = pkgs.callPackage ./mattn-bsky/package.nix {};
+    x-cli = pkgs.callPackage ./x-cli/package.nix {};
     higgsfield-cli = pkgs.callPackage ./higgsfield-cli/package.nix {inherit sources;};
     higgsfield-skills = pkgs.callPackage ./higgsfield-skills/package.nix {inherit sources;};
     spotify-library-mcp = pkgs.callPackage ./spotify-library-mcp/package.nix {inherit sources;};
@@ -20,6 +25,7 @@ in
     lumen = pkgs.callPackage ./lumen/package.nix {inherit sources;};
     pi-agent-rust = pkgs.callPackage ./pi-agent-rust/package.nix {inherit sources;};
     pi-durable = pkgs.callPackage ./pi-durable/package.nix {};
+    showagent = pkgs.callPackage ./showagent/package.nix {inherit sources;};
     zai = pkgs.callPackage ./zai/package.nix {inherit sources;};
     zehn = pkgs.callPackage ./zehn/package.nix {inherit sources;};
   }

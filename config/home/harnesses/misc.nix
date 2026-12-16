@@ -9,7 +9,7 @@
   customPkgs = ai-nixCfg.packages.${pkgs.stdenvNoCC.hostPlatform.system};
   isX86Darwin = pkgs.stdenvNoCC.hostPlatform.system == "x86_64-darwin";
   activeTools = {
-    inherit (customPkgs) jcode zoetrope zehn cursor-agent;
+    inherit (customPkgs) jcode zoetrope zehn showagent cursor-agent;
     grok =
       if isX86Darwin
       then customLib.mkBunxBin "grok" "@xai-official/grok@1.0.89"
@@ -39,6 +39,16 @@ in {
   options.aiCoding.installArchivedTools = lib.mkEnableOption "the optional archived coding CLI collection";
 
   config = {
+    # Keep upstream SKILL.md files outside all harness discovery paths.
+    home.file.".local/share/mattpocock-skills".source = let
+      src = pkgs.fetchFromGitHub {
+        owner = "mattpocock";
+        repo = "skills";
+        rev = "7dd7987c1ed67ba8703b93955830fc755546ec21";
+        hash = "sha256-XdcE8AtB1Dfo+TeKo3cHxEHLbrZ8tkifE7/4ZStBIWo=";
+      };
+    in "${src}/skills";
+
     ## Keep Grok CLI state (auth.json, bin/) under XDG. jcode's grok-build
     ## provider reads and refreshes $GROK_HOME/auth.json too.
     home.sessionVariables.GROK_HOME = "${config.xdg.configHome}/grok";

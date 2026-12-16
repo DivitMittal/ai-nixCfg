@@ -222,7 +222,32 @@
           remote.url = "http://10.0.0.2:8317";
           clients.openai = true;
         };
-        expected = ["programs.cliproxyapi.clients requires programs.cliproxyapi.remote.apiKey."];
+        expected = ["programs.cliproxyapi.clients requires programs.cliproxyapi.remote.apiKey or remote.apiKeyFile."];
+      };
+      testProxyRemoteKeyFileStaysOutOfStore = {
+        expr = let
+          cfg = proxy {
+            remote = {
+              url = "http://10.0.0.2:8317";
+              apiKey = "leaked";
+              apiKeyFile = "/run/agenix/cpa";
+            };
+            clients.openai = true;
+            clients.claudeCode = true;
+          };
+        in {
+          openaiKey = cfg.home.sessionVariables ? OPENAI_API_KEY;
+          claudeToken = cfg.programs.claude-code.settings.env ? ANTHROPIC_AUTH_TOKEN;
+          inherit (cfg.programs.claude-code.settings) apiKeyHelper;
+          inherit (cfg.programs.cliproxyapi) clientApiKey clientApiKeyFile;
+        };
+        expected = {
+          openaiKey = false;
+          claudeToken = false;
+          apiKeyHelper = "cat /run/agenix/cpa";
+          clientApiKey = "";
+          clientApiKeyFile = "/run/agenix/cpa";
+        };
       };
 
       ## ---- jcode -------------------------------------------------------------
@@ -316,6 +341,75 @@
         in
           cfg.home.file."${xdg cfg}/crush/commands/fix.md".text;
         expected = "---\ndescription: fix\n---\nFix it.";
+      };
+      testOptOutDataCollection = {
+        expr = let
+          cfg = composed {};
+          managed = builtins.readFile cfg.xdg.configFile."grok/managed_config.toml".source;
+        in {
+          doNotTrack = cfg.home.sessionVariables.DO_NOT_TRACK or null;
+          disableTelemetry = cfg.home.sessionVariables.DISABLE_TELEMETRY or null;
+          disableErrorReporting = cfg.home.sessionVariables.DISABLE_ERROR_REPORTING or null;
+          grokTelemetryOff = lib.hasInfix "telemetry = false" managed;
+          grokTraceOff = lib.hasInfix "trace_upload = false" managed;
+          grokErrorsOff = lib.hasInfix "error_reporting = false" managed;
+          claude = cfg.programs.claude-code.settings.env.DISABLE_TELEMETRY or null;
+          claudeErrors = cfg.programs.claude-code.settings.env.DISABLE_ERROR_REPORTING or null;
+          codexAnalytics = cfg.programs.codex.settings.analytics.enabled;
+          codexMetrics = cfg.programs.codex.settings.otel.metrics_exporter;
+          crush = cfg.programs.crush.settings.options.disable_metrics;
+          opencode = cfg.programs.opencode.settings.share;
+          pi = cfg.programs.pi.coding-agent.settings.enableInstallTelemetry;
+          antigravity = cfg.programs.antigravity-cli.settings.privacy.usageStatisticsEnabled;
+          geminiTelemetry = cfg.programs.antigravity-cli.settings.telemetry.enabled;
+          jcode = cfg.home.sessionVariables.JCODE_NO_TELEMETRY or null;
+          jcodeFile = cfg.home.activation ? jcodeDataCollection;
+          kimi = cfg.home.activation ? kimiCodeDataCollection;
+        };
+        expected = {
+          doNotTrack = "1";
+          disableTelemetry = "1";
+          disableErrorReporting = "1";
+          grokTelemetryOff = true;
+          grokTraceOff = true;
+          grokErrorsOff = true;
+          claude = "1";
+          claudeErrors = "1";
+          codexAnalytics = false;
+          codexMetrics = "none";
+          crush = true;
+          opencode = "disabled";
+          pi = false;
+          antigravity = false;
+          geminiTelemetry = false;
+          jcode = "1";
+          jcodeFile = true;
+          kimi = true;
+        };
+      };
+      testOptOutDataCollectionCanBeDisabled = {
+        expr = let
+          cfg = composed {aiCoding.optOutDataCollection = false;};
+        in {
+          doNotTrack = cfg.home.sessionVariables.DO_NOT_TRACK or null;
+          managed = cfg.xdg.configFile ? "grok/managed_config.toml";
+          claude = cfg.programs.claude-code.settings.env.DISABLE_TELEMETRY or null;
+          codexAnalytics = cfg.programs.codex.settings.analytics.enabled or null;
+          pi = cfg.programs.pi.coding-agent.settings.enableInstallTelemetry or null;
+          jcode = cfg.home.sessionVariables.JCODE_NO_TELEMETRY or null;
+          jcodeFile = cfg.home.activation ? jcodeDataCollection;
+          kimi = cfg.home.activation ? kimiCodeDataCollection;
+        };
+        expected = {
+          doNotTrack = null;
+          managed = false;
+          claude = null;
+          codexAnalytics = null;
+          pi = null;
+          jcode = null;
+          jcodeFile = false;
+          kimi = false;
+        };
       };
       testN8nServiceIsLinuxOnly = {
         expr =

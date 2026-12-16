@@ -57,8 +57,14 @@
     then {}
     else cfg.settings;
   settingMcpServers = lib.attrByPath ["mcp_servers"] {} settings;
+  # filterAttrsRecursive treats strings as character sets and would erase
+  # scalar MCP fields such as bearer_token_env_var. Walk attribute sets only.
+  dropNullAttrs = value:
+    if lib.isAttrs value
+    then lib.filterAttrs (_: item: item != null) (lib.mapAttrs (_: dropNullAttrs) value)
+    else value;
   mergedMcpServers = lib.filterAttrs (_: server: server != null) (
-    lib.mapAttrs (_: server: lib.filterAttrsRecursive (_: value: value != null) server) (
+    lib.mapAttrs (_: dropNullAttrs) (
       transformedMcpServers // settingMcpServers
     )
   );

@@ -30,6 +30,24 @@
   localApiKey = lib.findFirst (key: builtins.isString key && key != "") "" apiKeys;
   isRemote = cfg.remote.url != null;
   apiKey = cfg.clientApiKey;
+  keyFile = cfg.remote.apiKeyFile;
+  hasKeyFile = isRemote && keyFile != null;
+  # Read at shell startup so the key never enters the Nix store.
+  keyExports = vars:
+    lib.concatMapStrings (var: ''
+      if [ -r ${lib.escapeShellArg keyFile} ]; then
+        export ${var}="$(< ${lib.escapeShellArg keyFile})"
+      fi
+    '')
+    vars;
+  fishKeyExports = vars:
+    lib.concatMapStrings (var: ''
+      if test -r ${lib.escapeShellArg keyFile}
+        set -gx ${var} (cat ${lib.escapeShellArg keyFile})
+      end
+    '')
+    vars;
+  keyVars = lib.optional cfg.clients.openai "OPENAI_API_KEY" ++ lib.optional cfg.clients.claudeCode "ANTHROPIC_AUTH_TOKEN";
   proxyBaseUrl = cfg.endpoint;
 
   mutableConfigMerger = ''
@@ -151,7 +169,17 @@ in {
         example = "cliproxyapi-lan";
         description = ''
           Client key accepted by the remote proxy (its `access.api-keys`).
-          It is copied into the Nix store, so only use a LAN-scoped key.
+          It is copied into the Nix store; prefer {option}`apiKeyFile`.
+        '';
+      };
+      apiKeyFile = mkOption {
+        type = types.nullOr types.str;
+        default = null;
+        example = literalExpression "config.age.secrets.cliproxyapi-client.path";
+        description = ''
+          Runtime path of a file holding the client key (e.g. an agenix
+          secret). Clients read it at startup, so the key stays out of the
+          Nix store. Takes precedence over {option}`apiKey`.
         '';
       };
     };
@@ -195,13 +223,28 @@ in {
         if isRemote
         then
           (
-            if cfg.remote.apiKey == null
+            if cfg.remote.apiKeyFile != null || cfg.remote.apiKey == null
             then ""
             else cfg.remote.apiKey
           )
         else localApiKey;
       defaultText = literalExpression "remote.apiKey, or the first settings.api-keys entry";
-      description = "API key clients send to {option}`programs.cliproxyapi.endpoint`.";
+      description = ''
+        API key clients send to {option}`programs.cliproxyapi.endpoint`.
+        Empty when {option}`remote.apiKeyFile` is set; clients then read
+        `OPENAI_API_KEY` / `ANTHROPIC_AUTH_TOKEN` exported from that file.
+      '';
+    };
+
+    clientApiKeyFile = mkOption {
+      type = types.nullOr types.str;
+      readOnly = true;
+      default =
+        if isRemote
+        then cfg.remote.apiKeyFile
+        else null;
+      defaultText = literalExpression "remote.apiKeyFile when remote.url is set";
+      description = "Runtime key file clients read, if any.";
     };
 
     settings = mkOption {
@@ -244,10 +287,10 @@ in {
         message = "programs.cliproxyapi.clients.* point at the local proxy, which needs programs.cliproxyapi.service.enable.";
       }
       {
-        assertion = !(cfg.clients.claudeCode || cfg.clients.openai) || apiKey != "";
+        assertion = !(cfg.clients.claudeCode || cfg.clients.openai) || apiKey != "" || hasKeyFile;
         message =
           if isRemote
-          then "programs.cliproxyapi.clients requires programs.cliproxyapi.remote.apiKey."
+          then "programs.cliproxyapi.clients requires programs.cliproxyapi.remote.apiKey or remote.apiKeyFile."
           else "programs.cliproxyapi.clients requires a non-empty string in programs.cliproxyapi.settings.api-keys.";
       }
     ];
@@ -264,15 +307,23 @@ in {
         ''
       );
 
-    programs.claude-code.settings.env = mkIf cfg.clients.claudeCode {
-      ANTHROPIC_BASE_URL = proxyBaseUrl;
-      ANTHROPIC_AUTH_TOKEN = apiKey;
-    };
+    programs.claude-code.settings = mkIf cfg.clients.claudeCode (
+      {env.ANTHROPIC_BASE_URL = proxyBaseUrl;}
+      // (
+        if hasKeyFile
+        then {apiKeyHelper = "cat ${lib.escapeShellArg keyFile}";}
+        else {env.ANTHROPIC_AUTH_TOKEN = apiKey;}
+      )
+    );
 
-    home.sessionVariables = mkIf cfg.clients.openai {
-      OPENAI_BASE_URL = "${proxyBaseUrl}/v1";
-      OPENAI_API_KEY = apiKey;
-    };
+    home.sessionVariables = mkIf cfg.clients.openai (
+      {OPENAI_BASE_URL = "${proxyBaseUrl}/v1";}
+      // lib.optionalAttrs (!hasKeyFile) {OPENAI_API_KEY = apiKey;}
+    );
+
+    programs.bash.initExtra = mkIf (hasKeyFile && keyVars != []) (keyExports keyVars);
+    programs.zsh.initContent = mkIf (hasKeyFile && keyVars != []) (keyExports keyVars);
+    programs.fish.shellInit = mkIf (hasKeyFile && keyVars != []) (fishKeyExports keyVars);
 
     launchd.agents.cliproxyapi = mkIf (cfg.service.enable && pkgs.stdenv.isDarwin) {
       enable = true;

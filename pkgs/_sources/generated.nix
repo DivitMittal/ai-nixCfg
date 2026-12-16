@@ -102,6 +102,38 @@
       sha256 = "sha256-E8Gj7nFbwK1lPZtT8WaNjTsbe82SH06QEGF+fWSkJd8=";
     };
   };
+  composio-cli-aarch64-darwin = {
+    pname = "composio-cli-aarch64-darwin";
+    version = "0.6.6";
+    src = fetchurl {
+      url = "https://github.com/ComposioHQ/composio/releases/download/%40composio%2Fcli%400.6.6/composio-darwin-aarch64.tar.xz";
+      sha256 = "sha256-vHpsQuODJ3M/g+Lm+zuOL7i6O3pNG7DMxlpLwbFKrTk=";
+    };
+  };
+  composio-cli-aarch64-linux = {
+    pname = "composio-cli-aarch64-linux";
+    version = "0.6.6";
+    src = fetchurl {
+      url = "https://github.com/ComposioHQ/composio/releases/download/%40composio%2Fcli%400.6.6/composio-linux-aarch64.tar.xz";
+      sha256 = "sha256-IOBPD+ewE+EWlYXjcf7yEy8sxbckdj04IxluNQ9kKPA=";
+    };
+  };
+  composio-cli-x86_64-darwin = {
+    pname = "composio-cli-x86_64-darwin";
+    version = "0.6.6";
+    src = fetchurl {
+      url = "https://github.com/ComposioHQ/composio/releases/download/%40composio%2Fcli%400.6.6/composio-darwin-x64.tar.xz";
+      sha256 = "sha256-BYXY6Hwmxb1av4IO6jZcEe4fNip4ShfWqadcwqxWhyc=";
+    };
+  };
+  composio-cli-x86_64-linux = {
+    pname = "composio-cli-x86_64-linux";
+    version = "0.6.6";
+    src = fetchurl {
+      url = "https://github.com/ComposioHQ/composio/releases/download/%40composio%2Fcli%400.6.6/composio-linux-x64.tar.xz";
+      sha256 = "sha256-tX5isdQoXGoGLoOpQUwbdwoLexkmZFzRCp0gsoHwGDY=";
+    };
+  };
   discrawl-aarch64-darwin = {
     pname = "discrawl-aarch64-darwin";
     version = "0.22.0";
@@ -177,6 +209,38 @@
       sha256 = "sha256-tyc3WL/MSK99W36UHHjf6T/tndlpDmiV/Z6uPgaJhiI=";
     };
     date = "2026-12-04";
+  };
+  gc-runtime-rex-aarch64-darwin = {
+    pname = "gc-runtime-rex-aarch64-darwin";
+    version = "v2026.12.02";
+    src = fetchurl {
+      url = "https://github.com/docbobo/rex-gascity/releases/download/v2026.12.02/gc-runtime-rex_darwin_arm64";
+      sha256 = "sha256-sh9In9pgAURDfSpQr6jjnuPo0zdu3+OtjLx4MB6ADJ8=";
+    };
+  };
+  gc-runtime-rex-aarch64-linux = {
+    pname = "gc-runtime-rex-aarch64-linux";
+    version = "v2026.12.02";
+    src = fetchurl {
+      url = "https://github.com/docbobo/rex-gascity/releases/download/v2026.12.02/gc-runtime-rex_linux_arm64";
+      sha256 = "sha256-S1oTlcj63tqTsWuy48J+KInWEaV0AWLU/cSaMDCDWSw=";
+    };
+  };
+  gc-runtime-rex-x86_64-darwin = {
+    pname = "gc-runtime-rex-x86_64-darwin";
+    version = "v2026.12.02";
+    src = fetchurl {
+      url = "https://github.com/docbobo/rex-gascity/releases/download/v2026.12.02/gc-runtime-rex_darwin_amd64";
+      sha256 = "sha256-6N7WroNAZYjxZJT9aTURTReFvMVb0I5qEkY3MUuV0tk=";
+    };
+  };
+  gc-runtime-rex-x86_64-linux = {
+    pname = "gc-runtime-rex-x86_64-linux";
+    version = "v2026.12.02";
+    src = fetchurl {
+      url = "https://github.com/docbobo/rex-gascity/releases/download/v2026.12.02/gc-runtime-rex_linux_amd64";
+      sha256 = "sha256-tGeNOcI/H3Z2CVLvX98y/k/N81+vum+catxFEJL+dJI=";
+    };
   };
   higgsfield-cli-aarch64-darwin = {
     pname = "higgsfield-cli-aarch64-darwin";
@@ -356,6 +420,38 @@
     src = fetchurl {
       url = "https://github.com/Dicklesworthstone/pi_agent_rust/releases/download/v0.9.0/pi-linux-amd64.tar.xz";
       sha256 = "sha256-gT6FA+zqZSfO7fRTK2DZnd/aF6Q3K2OBqUSMpl2K/rw=";
+    };
+  };
+  showagent-aarch64-darwin = {
+    pname = "showagent-aarch64-darwin";
+    version = "v0.19.0";
+    src = fetchurl {
+      url = "https://github.com/aytzey/showagent/releases/download/v0.19.0/showagent_v0.19.0_darwin_arm64";
+      sha256 = "sha256-PhVvJIz8eb5s6cCln9ma57apaVAReIOAsAr01zsXTVs=";
+    };
+  };
+  showagent-aarch64-linux = {
+    pname = "showagent-aarch64-linux";
+    version = "v0.19.0";
+    src = fetchurl {
+      url = "https://github.com/aytzey/showagent/releases/download/v0.19.0/showagent_v0.19.0_linux_arm64";
+      sha256 = "sha256-9ee2MzuOFDDP94u24sypjfTxN+lWXszUMdDndlkbM0E=";
+    };
+  };
+  showagent-x86_64-darwin = {
+    pname = "showagent-x86_64-darwin";
+    version = "v0.19.0";
+    src = fetchurl {
+      url = "https://github.com/aytzey/showagent/releases/download/v0.19.0/showagent_v0.19.0_darwin_amd64";
+      sha256 = "sha256-bpEG83ZsolKfKjrG3ZKxbVG30OzmcFU1MYP2RnN4ALQ=";
+    };
+  };
+  showagent-x86_64-linux = {
+    pname = "showagent-x86_64-linux";
+    version = "v0.19.0";
+    src = fetchurl {
+      url = "https://github.com/aytzey/showagent/releases/download/v0.19.0/showagent_v0.19.0_linux_amd64";
+      sha256 = "sha256-cT6MGDdkmegKZXgjDpfHkrswfUlo2yMJdDixZWHhMy4=";
     };
   };
   spotify-library-mcp = {

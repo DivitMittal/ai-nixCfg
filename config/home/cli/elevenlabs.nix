@@ -13,7 +13,9 @@
 ##   it into every session of every assistant. The same package's mcp.json
 ##   is the per-project connector config.
 ##
-## One-time auth: `elevenlabs auth login` (CLI) and the MCP OAuth flow.
+## API key: ELEVENLABS_API_KEY from config/home/provider-keys.nix
+## (age secret ai/elevenlabs.age), exported in bash, zsh, and fish.
+## `elevenlabs auth login` remains available for a keychain session.
 {
   pkgs,
   ai-nixCfg,
