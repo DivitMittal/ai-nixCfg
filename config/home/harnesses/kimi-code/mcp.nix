@@ -6,7 +6,8 @@
 }: let
   mcp = config.programs.mcp;
   toKimi = _: server:
-    removeAttrs server ["type"]
+  ## Kimi's zod schema rejects null (e.g. enabled/url/command), so drop them.
+    lib.filterAttrs (_: v: v != null) (removeAttrs server ["type"])
     // lib.optionalAttrs ((server.type or null) == "sse") {transport = "sse";};
 in {
   home.file.".kimi-code/mcp.json" = lib.mkIf mcp.enable {
