@@ -8,34 +8,34 @@
 {
   agent-browser-aarch64-darwin = {
     pname = "agent-browser-aarch64-darwin";
-    version = "v0.45.0";
+    version = "v0.45.1";
     src = fetchurl {
-      url = "https://github.com/vercel-labs/agent-browser/releases/download/v0.45.0/agent-browser-darwin-arm64";
-      sha256 = "sha256-vdZlzd78xhSI4P/jg9eu4z1Ht6a1s23HWuENHoJ4Jvc=";
+      url = "https://github.com/vercel-labs/agent-browser/releases/download/v0.45.1/agent-browser-darwin-arm64";
+      sha256 = "sha256-LQZvGNcV736J61vUAmzSombpUyyeHc0H/gGL34cYP8c=";
     };
   };
   agent-browser-aarch64-linux = {
     pname = "agent-browser-aarch64-linux";
-    version = "v0.45.0";
+    version = "v0.45.1";
     src = fetchurl {
-      url = "https://github.com/vercel-labs/agent-browser/releases/download/v0.45.0/agent-browser-linux-musl-arm64";
-      sha256 = "sha256-0hmUnPRIAcyRRv00aEmXDYWEWO7I9JvP5TxHX3w5L7M=";
+      url = "https://github.com/vercel-labs/agent-browser/releases/download/v0.45.1/agent-browser-linux-musl-arm64";
+      sha256 = "sha256-41V+FFCdzbbL3BjYx0Ch3ZVHDhhdVO5VWuoowhZNjF0=";
     };
   };
   agent-browser-x86_64-darwin = {
     pname = "agent-browser-x86_64-darwin";
-    version = "v0.45.0";
+    version = "v0.45.1";
     src = fetchurl {
-      url = "https://github.com/vercel-labs/agent-browser/releases/download/v0.45.0/agent-browser-darwin-x64";
-      sha256 = "sha256-RpYWevTJA5TBzR2njUYfOb0HTT4NaGrFfPZ7KeKLIXE=";
+      url = "https://github.com/vercel-labs/agent-browser/releases/download/v0.45.1/agent-browser-darwin-x64";
+      sha256 = "sha256-i+39Ff/IIvFx6oNSctKvsFJEiey/EgTqTVLYyNzxfns=";
     };
   };
   agent-browser-x86_64-linux = {
     pname = "agent-browser-x86_64-linux";
-    version = "v0.45.0";
+    version = "v0.45.1";
     src = fetchurl {
-      url = "https://github.com/vercel-labs/agent-browser/releases/download/v0.45.0/agent-browser-linux-musl-x64";
-      sha256 = "sha256-L1RtZNz1+sqUuLmO/6eCM//iXeHXt4yDkqxETm6YWLM=";
+      url = "https://github.com/vercel-labs/agent-browser/releases/download/v0.45.1/agent-browser-linux-musl-x64";
+      sha256 = "sha256-NMNeMJKSasCV3DahdymARjodEAEtKpNpm8JThpsBOlU=";
     };
   };
   aven-aarch64-darwin = {
@@ -72,174 +72,174 @@
   };
   cliproxyapi-plus-aarch64-darwin = {
     pname = "cliproxyapi-plus-aarch64-darwin";
-    version = "8.1.11-0";
+    version = "8.1.20-0";
     src = fetchurl {
-      url = "https://github.com/kaitranntt/CLIProxyAPIPlus/releases/download/v8.1.11-0/CLIProxyAPIPlus_8.1.11-0_darwin_aarch64_no-plugin.tar.gz";
-      sha256 = "sha256-muAkyu3BzztkSY/XyuaxsRb0rIG6G4ZI7z7zZoTVm+0=";
+      url = "https://github.com/kaitranntt/CLIProxyAPIPlus/releases/download/v8.1.20-0/CLIProxyAPIPlus_8.1.20-0_darwin_aarch64_no-plugin.tar.gz";
+      sha256 = "sha256-mfNlqjrCAsofpINHuxWagdzSeSWwZmOJHN+4ytTuLjI=";
     };
   };
   cliproxyapi-plus-aarch64-linux = {
     pname = "cliproxyapi-plus-aarch64-linux";
-    version = "8.1.11-0";
+    version = "8.1.20-0";
     src = fetchurl {
-      url = "https://github.com/kaitranntt/CLIProxyAPIPlus/releases/download/v8.1.11-0/CLIProxyAPIPlus_8.1.11-0_linux_aarch64_no-plugin.tar.gz";
-      sha256 = "sha256-Ri6FGt+Jbm+FlUqxPtTt5AefUPTl6BkJhafzt9H6qro=";
+      url = "https://github.com/kaitranntt/CLIProxyAPIPlus/releases/download/v8.1.20-0/CLIProxyAPIPlus_8.1.20-0_linux_aarch64_no-plugin.tar.gz";
+      sha256 = "sha256-jQpP+kWlfu6AnwhaZ5M8ijNox3b0fghg1ijzW6sjsGo=";
     };
   };
   cliproxyapi-plus-x86_64-darwin = {
     pname = "cliproxyapi-plus-x86_64-darwin";
-    version = "8.1.11-0";
+    version = "8.1.20-0";
     src = fetchurl {
-      url = "https://github.com/kaitranntt/CLIProxyAPIPlus/releases/download/v8.1.11-0/CLIProxyAPIPlus_8.1.11-0_darwin_amd64_no-plugin.tar.gz";
-      sha256 = "sha256-OODUno869NHrFD3l2RraNc2ljzXdhyOzgHhsziNN6yI=";
+      url = "https://github.com/kaitranntt/CLIProxyAPIPlus/releases/download/v8.1.20-0/CLIProxyAPIPlus_8.1.20-0_darwin_amd64_no-plugin.tar.gz";
+      sha256 = "sha256-b8CcTrmkkfCvmeYQG3nY1ZnmWo79FsjXefNmqBtQHX8=";
     };
   };
   cliproxyapi-plus-x86_64-linux = {
     pname = "cliproxyapi-plus-x86_64-linux";
-    version = "8.1.11-0";
+    version = "8.1.20-0";
     src = fetchurl {
-      url = "https://github.com/kaitranntt/CLIProxyAPIPlus/releases/download/v8.1.11-0/CLIProxyAPIPlus_8.1.11-0_linux_amd64_no-plugin.tar.gz";
-      sha256 = "sha256-E8Gj7nFbwK1lPZtT8WaNjTsbe82SH06QEGF+fWSkJd8=";
+      url = "https://github.com/kaitranntt/CLIProxyAPIPlus/releases/download/v8.1.20-0/CLIProxyAPIPlus_8.1.20-0_linux_amd64_no-plugin.tar.gz";
+      sha256 = "sha256-AW/DRmGZMXBqQ4dBS9X5XzB30crXSgIrVrgmLlIBCOg=";
     };
   };
   composio-cli-aarch64-darwin = {
     pname = "composio-cli-aarch64-darwin";
-    version = "0.6.6";
+    version = "0.6.7";
     src = fetchurl {
-      url = "https://github.com/ComposioHQ/composio/releases/download/%40composio%2Fcli%400.6.6/composio-darwin-aarch64.tar.xz";
-      sha256 = "sha256-vHpsQuODJ3M/g+Lm+zuOL7i6O3pNG7DMxlpLwbFKrTk=";
+      url = "https://github.com/ComposioHQ/composio/releases/download/%40composio%2Fcli%400.6.7/composio-darwin-aarch64.tar.xz";
+      sha256 = "sha256-/5irRjCNbMoDHwmhM3FLSca2H79sEkxnnZKdUGW1sUI=";
     };
   };
   composio-cli-aarch64-linux = {
     pname = "composio-cli-aarch64-linux";
-    version = "0.6.6";
+    version = "0.6.7";
     src = fetchurl {
-      url = "https://github.com/ComposioHQ/composio/releases/download/%40composio%2Fcli%400.6.6/composio-linux-aarch64.tar.xz";
-      sha256 = "sha256-IOBPD+ewE+EWlYXjcf7yEy8sxbckdj04IxluNQ9kKPA=";
+      url = "https://github.com/ComposioHQ/composio/releases/download/%40composio%2Fcli%400.6.7/composio-linux-aarch64.tar.xz";
+      sha256 = "sha256-dgyksIcxLZMGYbf2bqWPcWEC1Lb5iwcxrjH/+AMM/LY=";
     };
   };
   composio-cli-x86_64-darwin = {
     pname = "composio-cli-x86_64-darwin";
-    version = "0.6.6";
+    version = "0.6.7";
     src = fetchurl {
-      url = "https://github.com/ComposioHQ/composio/releases/download/%40composio%2Fcli%400.6.6/composio-darwin-x64.tar.xz";
-      sha256 = "sha256-BYXY6Hwmxb1av4IO6jZcEe4fNip4ShfWqadcwqxWhyc=";
+      url = "https://github.com/ComposioHQ/composio/releases/download/%40composio%2Fcli%400.6.7/composio-darwin-x64.tar.xz";
+      sha256 = "sha256-EIrmIUD5mG0FN3VeQeni3HC6B8dyMc5VJ/ivp85Qkf0=";
     };
   };
   composio-cli-x86_64-linux = {
     pname = "composio-cli-x86_64-linux";
-    version = "0.6.6";
+    version = "0.6.7";
     src = fetchurl {
-      url = "https://github.com/ComposioHQ/composio/releases/download/%40composio%2Fcli%400.6.6/composio-linux-x64.tar.xz";
-      sha256 = "sha256-tX5isdQoXGoGLoOpQUwbdwoLexkmZFzRCp0gsoHwGDY=";
+      url = "https://github.com/ComposioHQ/composio/releases/download/%40composio%2Fcli%400.6.7/composio-linux-x64.tar.xz";
+      sha256 = "sha256-zKsMMbzj4NfE4Fow6AYbD4J1x92Bh3LzfOHhFmIrmzY=";
     };
   };
   discrawl-aarch64-darwin = {
     pname = "discrawl-aarch64-darwin";
-    version = "0.22.0";
+    version = "0.23.0";
     src = fetchurl {
-      url = "https://github.com/openclaw/discrawl/releases/download/v0.22.0/discrawl_0.22.0_darwin_arm64.tar.gz";
-      sha256 = "sha256-4Xl8oKRfPVlJJTGGIh3t9BmzUCPjE37oes6GfIIvfKs=";
+      url = "https://github.com/openclaw/discrawl/releases/download/v0.23.0/discrawl_0.23.0_darwin_arm64.tar.gz";
+      sha256 = "sha256-uoKCaCrMApVU9COwppHKaQUwEOWOHnoMP3jyhLLomUA=";
     };
   };
   discrawl-aarch64-linux = {
     pname = "discrawl-aarch64-linux";
-    version = "0.22.0";
+    version = "0.23.0";
     src = fetchurl {
-      url = "https://github.com/openclaw/discrawl/releases/download/v0.22.0/discrawl_0.22.0_linux_arm64.tar.gz";
-      sha256 = "sha256-t3Wm/OHrZkizQp+Hdga8LeHenFUpDnGLReeGvf9tujg=";
+      url = "https://github.com/openclaw/discrawl/releases/download/v0.23.0/discrawl_0.23.0_linux_arm64.tar.gz";
+      sha256 = "sha256-nA7LeqWjUOn3TJhKKG3Jy6JOOWkMZy1mYbjt4O5EnWg=";
     };
   };
   discrawl-x86_64-darwin = {
     pname = "discrawl-x86_64-darwin";
-    version = "0.22.0";
+    version = "0.23.0";
     src = fetchurl {
-      url = "https://github.com/openclaw/discrawl/releases/download/v0.22.0/discrawl_0.22.0_darwin_amd64.tar.gz";
-      sha256 = "sha256-C/LExrVpIls0L1pJr407hP7Wmhhy6nwvm6Ff5bR84Ro=";
+      url = "https://github.com/openclaw/discrawl/releases/download/v0.23.0/discrawl_0.23.0_darwin_amd64.tar.gz";
+      sha256 = "sha256-lX3wsf7wkX8et47K/zaYoDoao+yCIDKgCaMSiiRtw/c=";
     };
   };
   discrawl-x86_64-linux = {
     pname = "discrawl-x86_64-linux";
-    version = "0.22.0";
+    version = "0.23.0";
     src = fetchurl {
-      url = "https://github.com/openclaw/discrawl/releases/download/v0.22.0/discrawl_0.22.0_linux_amd64.tar.gz";
-      sha256 = "sha256-kV2ZgEa9DBGzgloYDBdgYIDzhFVD2mWqKRle0yxN4no=";
+      url = "https://github.com/openclaw/discrawl/releases/download/v0.23.0/discrawl_0.23.0_linux_amd64.tar.gz";
+      sha256 = "sha256-0AYIAoFq4H1X3nbR6dgkbuQFC3cBv9X2htRDCj/bwSk=";
     };
   };
   elevenlabs-cli-aarch64-darwin = {
     pname = "elevenlabs-cli-aarch64-darwin";
-    version = "1.16.1";
+    version = "1.19.0";
     src = fetchurl {
-      url = "https://github.com/elevenlabs/cli/releases/download/v1.16.1/elevenlabs-cli-aarch64-apple-darwin.tar.gz";
-      sha256 = "sha256-bCsj6JTjX7ktfVbc5abtp4fmb3U8rqyp1mimWIp38io=";
+      url = "https://github.com/elevenlabs/cli/releases/download/v1.19.0/elevenlabs-cli-aarch64-apple-darwin.tar.gz";
+      sha256 = "sha256-bzHkTyzFiDTc8DuLX/exSk3hEAbJSVr+wXfdPqE0X5E=";
     };
   };
   elevenlabs-cli-aarch64-linux = {
     pname = "elevenlabs-cli-aarch64-linux";
-    version = "1.16.1";
+    version = "1.19.0";
     src = fetchurl {
-      url = "https://github.com/elevenlabs/cli/releases/download/v1.16.1/elevenlabs-cli-aarch64-unknown-linux-gnu.tar.gz";
-      sha256 = "sha256-Hp5AeVmhe/yKzkzHhKcvX7YcAxnEmcnLvNx1nedwh7g=";
+      url = "https://github.com/elevenlabs/cli/releases/download/v1.19.0/elevenlabs-cli-aarch64-unknown-linux-gnu.tar.gz";
+      sha256 = "sha256-RhMzO51hKjIjRsIAy/hGTJv7lDD0Tk1bTLmptZrhhdU=";
     };
   };
   elevenlabs-cli-x86_64-darwin = {
     pname = "elevenlabs-cli-x86_64-darwin";
-    version = "1.16.1";
+    version = "1.19.0";
     src = fetchurl {
-      url = "https://github.com/elevenlabs/cli/releases/download/v1.16.1/elevenlabs-cli-x86_64-apple-darwin.tar.gz";
-      sha256 = "sha256-UT0WBHLmXW5i1jA1Vki3gk40N53A8B6MSvK5X6Y94jc=";
+      url = "https://github.com/elevenlabs/cli/releases/download/v1.19.0/elevenlabs-cli-x86_64-apple-darwin.tar.gz";
+      sha256 = "sha256-s15WvDcjFlbg7osLSgngmNzuzRo8KsWu7edVorWchU4=";
     };
   };
   elevenlabs-cli-x86_64-linux = {
     pname = "elevenlabs-cli-x86_64-linux";
-    version = "1.16.1";
+    version = "1.19.0";
     src = fetchurl {
-      url = "https://github.com/elevenlabs/cli/releases/download/v1.16.1/elevenlabs-cli-x86_64-unknown-linux-gnu.tar.gz";
-      sha256 = "sha256-iVWCbqoeOYzbdFbxsGYfTwGXgDWdRKVusABO43N/NDU=";
+      url = "https://github.com/elevenlabs/cli/releases/download/v1.19.0/elevenlabs-cli-x86_64-unknown-linux-gnu.tar.gz";
+      sha256 = "sha256-REC+HUoGkvcSbrJgzz0iPrMOsxopfbv96hL44AEx98A=";
     };
   };
   elevenlabs-skills = {
     pname = "elevenlabs-skills";
-    version = "2a0bc1b03965fc70e6ae1990ccb877da4e2187fe";
+    version = "0b96c4747da23706eb3dcd1a305f3424417d3c10";
     src = fetchFromGitHub {
       owner = "elevenlabs";
       repo = "skills";
-      rev = "2a0bc1b03965fc70e6ae1990ccb877da4e2187fe";
+      rev = "0b96c4747da23706eb3dcd1a305f3424417d3c10";
       fetchSubmodules = false;
-      sha256 = "sha256-tyc3WL/MSK99W36UHHjf6T/tndlpDmiV/Z6uPgaJhiI=";
+      sha256 = "sha256-C4yS04CA7SYA2yAXCArhJ4vDHU62W8OTv/enU7/ZDas=";
     };
-    date = "2026-12-04";
+    date = "2026-12-15";
   };
   gc-runtime-rex-aarch64-darwin = {
     pname = "gc-runtime-rex-aarch64-darwin";
-    version = "v2026.12.02";
+    version = "v2026.12.03";
     src = fetchurl {
-      url = "https://github.com/docbobo/rex-gascity/releases/download/v2026.12.02/gc-runtime-rex_darwin_arm64";
-      sha256 = "sha256-sh9In9pgAURDfSpQr6jjnuPo0zdu3+OtjLx4MB6ADJ8=";
+      url = "https://github.com/docbobo/rex-gascity/releases/download/v2026.12.03/gc-runtime-rex_darwin_arm64";
+      sha256 = "sha256-gtlYLqnoE/qJBRduZbFw8tpIBT8oPUlQCx1eXcMc7OY=";
     };
   };
   gc-runtime-rex-aarch64-linux = {
     pname = "gc-runtime-rex-aarch64-linux";
-    version = "v2026.12.02";
+    version = "v2026.12.03";
     src = fetchurl {
-      url = "https://github.com/docbobo/rex-gascity/releases/download/v2026.12.02/gc-runtime-rex_linux_arm64";
-      sha256 = "sha256-S1oTlcj63tqTsWuy48J+KInWEaV0AWLU/cSaMDCDWSw=";
+      url = "https://github.com/docbobo/rex-gascity/releases/download/v2026.12.03/gc-runtime-rex_linux_arm64";
+      sha256 = "sha256-oYh1gcqXLK4+Ds2oeKbMOuuSJsfQa5FzPDFfbY/GqCM=";
     };
   };
   gc-runtime-rex-x86_64-darwin = {
     pname = "gc-runtime-rex-x86_64-darwin";
-    version = "v2026.12.02";
+    version = "v2026.12.03";
     src = fetchurl {
-      url = "https://github.com/docbobo/rex-gascity/releases/download/v2026.12.02/gc-runtime-rex_darwin_amd64";
-      sha256 = "sha256-6N7WroNAZYjxZJT9aTURTReFvMVb0I5qEkY3MUuV0tk=";
+      url = "https://github.com/docbobo/rex-gascity/releases/download/v2026.12.03/gc-runtime-rex_darwin_amd64";
+      sha256 = "sha256-4wFbQIcs5rznJNbkGRxn5bIrGG0r97eyqu3xhz5c/LY=";
     };
   };
   gc-runtime-rex-x86_64-linux = {
     pname = "gc-runtime-rex-x86_64-linux";
-    version = "v2026.12.02";
+    version = "v2026.12.03";
     src = fetchurl {
-      url = "https://github.com/docbobo/rex-gascity/releases/download/v2026.12.02/gc-runtime-rex_linux_amd64";
-      sha256 = "sha256-tGeNOcI/H3Z2CVLvX98y/k/N81+vum+catxFEJL+dJI=";
+      url = "https://github.com/docbobo/rex-gascity/releases/download/v2026.12.03/gc-runtime-rex_linux_amd64";
+      sha256 = "sha256-bWU/tYHhOnGxz/YjVwRAh4nVwbcrqmUpW/gdWXJxrnw=";
     };
   };
   higgsfield-cli-aarch64-darwin = {
@@ -328,34 +328,34 @@
   };
   lightpanda-aarch64-darwin = {
     pname = "lightpanda-aarch64-darwin";
-    version = "1.0.7";
+    version = "1.0.9";
     src = fetchurl {
-      url = "https://github.com/lightpanda-io/browser/releases/download/1.0.7/lightpanda-aarch64-macos";
-      sha256 = "sha256-XdaEgfFD03O94h4dfFZ7OeNtli7YrN35X2mSz86vu7w=";
+      url = "https://github.com/lightpanda-io/browser/releases/download/1.0.9/lightpanda-aarch64-macos";
+      sha256 = "sha256-ieri7gUg9rDIBRm6L+PrE5XFLYDB5B1iZc85U5Q79ag=";
     };
   };
   lightpanda-aarch64-linux = {
     pname = "lightpanda-aarch64-linux";
-    version = "1.0.7";
+    version = "1.0.9";
     src = fetchurl {
-      url = "https://github.com/lightpanda-io/browser/releases/download/1.0.7/lightpanda-aarch64-linux";
-      sha256 = "sha256-qxKMTuPkiSeBvhF/DB7+e6ALcZIv0S5QdWirT0hhBRE=";
+      url = "https://github.com/lightpanda-io/browser/releases/download/1.0.9/lightpanda-aarch64-linux";
+      sha256 = "sha256-r2wKIIq8ZEILnTKOftpc9dqORtYYYqdKQ1iyNohZprU=";
     };
   };
   lightpanda-x86_64-darwin = {
     pname = "lightpanda-x86_64-darwin";
-    version = "1.0.7";
+    version = "1.0.9";
     src = fetchurl {
-      url = "https://github.com/lightpanda-io/browser/releases/download/1.0.7/lightpanda-x86_64-macos";
-      sha256 = "sha256-Bbp9MYdBeQ1kHaI/lCyOHtjd9eTkwpiIWE051sLkh3w=";
+      url = "https://github.com/lightpanda-io/browser/releases/download/1.0.9/lightpanda-x86_64-macos";
+      sha256 = "sha256-MUzrUNWPZ3ygIfd8uddWih2rcDk9aHkOuOUjhKNFu2Q=";
     };
   };
   lightpanda-x86_64-linux = {
     pname = "lightpanda-x86_64-linux";
-    version = "1.0.7";
+    version = "1.0.9";
     src = fetchurl {
-      url = "https://github.com/lightpanda-io/browser/releases/download/1.0.7/lightpanda-x86_64-linux";
-      sha256 = "sha256-lVSRhjsO7IySogk2lyBdMxqJRBdJZbo/dyxnSS46TRY=";
+      url = "https://github.com/lightpanda-io/browser/releases/download/1.0.9/lightpanda-x86_64-linux";
+      sha256 = "sha256-U5QXsIcwcFbzKRsHkr/E5QvsPLQIQVsfvJr4rWbViwY=";
     };
   };
   lumen-aarch64-darwin = {
@@ -496,34 +496,34 @@
   };
   wacli-aarch64-darwin = {
     pname = "wacli-aarch64-darwin";
-    version = "0.27.0";
+    version = "0.28.0";
     src = fetchurl {
-      url = "https://github.com/openclaw/wacli/releases/download/v0.27.0/wacli_0.27.0_darwin_arm64.tar.gz";
-      sha256 = "sha256-0VtP3IATpgICym6Qw0o3aGOcFNu0woLXqEQA0DIjJ7U=";
+      url = "https://github.com/openclaw/wacli/releases/download/v0.28.0/wacli_0.28.0_darwin_arm64.tar.gz";
+      sha256 = "sha256-mOy1rI39fBLMYtTO0l4V9D/qxg3ztOZUZGvSO5Tq3sM=";
     };
   };
   wacli-aarch64-linux = {
     pname = "wacli-aarch64-linux";
-    version = "0.27.0";
+    version = "0.28.0";
     src = fetchurl {
-      url = "https://github.com/openclaw/wacli/releases/download/v0.27.0/wacli_0.27.0_linux_arm64.tar.gz";
-      sha256 = "sha256-Cd4XQNiEI/DZ7+5hURsSs2QWWX2kJ+244Md7Gzz4tZA=";
+      url = "https://github.com/openclaw/wacli/releases/download/v0.28.0/wacli_0.28.0_linux_arm64.tar.gz";
+      sha256 = "sha256-PNF4G3CYC3jg8QhrEf7SjbYZMxGHDM8RGFIKbYfuFSE=";
     };
   };
   wacli-x86_64-darwin = {
     pname = "wacli-x86_64-darwin";
-    version = "0.27.0";
+    version = "0.28.0";
     src = fetchurl {
-      url = "https://github.com/openclaw/wacli/releases/download/v0.27.0/wacli_0.27.0_darwin_amd64.tar.gz";
-      sha256 = "sha256-qJbb1MPlDJBXMhFfSQqUHevdklg4b2clR1hKIV6F+p0=";
+      url = "https://github.com/openclaw/wacli/releases/download/v0.28.0/wacli_0.28.0_darwin_amd64.tar.gz";
+      sha256 = "sha256-C6pemXz1vrMBN57EQj6s36mnDTg9S8dv+wYwECjO9go=";
     };
   };
   wacli-x86_64-linux = {
     pname = "wacli-x86_64-linux";
-    version = "0.27.0";
+    version = "0.28.0";
     src = fetchurl {
-      url = "https://github.com/openclaw/wacli/releases/download/v0.27.0/wacli_0.27.0_linux_amd64.tar.gz";
-      sha256 = "sha256-XvKwVTxZBFSswjP7DPzVj7cS7OTtMxhq40HWnbh3MCw=";
+      url = "https://github.com/openclaw/wacli/releases/download/v0.28.0/wacli_0.28.0_linux_amd64.tar.gz";
+      sha256 = "sha256-zaaI5zgcBHx8stStHc7bj1LJGtMIbqil86eiunfwHh0=";
     };
   };
   zai = {
