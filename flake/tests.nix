@@ -222,7 +222,32 @@
           remote.url = "http://10.0.0.2:8317";
           clients.openai = true;
         };
-        expected = ["programs.cliproxyapi.clients requires programs.cliproxyapi.remote.apiKey."];
+        expected = ["programs.cliproxyapi.clients requires programs.cliproxyapi.remote.apiKey or remote.apiKeyFile."];
+      };
+      testProxyRemoteKeyFileStaysOutOfStore = {
+        expr = let
+          cfg = proxy {
+            remote = {
+              url = "http://10.0.0.2:8317";
+              apiKey = "leaked";
+              apiKeyFile = "/run/agenix/cpa";
+            };
+            clients.openai = true;
+            clients.claudeCode = true;
+          };
+        in {
+          openaiKey = cfg.home.sessionVariables ? OPENAI_API_KEY;
+          claudeToken = cfg.programs.claude-code.settings.env ? ANTHROPIC_AUTH_TOKEN;
+          inherit (cfg.programs.claude-code.settings) apiKeyHelper;
+          inherit (cfg.programs.cliproxyapi) clientApiKey clientApiKeyFile;
+        };
+        expected = {
+          openaiKey = false;
+          claudeToken = false;
+          apiKeyHelper = "cat /run/agenix/cpa";
+          clientApiKey = "";
+          clientApiKeyFile = "/run/agenix/cpa";
+        };
       };
 
       ## ---- jcode -------------------------------------------------------------

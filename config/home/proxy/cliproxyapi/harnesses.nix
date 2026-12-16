@@ -7,14 +7,24 @@
   cfg = config.programs.cliproxyapi;
   baseUrl = cfg.endpoint;
   apiKeyEnv = "OPENAI_API_KEY";
-  apiKey = cfg.clientApiKey;
+  keyFile = cfg.clientApiKeyFile;
+  ## With a runtime key file nothing secret is rendered: Pi runs `!command`
+  ## values, Hermes expands ${VAR} from the shell-exported key.
+  piApiKey =
+    if keyFile != null
+    then "!cat ${lib.escapeShellArg keyFile}"
+    else cfg.clientApiKey;
+  hermesApiKey =
+    if keyFile != null
+    then "\${${apiKeyEnv}}"
+    else cfg.clientApiKey;
   defaultModel = "gpt-5.6-sol";
 
   piModels = (pkgs.formats.json {}).generate "pi-models.json" {
     providers.cliproxy = {
       baseUrl = "${baseUrl}/v1";
       api = "openai-completions";
-      inherit apiKey;
+      apiKey = piApiKey;
       models = map (id: {inherit id;}) [
         defaultModel
         "gpt-6-astra"
@@ -54,7 +64,7 @@ in {
       programs.hermes-agent.settings.model = {
         provider = "custom";
         base_url = "${baseUrl}/v1";
-        api_key = apiKey;
+        api_key = hermesApiKey;
         default = defaultModel;
       };
     })
