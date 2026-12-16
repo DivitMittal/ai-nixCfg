@@ -282,6 +282,36 @@ fetch.url = "https://github.com/elevenlabs/cli/releases/download/v$ver/elevenlab
 src.git = "https://github.com/elevenlabs/skills"
 fetch.github = "elevenlabs/skills"
 
+# gflow-cli — Google Flow MCP server and CLI (Python, installed from PyPI via
+# uv so its pinned Playwright driver range is respected). The release tag also
+# carries plugins/gflow, the Claude Code plugin marketplace (gflow-cli and
+# video-production skills + MCP config).
+[gflow-cli]
+src.github = "ffroliva/gflow-cli"
+fetch.github = "ffroliva/gflow-cli"
+
+# flow-music-mcp — Google Flow Music (Lyria) MCP server (Rust, single binary).
+# Prebuilt release binaries, one entry per target platform.
+[flow-music-mcp-x86_64-linux]
+src.github = "ByteLandTechnology/flow-music-mcp"
+src.prefix = "v"
+fetch.url = "https://github.com/ByteLandTechnology/flow-music-mcp/releases/download/v$ver/flow-music-mcp-linux-x86_64"
+
+[flow-music-mcp-aarch64-linux]
+src.github = "ByteLandTechnology/flow-music-mcp"
+src.prefix = "v"
+fetch.url = "https://github.com/ByteLandTechnology/flow-music-mcp/releases/download/v$ver/flow-music-mcp-linux-arm64"
+
+[flow-music-mcp-x86_64-darwin]
+src.github = "ByteLandTechnology/flow-music-mcp"
+src.prefix = "v"
+fetch.url = "https://github.com/ByteLandTechnology/flow-music-mcp/releases/download/v$ver/flow-music-mcp-macos-x86_64"
+
+[flow-music-mcp-aarch64-darwin]
+src.github = "ByteLandTechnology/flow-music-mcp"
+src.prefix = "v"
+fetch.url = "https://github.com/ByteLandTechnology/flow-music-mcp/releases/download/v$ver/flow-music-mcp-macos-arm64"
+
 # terminal-browser — prebuilt Electron bundle (macOS only for now).
 [terminal-browser-x86_64-darwin]
 src.github_tag = "zenbu-labs/terminal-browser"

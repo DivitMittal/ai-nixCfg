@@ -380,6 +380,66 @@
         },
         "version": "0b96c4747da23706eb3dcd1a305f3424417d3c10"
     },
+    "flow-music-mcp-aarch64-darwin": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "flow-music-mcp-aarch64-darwin",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-WlclkJmmHl2ygTEIpj1V/kZvYagOjZsBsimAYGdVOCw=",
+            "type": "url",
+            "url": "https://github.com/ByteLandTechnology/flow-music-mcp/releases/download/v1.4.1/flow-music-mcp-macos-arm64"
+        },
+        "version": "1.4.1"
+    },
+    "flow-music-mcp-aarch64-linux": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "flow-music-mcp-aarch64-linux",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-ioMi/QazQYAl/EZ0YdmOG+KrGiO3ef5gQNbhCHNmudE=",
+            "type": "url",
+            "url": "https://github.com/ByteLandTechnology/flow-music-mcp/releases/download/v1.4.1/flow-music-mcp-linux-arm64"
+        },
+        "version": "1.4.1"
+    },
+    "flow-music-mcp-x86_64-darwin": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "flow-music-mcp-x86_64-darwin",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-ED4/XDQ7uO7Z08EIkaIWT2NtRTeKUNCrZZV7YFBsL6o=",
+            "type": "url",
+            "url": "https://github.com/ByteLandTechnology/flow-music-mcp/releases/download/v1.4.1/flow-music-mcp-macos-x86_64"
+        },
+        "version": "1.4.1"
+    },
+    "flow-music-mcp-x86_64-linux": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "flow-music-mcp-x86_64-linux",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-j6fCJdIij3ppSdzMojg12EOw6BHhaE2iHari3ANOjOI=",
+            "type": "url",
+            "url": "https://github.com/ByteLandTechnology/flow-music-mcp/releases/download/v1.4.1/flow-music-mcp-linux-x86_64"
+        },
+        "version": "1.4.1"
+    },
     "gc-runtime-rex-aarch64-darwin": {
         "cargoLock": null,
         "date": null,
@@ -439,6 +499,27 @@
             "url": "https://github.com/docbobo/rex-gascity/releases/download/v2026.12.03/gc-runtime-rex_linux_amd64"
         },
         "version": "v2026.12.03"
+    },
+    "gflow-cli": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "gflow-cli",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "ffroliva",
+            "repo": "gflow-cli",
+            "rev": "v0.119.0",
+            "sha256": "sha256-gXz6wXxYpwIA0K3IEA+crB5sjALdWAeCSOfW1ieAr3Q=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "v0.119.0"
     },
     "higgsfield-cli-aarch64-darwin": {
         "cargoLock": null,

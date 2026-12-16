@@ -8,7 +8,10 @@ in
     discrawl = pkgs.callPackage ./discrawl/package.nix {inherit sources;};
     elevenlabs-cli = pkgs.callPackage ./elevenlabs-cli/package.nix {inherit sources;};
     elevenlabs-skills = pkgs.callPackage ./elevenlabs-skills/package.nix {inherit sources;};
+    flow-music-mcp = pkgs.callPackage ./flow-music-mcp/package.nix {inherit sources;};
     gc-runtime-rex = pkgs.callPackage ./gc-runtime-rex/package.nix {inherit sources;};
+    gflow-cli = pkgs.callPackage ./gflow-cli/package.nix {inherit sources;};
+    gflow-skills = pkgs.callPackage ./gflow-skills/package.nix {inherit sources;};
     instagram-cli = pkgs.callPackage ./instagram-cli/package.nix {};
     mattn-bsky = pkgs.callPackage ./mattn-bsky/package.nix {};
     x-cli = pkgs.callPackage ./x-cli/package.nix {};

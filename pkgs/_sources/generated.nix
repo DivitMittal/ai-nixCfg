@@ -210,6 +210,38 @@
     };
     date = "2026-12-15";
   };
+  flow-music-mcp-aarch64-darwin = {
+    pname = "flow-music-mcp-aarch64-darwin";
+    version = "1.4.1";
+    src = fetchurl {
+      url = "https://github.com/ByteLandTechnology/flow-music-mcp/releases/download/v1.4.1/flow-music-mcp-macos-arm64";
+      sha256 = "sha256-WlclkJmmHl2ygTEIpj1V/kZvYagOjZsBsimAYGdVOCw=";
+    };
+  };
+  flow-music-mcp-aarch64-linux = {
+    pname = "flow-music-mcp-aarch64-linux";
+    version = "1.4.1";
+    src = fetchurl {
+      url = "https://github.com/ByteLandTechnology/flow-music-mcp/releases/download/v1.4.1/flow-music-mcp-linux-arm64";
+      sha256 = "sha256-ioMi/QazQYAl/EZ0YdmOG+KrGiO3ef5gQNbhCHNmudE=";
+    };
+  };
+  flow-music-mcp-x86_64-darwin = {
+    pname = "flow-music-mcp-x86_64-darwin";
+    version = "1.4.1";
+    src = fetchurl {
+      url = "https://github.com/ByteLandTechnology/flow-music-mcp/releases/download/v1.4.1/flow-music-mcp-macos-x86_64";
+      sha256 = "sha256-ED4/XDQ7uO7Z08EIkaIWT2NtRTeKUNCrZZV7YFBsL6o=";
+    };
+  };
+  flow-music-mcp-x86_64-linux = {
+    pname = "flow-music-mcp-x86_64-linux";
+    version = "1.4.1";
+    src = fetchurl {
+      url = "https://github.com/ByteLandTechnology/flow-music-mcp/releases/download/v1.4.1/flow-music-mcp-linux-x86_64";
+      sha256 = "sha256-j6fCJdIij3ppSdzMojg12EOw6BHhaE2iHari3ANOjOI=";
+    };
+  };
   gc-runtime-rex-aarch64-darwin = {
     pname = "gc-runtime-rex-aarch64-darwin";
     version = "v2026.12.03";
@@ -240,6 +272,17 @@
     src = fetchurl {
       url = "https://github.com/docbobo/rex-gascity/releases/download/v2026.12.03/gc-runtime-rex_linux_amd64";
       sha256 = "sha256-bWU/tYHhOnGxz/YjVwRAh4nVwbcrqmUpW/gdWXJxrnw=";
+    };
+  };
+  gflow-cli = {
+    pname = "gflow-cli";
+    version = "v0.119.0";
+    src = fetchFromGitHub {
+      owner = "ffroliva";
+      repo = "gflow-cli";
+      rev = "v0.119.0";
+      fetchSubmodules = false;
+      sha256 = "sha256-gXz6wXxYpwIA0K3IEA+crB5sjALdWAeCSOfW1ieAr3Q=";
     };
   };
   higgsfield-cli-aarch64-darwin = {

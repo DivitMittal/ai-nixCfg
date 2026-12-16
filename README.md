@@ -822,6 +822,9 @@ graph TD
 | `higgsfield-skills` | Higgsfield skills as a Claude Code marketplace, with the hosted MCP server bundled into the plugin | `pkgs/custom/higgsfield-skills/package.nix` (nvfetcher) |
 | `elevenlabs-cli` | ElevenLabs API CLI (`elevenlabs`: agents, speech, music, dubbing); telemetry off by default | `pkgs/custom/elevenlabs-cli/package.nix` (nvfetcher) |
 | `elevenlabs-skills` | ElevenLabs agent skills (not enabled globally); hosted MCP config bundled as `mcp.json` | `pkgs/custom/elevenlabs-skills/package.nix` (nvfetcher) |
+| `gflow-cli` | Google Flow MCP server and CLI (`gflow`/`gflow-cli`/`flow`: Veo 3.1 / Omni video, Nano Banana images); `chain` + `tts` extras, telemetry and update check off | `pkgs/custom/gflow-cli/package.nix` (nvfetcher, PyPI via uv) |
+| `gflow-skills` | gflow-cli skills (`gflow-cli`, `video-production`) as a Claude Code marketplace (not enabled globally; MCP can spend Flow credits) | `pkgs/custom/gflow-skills/package.nix` (nvfetcher) |
+| `flow-music-mcp` | Google Flow Music (Lyria) MCP server and CLI (`serve`, `login`, `status`, `doctor`); prebuilt single binary, MCP registered per client (not global) | `pkgs/custom/flow-music-mcp/package.nix` (nvfetcher) |
 | `gc-runtime-rex` | Gas City runtime provider for Rex panes (prebuilt) | `pkgs/custom/gc-runtime-rex/package.nix` (nvfetcher) |
 
 ### `pkgs/darwin/`
@@ -1002,7 +1005,9 @@ ______________________________________________________________________
 │       │   ├── vcs.nix         # geminicommit, aicommit2
 │       │   ├── retrival.nix    # ck, codegraph, dolt
 │       │   ├── higgsfield.nix  # Higgsfield CLI + opt-in Claude plugin (skills + MCP)
-│       │   └── elevenlabs.nix  # ElevenLabs CLI + opt-in skills (hosted MCP not global)
+│       │   ├── elevenlabs.nix  # ElevenLabs CLI + opt-in skills (hosted MCP not global)
+│       │   ├── gflow.nix       # Google Flow CLI + opt-in Claude plugin (skills + MCP)
+│       │   └── flow-music.nix  # Google Flow Music (Lyria) MCP server (registered per client)
 │       ├── optimization/       # Token optimization plugins
 │       │   ├── ponytail.nix    # Ponytail plugin config
 │       │   └── caveman.nix     # caveman CLI
