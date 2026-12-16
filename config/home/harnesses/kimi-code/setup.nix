@@ -1,7 +1,7 @@
-{
-  ai-nixCfg,
-  pkgs,
-  ...
-}: {
-  home.packages = [ai-nixCfg.packages.${pkgs.stdenvNoCC.hostPlatform.system}.kimi-code];
+{customLib, ...}: {
+  ## Kimi Code CLI, npm-published as @moonshot-ai/kimi-code (bin: kimi). Not in
+  ## nixpkgs or llm-agents.nix, so run it via bun x on every platform. Its
+  ## postinstall only fetches an optional clipboard addon, so bunx skipping it
+  ## is harmless (unlike agent-browser).
+  home.packages = [(customLib.mkBunxBin "kimi" "@moonshot-ai/kimi-code")];
 }
