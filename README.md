@@ -55,7 +55,7 @@ This repository provides reusable Nix home-manager modules and personal configur
 | **Companion tools** | `cliproxyapi-plus`, `ccusage`, `ccstatusline`, `gnhf` |
 | **LLM CLI tools** | `aichat`, `fabric-ai` |
 | **VCS tools** | `geminicommit`, `aicommit2`, `lumen` |
-| **Workflow / SDD** | `openspec`, `openspecui`, `n8n`, `bead` (bd), `Beads-Viewer` (bv), `mardi-gras` |
+| **Workflow / SDD** | `openspec`, `openspecui`, `n8n`, `aven`, `bead` (bd), `Beads-Viewer` (bv), `mardi-gras` |
 | **Orchestration** | `caveman`, `gascity` (gc) with the Rex runtime (`gc-runtime-rex`), `zeroshot` |
 | **Multiplexers** | `kolu`, `herdr`, `gnhf` |
 | **Browser automation** | `lightpanda`, `agent-browser`, `playwright-mcp` |
@@ -300,7 +300,7 @@ Or import specific subsets by path:
 | **Companion tools** | `cliproxyapi-plus`, `ccusage`, `ccstatusline`, `gnhf` |
 | **LLM CLI tools** | `aichat` (OpenRouter model zoo), `fabric-ai` |
 | **VCS tools** | `geminicommit`, `aicommit2`, `lumen` |
-| **Workflow / SDD** | `openspec` + `openspecui`, `n8n`, `bead` (bd), `Beads-Viewer` (bv), `mardi-gras` |
+| **Workflow / SDD** | `openspec` + `openspecui`, `n8n`, `aven`, `bead` (bd), `Beads-Viewer` (bv), `mardi-gras` |
 | **Orchestration** | `caveman`, `gascity` (gc) with the Rex runtime (`gc-runtime-rex`), `zeroshot` |
 | **Multiplexers** | `kolu`, `herdr`, `gnhf` |
 | **Browser** | `lightpanda`, `agent-browser`, `playwright-mcp` |
@@ -535,6 +535,7 @@ Tool-agnostic deep-knowledge documents. Loaded on-demand by the agent.
 | `nix-flakes` | Deep knowledge of Nix flakes — `flake.nix`, inputs, outputs, `follows`, `flake-parts` | `nix/flakes` |
 | `home-manager-modules` | Home Manager module patterns — typed options, `mkIf`, `cfg.enable` gating | `nix/home-manager` |
 | `conventional-commits` | Conventional Commits format — `type(scope): description` | `git/commits` |
+| `aven` | Operating the `aven` task manager — find, create and update tasks, leave handoff notes (upstream `src/skill.md`) | `tasks` |
 
 ### Agents
 
@@ -728,6 +729,7 @@ Herdr keybindings:
 
 | Tool | Purpose |
 |------|---------|
+| `aven` | Local-first task manager: TUI for you, CLI + `aven` skill for agents (MCP via `aven mcp`, registered per client) |
 | `bead` (`bd`) | Memory system / issue tracker |
 | `Beads-Viewer` (`bv`) | Beads graph-aware TUI |
 
@@ -810,6 +812,7 @@ graph TD
 
 | Package | Description | Source |
 |---------|-------------|--------|
+| `aven` | Local-first task manager for people and coding agents (prebuilt) | `pkgs/custom/aven/package.nix` (nvfetcher) |
 | `wacli` | WhatsApp CLI with local sync and search (prebuilt) | `pkgs/custom/wacli/package.nix` (nvfetcher) |
 | `discrawl` | Discord CLI with local SQLite archive (prebuilt) | `pkgs/custom/discrawl/package.nix` (nvfetcher) |
 | `spotify-library-mcp` | Spotify playlist curation MCP server and CLI (Node) | `pkgs/custom/spotify-library-mcp/package.nix` (nvfetcher) |
@@ -1009,7 +1012,7 @@ ______________________________________________________________________
 │       │   └── cliproxyapi/    # CLIProxyAPI(Plus) settings
 │       ├── multiplexers.nix    # herdr + kolu
 │       ├── orchestration.nix   # gascity + Rex runtime, zeroshot, mardi-gras
-│       ├── tasks.nix           # bead (bd), Beads-Viewer (bv)
+│       ├── tasks.nix           # aven, bead (bd), Beads-Viewer (bv)
 │       ├── review.nix          # lumen
 │       ├── usage.nix           # ccusage
 │       ├── workflows.nix       # gnhf, openspec, openspecui, …

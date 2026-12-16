@@ -59,6 +59,66 @@
         },
         "version": "v0.45.0"
     },
+    "aven-aarch64-darwin": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "aven-aarch64-darwin",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-gduS2t3O9knU/dmRsBNGadZz76Y3fJ8wELFaKOQdRMc=",
+            "type": "url",
+            "url": "https://github.com/raine/aven/releases/download/v0.1.56/aven-darwin-arm64.tar.gz"
+        },
+        "version": "v0.1.56"
+    },
+    "aven-aarch64-linux": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "aven-aarch64-linux",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-+ONunvYmQvpi9aGZmsr81LsVoRaGmV8j6itRihf0BX8=",
+            "type": "url",
+            "url": "https://github.com/raine/aven/releases/download/v0.1.56/aven-linux-arm64.tar.gz"
+        },
+        "version": "v0.1.56"
+    },
+    "aven-x86_64-darwin": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "aven-x86_64-darwin",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-G0VY6ugj4ym94P7/YOqLV4kVRN9BUKbFveMFpAdzlas=",
+            "type": "url",
+            "url": "https://github.com/raine/aven/releases/download/v0.1.56/aven-darwin-amd64.tar.gz"
+        },
+        "version": "v0.1.56"
+    },
+    "aven-x86_64-linux": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "aven-x86_64-linux",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-7DqAZqqi4BS8QL0wlzufeoYDsmLvozaQ9Afe0AI4y7E=",
+            "type": "url",
+            "url": "https://github.com/raine/aven/releases/download/v0.1.56/aven-linux-amd64.tar.gz"
+        },
+        "version": "v0.1.56"
+    },
     "cliproxyapi-plus-aarch64-darwin": {
         "cargoLock": null,
         "date": null,
