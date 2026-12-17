@@ -356,14 +356,11 @@
       testOptOutDataCollection = {
         expr = let
           cfg = composed {};
-          managed = builtins.readFile cfg.xdg.configFile."grok/managed_config.toml".source;
         in {
           doNotTrack = cfg.home.sessionVariables.DO_NOT_TRACK or null;
           disableTelemetry = cfg.home.sessionVariables.DISABLE_TELEMETRY or null;
           disableErrorReporting = cfg.home.sessionVariables.DISABLE_ERROR_REPORTING or null;
-          grokTelemetryOff = lib.hasInfix "telemetry = false" managed;
-          grokTraceOff = lib.hasInfix "trace_upload = false" managed;
-          grokErrorsOff = lib.hasInfix "error_reporting = false" managed;
+          grokManagedFile = cfg.xdg.configFile ? "grok/managed_config.toml";
           claude = cfg.programs.claude-code.settings.env.DISABLE_TELEMETRY or null;
           claudeErrors = cfg.programs.claude-code.settings.env.DISABLE_ERROR_REPORTING or null;
           codexAnalytics = cfg.programs.codex.settings.analytics.enabled;
@@ -381,9 +378,7 @@
           doNotTrack = "1";
           disableTelemetry = "1";
           disableErrorReporting = "1";
-          grokTelemetryOff = true;
-          grokTraceOff = true;
-          grokErrorsOff = true;
+          grokManagedFile = true;
           claude = "1";
           claudeErrors = "1";
           codexAnalytics = false;
@@ -458,6 +453,7 @@
     checks.module-tests =
       pkgs.runCommand "ai-nixCfg-module-tests" {
         passAsFile = ["report"];
+        grokManagedConfig = (composed {}).xdg.configFile."grok/managed_config.toml".source;
         report =
           if failures == []
           then "all ${toString (lib.length (lib.attrNames tests))} module tests passed"
@@ -465,6 +461,9 @@
       } ''
         cat "$reportPath"; echo
         ${lib.optionalString (failures != []) "exit 1"}
+        grep -Fq 'telemetry = false' "$grokManagedConfig"
+        grep -Fq 'trace_upload = false' "$grokManagedConfig"
+        grep -Fq 'error_reporting = false' "$grokManagedConfig"
         touch $out
       '';
 
