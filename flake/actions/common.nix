@@ -37,6 +37,9 @@
       {
         name = "Install Nix";
         uses = ghaPins.nixQuickInstall;
+        # nix-quick-install-action v36 defaults to Nix 2.36.0 which dropped
+        # x86_64-darwin archives; pin 2.35.6 so macos-15-intel can install Nix.
+        "with".nix_version = "2.35.6";
       }
       {
         name = "Magic Nix Cache(Use GitHub Actions Cache)";
