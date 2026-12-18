@@ -18,6 +18,7 @@
     ## Individual imports (for selective usage)
     codex = import ./home/codex.nix;
     crush = import ./home/crush.nix;
+    dagu = import ./home/dagu.nix;
     jcode = {
       lib,
       pkgs,

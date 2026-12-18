@@ -225,6 +225,27 @@ src.github = "openclaw/discrawl"
 src.prefix = "v"
 fetch.url = "https://github.com/openclaw/discrawl/releases/download/v$ver/discrawl_$ver_darwin_arm64.tar.gz"
 
+# dagu — declarative YAML workflow engine (Go, single binary, file state).
+[dagu-x86_64-linux]
+src.github = "dagucloud/dagu"
+src.prefix = "v"
+fetch.url = "https://github.com/dagucloud/dagu/releases/download/v$ver/dagu_$ver_linux_amd64.tar.gz"
+
+[dagu-aarch64-linux]
+src.github = "dagucloud/dagu"
+src.prefix = "v"
+fetch.url = "https://github.com/dagucloud/dagu/releases/download/v$ver/dagu_$ver_linux_arm64.tar.gz"
+
+[dagu-x86_64-darwin]
+src.github = "dagucloud/dagu"
+src.prefix = "v"
+fetch.url = "https://github.com/dagucloud/dagu/releases/download/v$ver/dagu_$ver_darwin_amd64.tar.gz"
+
+[dagu-aarch64-darwin]
+src.github = "dagucloud/dagu"
+src.prefix = "v"
+fetch.url = "https://github.com/dagucloud/dagu/releases/download/v$ver/dagu_$ver_darwin_arm64.tar.gz"
+
 # higgsfield-cli — official Higgsfield CLI (Go). The npm wrapper only fetches
 # these same release archives in postinstall, so track them directly.
 [higgsfield-cli-x86_64-linux]
