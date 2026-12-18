@@ -37,6 +37,11 @@ in {
       configDir = lib.mkDefault configDir;
     };
 
+  # showagent reads CLAUDE_HOME instead of HM's CLAUDE_CONFIG_DIR.
+  home.sessionVariables = lib.mkIf (config.programs.claude-code.configDir or null != null) {
+    CLAUDE_HOME = config.programs.claude-code.configDir;
+  };
+
   # One-time move of legacy state before HM writes into the new dir. Never
   # overwrites anything already at the destination.
   home.activation.migrateClaudeToXdg = lib.mkIf (config.programs.claude-code.configDir or null == configDir) (
