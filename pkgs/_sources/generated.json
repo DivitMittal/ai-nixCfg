@@ -611,11 +611,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-J0OWeZ0sYGAM4+SJCr54Q5wYggF+7fwnLOMLFzDFt0s=",
+            "sha256": "sha256-kBnY5Ap7zGBZK/Vtfh5kTZ/tyyorUCRWL+ysVItoZUQ=",
             "type": "url",
-            "url": "https://github.com/1jehuang/jcode/releases/download/v1.0.3/jcode-macos-aarch64.tar.gz"
+            "url": "https://github.com/1jehuang/jcode/releases/download/v1.10.1/jcode-macos-aarch64.tar.gz"
         },
-        "version": "v1.0.3"
+        "version": "v1.10.1"
     },
     "jcode-aarch64-linux": {
         "cargoLock": null,
@@ -626,11 +626,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-x2zsC5uYRYrKnRoLz6ktMwRZt8/vEnAMGfEwiBEpzo8=",
+            "sha256": "sha256-rBp4PSzkoV9d6T95i5jewFwqqQrfMD1Efal8L4Uj1rs=",
             "type": "url",
-            "url": "https://github.com/1jehuang/jcode/releases/download/v1.0.3/jcode-linux-aarch64.tar.gz"
+            "url": "https://github.com/1jehuang/jcode/releases/download/v1.10.1/jcode-linux-aarch64.tar.gz"
         },
-        "version": "v1.0.3"
+        "version": "v1.10.1"
     },
     "jcode-x86_64-darwin": {
         "cargoLock": null,
@@ -641,11 +641,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-HpgzAn7qxmFmLBXU181WjqOUo5lHDhMfetQN1N2lGY4=",
+            "sha256": "sha256-YpJD/PyWAAmBA5G4cyRLY5Qs8VWwMIbB+LJiyz/f3+A=",
             "type": "url",
-            "url": "https://github.com/1jehuang/jcode/releases/download/v1.0.3/jcode-macos-x86_64.tar.gz"
+            "url": "https://github.com/1jehuang/jcode/releases/download/v1.10.1/jcode-macos-x86_64.tar.gz"
         },
-        "version": "v1.0.3"
+        "version": "v1.10.1"
     },
     "jcode-x86_64-linux": {
         "cargoLock": null,
@@ -656,11 +656,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-coOkQX/th3Ip/YkEkXOju0aTaKPew3yizDHEiV+zpq0=",
+            "sha256": "sha256-ttw4LmHvMt+uh69Z7kRfZL0WjUV3cU6jknx1jzWj0NU=",
             "type": "url",
-            "url": "https://github.com/1jehuang/jcode/releases/download/v1.0.3/jcode-linux-x86_64.tar.gz"
+            "url": "https://github.com/1jehuang/jcode/releases/download/v1.10.1/jcode-linux-x86_64.tar.gz"
         },
-        "version": "v1.0.3"
+        "version": "v1.10.1"
     },
     "leetui-x86_64-linux": {
         "cargoLock": null,

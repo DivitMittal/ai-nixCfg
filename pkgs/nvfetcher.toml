@@ -52,23 +52,22 @@ src.exclude_regex = "nightly|-rc"
 fetch.url = "https://github.com/lightpanda-io/browser/releases/download/$ver/lightpanda-aarch64-macos"
 
 # jcode — prebuilt release archives, one entry per target platform.
-# v1.1.x releases ship Linux only, so version selection would 404 the
-# macOS archives. Pin the last release that publishes every platform
-# (v1.0.3) until upstream ships complete release sets again.
+# Pinned manually so every platform moves together. Bump all four when
+# upstream publishes a release with the full macOS + Linux asset set.
 [jcode-x86_64-linux]
-src.manual = "v1.0.3"
+src.manual = "v1.10.1"
 fetch.url = "https://github.com/1jehuang/jcode/releases/download/$ver/jcode-linux-x86_64.tar.gz"
 
 [jcode-aarch64-linux]
-src.manual = "v1.0.3"
+src.manual = "v1.10.1"
 fetch.url = "https://github.com/1jehuang/jcode/releases/download/$ver/jcode-linux-aarch64.tar.gz"
 
 [jcode-x86_64-darwin]
-src.manual = "v1.0.3"
+src.manual = "v1.10.1"
 fetch.url = "https://github.com/1jehuang/jcode/releases/download/$ver/jcode-macos-x86_64.tar.gz"
 
 [jcode-aarch64-darwin]
-src.manual = "v1.0.3"
+src.manual = "v1.10.1"
 fetch.url = "https://github.com/1jehuang/jcode/releases/download/$ver/jcode-macos-aarch64.tar.gz"
 
 # pi-agent-rust — prebuilt release archives. Run `pkgs-update` to refresh

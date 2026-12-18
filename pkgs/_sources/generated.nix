@@ -328,34 +328,34 @@
   };
   jcode-aarch64-darwin = {
     pname = "jcode-aarch64-darwin";
-    version = "v1.0.3";
+    version = "v1.10.1";
     src = fetchurl {
-      url = "https://github.com/1jehuang/jcode/releases/download/v1.0.3/jcode-macos-aarch64.tar.gz";
-      sha256 = "sha256-J0OWeZ0sYGAM4+SJCr54Q5wYggF+7fwnLOMLFzDFt0s=";
+      url = "https://github.com/1jehuang/jcode/releases/download/v1.10.1/jcode-macos-aarch64.tar.gz";
+      sha256 = "sha256-kBnY5Ap7zGBZK/Vtfh5kTZ/tyyorUCRWL+ysVItoZUQ=";
     };
   };
   jcode-aarch64-linux = {
     pname = "jcode-aarch64-linux";
-    version = "v1.0.3";
+    version = "v1.10.1";
     src = fetchurl {
-      url = "https://github.com/1jehuang/jcode/releases/download/v1.0.3/jcode-linux-aarch64.tar.gz";
-      sha256 = "sha256-x2zsC5uYRYrKnRoLz6ktMwRZt8/vEnAMGfEwiBEpzo8=";
+      url = "https://github.com/1jehuang/jcode/releases/download/v1.10.1/jcode-linux-aarch64.tar.gz";
+      sha256 = "sha256-rBp4PSzkoV9d6T95i5jewFwqqQrfMD1Efal8L4Uj1rs=";
     };
   };
   jcode-x86_64-darwin = {
     pname = "jcode-x86_64-darwin";
-    version = "v1.0.3";
+    version = "v1.10.1";
     src = fetchurl {
-      url = "https://github.com/1jehuang/jcode/releases/download/v1.0.3/jcode-macos-x86_64.tar.gz";
-      sha256 = "sha256-HpgzAn7qxmFmLBXU181WjqOUo5lHDhMfetQN1N2lGY4=";
+      url = "https://github.com/1jehuang/jcode/releases/download/v1.10.1/jcode-macos-x86_64.tar.gz";
+      sha256 = "sha256-YpJD/PyWAAmBA5G4cyRLY5Qs8VWwMIbB+LJiyz/f3+A=";
     };
   };
   jcode-x86_64-linux = {
     pname = "jcode-x86_64-linux";
-    version = "v1.0.3";
+    version = "v1.10.1";
     src = fetchurl {
-      url = "https://github.com/1jehuang/jcode/releases/download/v1.0.3/jcode-linux-x86_64.tar.gz";
-      sha256 = "sha256-coOkQX/th3Ip/YkEkXOju0aTaKPew3yizDHEiV+zpq0=";
+      url = "https://github.com/1jehuang/jcode/releases/download/v1.10.1/jcode-linux-x86_64.tar.gz";
+      sha256 = "sha256-ttw4LmHvMt+uh69Z7kRfZL0WjUV3cU6jknx1jzWj0NU=";
     };
   };
   leetui-x86_64-linux = {

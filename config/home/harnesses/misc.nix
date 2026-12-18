@@ -12,7 +12,14 @@
     inherit (customPkgs) jcode zoetrope zehn showagent cursor-agent;
     grok =
       if isX86Darwin
-      then customLib.mkBunxBin "grok" "@xai-official/grok@1.0.89"
+      ## Prefer Grok's self-updating native binary so auth refresh never waits
+      ## on bunx resolving the npm package; bunx only bootstraps a fresh host.
+      then
+        pkgs.writeShellScriptBin "grok" ''
+          native="''${GROK_HOME:-$HOME/.grok}/bin/grok"
+          if [ -x "$native" ]; then exec "$native" "$@"; fi
+          exec ${customLib.mkBunxBin "grok" "@xai-official/grok@1.0.116"}/bin/grok "$@"
+        ''
       else customPkgs.grok;
     ax =
       if isX86Darwin
