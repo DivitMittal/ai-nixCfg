@@ -47,7 +47,24 @@
       end
     '')
     vars;
-  keyVars = lib.optional cfg.clients.openai "OPENAI_API_KEY" ++ lib.optional cfg.clients.claudeCode "ANTHROPIC_AUTH_TOKEN";
+  ## A dedicated name: generic OPENAI_*/ANTHROPIC_* vars would hijack every
+  ## tool's default backend. Harnesses opt in by naming this variable.
+  keyEnv = "CLIPROXY_API_KEY";
+  anyClient = cfg.clients.claudeCode || cfg.clients.openai || cfg.clients.codex;
+  keyVars = lib.optional anyClient keyEnv;
+  keyCmd =
+    if hasKeyFile
+    then "$(< ${lib.escapeShellArg keyFile})"
+    else lib.escapeShellArg apiKey;
+
+  claudeProxy = pkgs.writeShellScriptBin "claude-proxy" ''
+    ## Claude Code through CLIProxyAPI for this run only. Plain `claude` keeps
+    ## its own login, so nothing breaks when the proxy is down.
+    export ANTHROPIC_BASE_URL=${lib.escapeShellArg proxyBaseUrl}
+    export ANTHROPIC_AUTH_TOKEN="${keyCmd}"
+    ${lib.concatLines (lib.mapAttrsToList (n: v: "export ${n}=${lib.escapeShellArg v}") cfg.claudeModels)}
+    exec claude "$@"
+  '';
   proxyBaseUrl = cfg.endpoint;
 
   mutableConfigMerger = ''
@@ -197,12 +214,28 @@ in {
 
     clients = {
       claudeCode = mkEnableOption ''
-        pointing Claude Code at the proxy via `ANTHROPIC_BASE_URL`. This replaces
-        Claude Code's own login, so only enable it once the proxy has an account
-        that serves the models you use (e.g. `cli-proxy-api-plus -claude-login`)'';
+        a `claude-proxy` wrapper that runs Claude Code against the proxy.
+        Plain `claude` and its settings are left untouched'';
       openai = mkEnableOption ''
-        exporting `OPENAI_BASE_URL`/`OPENAI_API_KEY` so OpenAI-compatible
-        harnesses (codex, opencode, jcode, ...) route through the proxy'';
+        exporting the proxy key as `CLIPROXY_API_KEY` for harnesses that define
+        their own `cliproxy` provider (jcode, Pi, Hermes, ...). No
+        `OPENAI_*` variables are set, so default backends stay intact'';
+      codex = mkEnableOption ''
+        a `cliproxy` model provider and `proxy` profile in Codex's config.
+        Plain `codex` keeps its own login; use `codex -p proxy`'';
+    };
+
+    claudeModels = mkOption {
+      type = types.attrsOf types.str;
+      default = {};
+      example = {ANTHROPIC_DEFAULT_SONNET_MODEL = "claude-sonnet-4-6";};
+      description = "Extra environment variables `claude-proxy` exports (model tier pins).";
+    };
+
+    codexModel = mkOption {
+      type = types.nullOr types.str;
+      default = null;
+      description = "Model the Codex `proxy` profile selects.";
     };
 
     endpoint = mkOption {
@@ -283,11 +316,11 @@ in {
         message = "programs.cliproxyapi.service.enable requires programs.cliproxyapi.package to be non-null.";
       }
       {
-        assertion = isRemote || cfg.service.enable || !(cfg.clients.claudeCode || cfg.clients.openai);
+        assertion = isRemote || cfg.service.enable || !anyClient;
         message = "programs.cliproxyapi.clients.* point at the local proxy, which needs programs.cliproxyapi.service.enable.";
       }
       {
-        assertion = !(cfg.clients.claudeCode || cfg.clients.openai) || apiKey != "" || hasKeyFile;
+        assertion = !anyClient || apiKey != "" || hasKeyFile;
         message =
           if isRemote
           then "programs.cliproxyapi.clients requires programs.cliproxyapi.remote.apiKey or remote.apiKeyFile."
@@ -300,26 +333,27 @@ in {
     programs.cliproxyapi.settings.host = lib.mkDefault "127.0.0.1";
 
     home.packages =
-      lib.optional (cfg.package != null) cfg.package
+      lib.optional cfg.clients.claudeCode claudeProxy
+      ++ lib.optional (cfg.package != null) cfg.package
       ++ lib.optional (cfg.package != null && !cfg.service.enable) (
         pkgs.writeShellScriptBin "cliproxyapi-local" ''
           exec ${lib.getExe cfg.package} -config ${lib.escapeShellArg configPath} "$@"
         ''
       );
 
-    programs.claude-code.settings = mkIf cfg.clients.claudeCode (
-      {env.ANTHROPIC_BASE_URL = proxyBaseUrl;}
-      // (
-        if hasKeyFile
-        then {apiKeyHelper = "cat ${lib.escapeShellArg keyFile}";}
-        else {env.ANTHROPIC_AUTH_TOKEN = apiKey;}
-      )
-    );
+    home.sessionVariables = mkIf (anyClient && !hasKeyFile) {${keyEnv} = apiKey;};
 
-    home.sessionVariables = mkIf cfg.clients.openai (
-      {OPENAI_BASE_URL = "${proxyBaseUrl}/v1";}
-      // lib.optionalAttrs (!hasKeyFile) {OPENAI_API_KEY = apiKey;}
-    );
+    programs.codex = mkIf cfg.clients.codex {
+      settings.model_providers.cliproxy = {
+        name = "CLIProxyAPI";
+        base_url = "${proxyBaseUrl}/v1";
+        env_key = keyEnv;
+        wire_api = "responses";
+      };
+      profiles.proxy =
+        {model_provider = "cliproxy";}
+        // lib.optionalAttrs (cfg.codexModel != null) {model = cfg.codexModel;};
+    };
 
     programs.bash.initExtra = mkIf (hasKeyFile && keyVars != []) (keyExports keyVars);
     programs.zsh.initContent = mkIf (hasKeyFile && keyVars != []) (keyExports keyVars);

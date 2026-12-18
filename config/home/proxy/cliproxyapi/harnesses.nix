@@ -6,7 +6,7 @@
 }: let
   cfg = config.programs.cliproxyapi;
   baseUrl = cfg.endpoint;
-  apiKeyEnv = "OPENAI_API_KEY";
+  apiKeyEnv = "CLIPROXY_API_KEY";
   keyFile = cfg.clientApiKeyFile;
   ## With a runtime key file nothing secret is rendered: Pi runs `!command`
   ## values, Hermes expands ${VAR} from the shell-exported key.
@@ -34,18 +34,10 @@
     };
   };
 in {
-  ## Harnesses that ignore OPENAI_BASE_URL and need their own wiring. Cursor and
-  ## Antigravity talk to their vendor backends only and have no base-URL
-  ## override to set.
+  ## Harnesses with a named proxy provider. Nothing here touches global
+  ## OPENAI_*/ANTHROPIC_* variables; Cursor and Antigravity have no override.
   config = lib.mkMerge [
     (lib.mkIf (cfg.enable && cfg.clients.openai) {
-      home.sessionVariables = {
-        ## goose reads OPENAI_HOST and appends its own /v1/chat/completions.
-        OPENAI_HOST = baseUrl;
-        JCODE_OPENAI_COMPAT_API_BASE = "${baseUrl}/v1";
-        JCODE_OPENAI_COMPAT_API_KEY_NAME = apiKeyEnv;
-      };
-
       ## pi-rust shares ~/.pi/agent/models.json with the TypeScript Pi.
       programs.pi.coding-agent.models = piModels;
 
@@ -60,7 +52,7 @@ in {
         };
       };
 
-      ## Hermes' custom provider ignores OPENAI_API_KEY.
+      ## Hermes' custom provider takes no key env name, so expand it here.
       programs.hermes-agent.settings.model = {
         provider = "custom";
         base_url = "${baseUrl}/v1";
@@ -73,7 +65,7 @@ in {
     ## Copilot-owned ones (including every Haiku) return 400/503, so each tier
     ## has to be pinned or Claude Code's background calls fail.
     (lib.mkIf (cfg.enable && cfg.clients.claudeCode) {
-      programs.claude-code.settings.env = {
+      programs.cliproxyapi.claudeModels = {
         ANTHROPIC_DEFAULT_OPUS_MODEL = "claude-opus-4-6-thinking";
         ANTHROPIC_DEFAULT_SONNET_MODEL = "claude-sonnet-4-6";
         ANTHROPIC_DEFAULT_HAIKU_MODEL = "claude-sonnet-4-6";

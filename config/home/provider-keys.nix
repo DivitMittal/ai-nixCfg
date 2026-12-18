@@ -15,7 +15,7 @@
   };
   fileFor = name: inputs.infra-nixCfg-secrets + "/secrets/${name}";
   available = lib.filterAttrs (_: name: builtins.pathExists (fileFor name)) providers;
-  render = f: lib.concatStrings (lib.mapAttrsToList (var: name: f var (config.age.secrets.${name}.path)) available);
+  render = f: lib.concatStrings (lib.mapAttrsToList (var: name: f var config.age.secrets.${name}.path) available);
   shellInit = render (var: path: ''
     if [ -s "${path}" ] && [ -r "${path}" ]; then
       export ${var}=$(< "${path}")

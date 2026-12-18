@@ -10,7 +10,7 @@ in
   lib.throwIfNot (source != null) "zehn: unsupported system ${stdenvNoCC.hostPlatform.system}"
   stdenvNoCC.mkDerivation (_finalAttrs: {
     pname = "zehn";
-    version = source.version;
+    inherit (source) version;
     inherit (source) src;
 
     sourceRoot = ".";

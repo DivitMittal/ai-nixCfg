@@ -752,16 +752,20 @@ Every home config sets `programs.cliproxyapi.remote`, so clients point at T3
 and no local service runs. Unset `remote.url` to go back to a local
 `127.0.0.1:8317` service (launchd agent on Darwin, systemd user unit on Linux).
 
-Clients are opt-in under `programs.cliproxyapi.clients`:
+The proxy is never a default backend. No global `OPENAI_*`/`ANTHROPIC_*`
+variables are set and Claude Code's settings are untouched, so every tool keeps
+its own login when T3 is down. Clients are opt-in under
+`programs.cliproxyapi.clients`:
 
 | Option | Effect | Default here |
 |--------|--------|--------------|
-| `clients.openai` | exports `OPENAI_BASE_URL`/`OPENAI_API_KEY` (codex, opencode, forgecode, …) | on |
-| `clients.claudeCode` | sets `ANTHROPIC_BASE_URL`/`ANTHROPIC_AUTH_TOKEN` in Claude Code's settings, replacing its own login | on |
+| `clients.openai` | exports the key as `CLIPROXY_API_KEY` for harnesses with a named `cliproxy` provider (jcode, Pi, pi-rust, zerostack, Hermes) | on |
+| `clients.claudeCode` | installs `claude-proxy`, a wrapper that runs Claude Code against the proxy; plain `claude` uses your subscription | on |
+| `clients.codex` | adds a `cliproxy` model provider and `proxy` profile; use `codex -p proxy` | on |
 
-goose, Pi, pi-rust, zerostack and Hermes ignore `OPENAI_BASE_URL`, so
-`config/home/proxy/cliproxyapi/harnesses.nix` wires each one up, and pins Claude
-Code's model tiers. Cursor and Antigravity CLI have no base-URL override.
+`config/home/proxy/cliproxyapi/harnesses.nix` wires the named providers and
+pins Claude Code's model tiers for `claude-proxy`. Cursor and Antigravity CLI
+have no base-URL override.
 
 Jcode gets named profiles from `programs.jcode.providers`
 (`config/home/harnesses/jcode/setup.nix`): only `cliproxy` (T3), with no

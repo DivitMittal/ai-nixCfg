@@ -184,11 +184,12 @@
             clients.openai = true;
           };
         in {
-          inherit (cfg.home.sessionVariables) OPENAI_BASE_URL OPENAI_API_KEY;
+          inherit (cfg.home.sessionVariables) CLIPROXY_API_KEY;
+          generic = cfg.home.sessionVariables ? OPENAI_BASE_URL || cfg.home.sessionVariables ? OPENAI_API_KEY;
         };
         expected = {
-          OPENAI_BASE_URL = "http://127.0.0.1:8317/v1";
-          OPENAI_API_KEY = "k";
+          CLIPROXY_API_KEY = "k";
+          generic = false;
         };
       };
       testProxyEndpointFollowsPort = {
@@ -217,13 +218,12 @@
             clients.openai = true;
           };
         in {
-          inherit (cfg.home.sessionVariables) OPENAI_BASE_URL OPENAI_API_KEY;
+          inherit (cfg.home.sessionVariables) CLIPROXY_API_KEY;
           launchd = cfg.launchd.agents ? cliproxyapi && cfg.launchd.agents.cliproxyapi.enable;
           systemd = cfg.systemd.user.services ? cliproxyapi;
         };
         expected = {
-          OPENAI_BASE_URL = "http://10.0.0.2:8317/v1";
-          OPENAI_API_KEY = "lan";
+          CLIPROXY_API_KEY = "lan";
           launchd = false;
           systemd = false;
         };
@@ -247,15 +247,13 @@
             clients.claudeCode = true;
           };
         in {
-          openaiKey = cfg.home.sessionVariables ? OPENAI_API_KEY;
-          claudeToken = cfg.programs.claude-code.settings.env ? ANTHROPIC_AUTH_TOKEN;
-          inherit (cfg.programs.claude-code.settings) apiKeyHelper;
+          envKey = cfg.home.sessionVariables ? CLIPROXY_API_KEY;
+          claudeSettings = cfg.programs.claude-code.settings or {};
           inherit (cfg.programs.cliproxyapi) clientApiKey clientApiKeyFile;
         };
         expected = {
-          openaiKey = false;
-          claudeToken = false;
-          apiKeyHelper = "cat /run/agenix/cpa";
+          envKey = false;
+          claudeSettings = {};
           clientApiKey = "";
           clientApiKeyFile = "/run/agenix/cpa";
         };

@@ -28,7 +28,9 @@ in {
 
         ## Without the private secrets input there is no key to send.
         clients.openai = hasClientKey;
-        clients.claudeCode = hasClientKey;
+        clients.claudeCode = hasClientKey; # `claude-proxy` wrapper only
+        clients.codex = hasClientKey; # `codex -p proxy` only
+        codexModel = "gpt-5.6-sol";
 
         settings = {
           port = 8317;

@@ -1,7 +1,4 @@
-{
-  customLib,
-  ...
-}: let
+{customLib, ...}: let
   bunxCommand = name: pkg: "${customLib.mkBunxBin name pkg}/bin/${name}";
 in {
   programs.mcp = {
