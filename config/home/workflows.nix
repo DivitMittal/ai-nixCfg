@@ -8,6 +8,14 @@
 }: let
   customPkgs = ai-nixCfg.packages.${pkgs.stdenvNoCC.hostPlatform.system};
 in {
+  # Main workflow engine: DAGs are YAML files, state is plain files, and the
+  # server exposes an MCP endpoint at /mcp for agents.
+  programs.dagu = {
+    enable = true;
+    service.enable = true;
+  };
+
+  # Kept for its integrations catalogue; run on demand with `n8n start`.
   programs.n8n = {
     enable = true;
     # Avoid the nixpkgs pnpm build. Bun installs the published CLI, which runs

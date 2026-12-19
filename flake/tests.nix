@@ -164,6 +164,13 @@
         expr = evaluates (standalone m.crush {programs.crush.enable = true;});
         expected = true;
       };
+      testDaguStandalone = {
+        expr = evaluates (standalone m.dagu {
+          programs.dagu.enable = true;
+          programs.dagu.service.enable = true;
+        });
+        expected = true;
+      };
       testN8nStandalone = {
         expr = evaluates (standalone m.n8n {
           programs.n8n.enable = true;
@@ -414,6 +421,25 @@
           jcodeFile = false;
           kimi = false;
         };
+      };
+      testDaguLinksDags = {
+        expr = let
+          cfg = standalone m.dagu {
+            programs.dagu.enable = true;
+            programs.dagu.dags.hello.steps = [{command = "echo hello";}];
+          };
+        in
+          lib.filter (lib.hasPrefix ".config/dagu/") (lib.attrNames cfg.home.file);
+        expected = [".config/dagu/config.yaml" ".config/dagu/dags/hello.yaml"];
+      };
+      testDaguServiceOnBothPlatforms = {
+        expr = let
+          cfg = composed {};
+        in
+          if isDarwin
+          then cfg.launchd.agents.dagu.enable
+          else cfg.systemd.user.services ? dagu;
+        expected = true;
       };
       testN8nServiceIsLinuxOnly = {
         expr =
