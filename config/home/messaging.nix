@@ -18,7 +18,7 @@ in {
       discrawl
       spotify-library-mcp
       spotify-mcp-server
-      mattn-bsky # Bluesky: bsky, including profile-update
+      mattn-bsky # Bluesky: bsky. Named profiles are written by bsky.nix
       instagram-cli # Instagram: TUI and one-shot JSON commands
       x-cli # X: x, including set bio/name/website/location/profile_image
       ;
