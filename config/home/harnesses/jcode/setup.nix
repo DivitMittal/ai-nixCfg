@@ -11,15 +11,16 @@
 
   ## Rex (built on libghostty) supports Kitty graphics, but jcode picks its
   ## image protocol from terminal names (kitty, ghostty, WezTerm, iTerm2) and
-  ## doesn't recognise Rex, so it falls back to half-block text and shows
-  ## Mermaid source. Inside Rex, make jcode query the terminal instead.
+  ## doesn't recognise Rex (TERM_PROGRAM=rex, TERM=xterm-256color, or
+  ## xterm-rex once its terminfo is installed), so it falls back to half-block
+  ## text and shows Mermaid source. Inside Rex, make jcode query the terminal.
   ## The wrapper execs the store binary directly so the launcher still finds
   ## its payload next to itself.
   jcodeRexAware = pkgs.symlinkJoin {
     name = "jcode-${jcode.version}";
     paths = [
       (pkgs.writeShellScriptBin "jcode" ''
-        if [ -n "''${REX_SESSION-}" ] || [ "''${TERM-}" = xterm-rex ]; then
+        if [ "''${TERM_PROGRAM-}" = rex ] || [ -n "''${REX_SESSION-}" ] || [ "''${TERM-}" = xterm-rex ]; then
           export JCODE_MERMAID_PICKER_PROBE="''${JCODE_MERMAID_PICKER_PROBE-1}"
         fi
         exec ${lib.getExe jcode} "$@"
