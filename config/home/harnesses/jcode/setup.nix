@@ -7,6 +7,28 @@
 }: let
   proxy = config.programs.cliproxyapi;
   common = import ../_common {inherit lib;};
+  jcode = ai-nixCfg.packages.${pkgs.stdenvNoCC.hostPlatform.system}.jcode;
+
+  ## Rex (built on libghostty) supports Kitty graphics, but jcode picks its
+  ## image protocol from terminal names (kitty, ghostty, WezTerm, iTerm2) and
+  ## doesn't recognise Rex, so it falls back to half-block text and shows
+  ## Mermaid source. Inside Rex, make jcode query the terminal instead.
+  ## The wrapper execs the store binary directly so the launcher still finds
+  ## its payload next to itself.
+  jcodeRexAware = pkgs.symlinkJoin {
+    name = "jcode-${jcode.version}";
+    paths = [
+      (pkgs.writeShellScriptBin "jcode" ''
+        if [ -n "''${REX_SESSION-}" ] || [ "''${TERM-}" = xterm-rex ]; then
+          export JCODE_MERMAID_PICKER_PROBE="''${JCODE_MERMAID_PICKER_PROBE-1}"
+        fi
+        exec ${lib.getExe jcode} "$@"
+      '')
+      jcode
+    ];
+    inherit (jcode) meta;
+    passthru = {inherit (jcode) version;};
+  };
 in {
   home.file.".jcode/skills/pocock/SKILL.md".text =
     common.lib.mkYamlFrontmatter common.skills.skillMeta.pocock
@@ -14,7 +36,7 @@ in {
 
   programs.jcode = {
     enable = true;
-    package = ai-nixCfg.packages.${pkgs.stdenvNoCC.hostPlatform.system}.jcode;
+    package = jcodeRexAware;
 
     settings = {
       features.check_updates = false; # Updates come from the Nix package pin.

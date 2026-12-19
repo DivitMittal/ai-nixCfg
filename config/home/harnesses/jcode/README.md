@@ -21,3 +21,11 @@ focus gesture. It leaves plain arrows for text editing and list movement.
 `Ctrl+Left/Right` stay word motions and `Ctrl+Up/Down` stay prompt recall.
 For prompt recall while workspace mode is on, use plain `Up/Down` or
 `Cmd+Up/Down` on macOS.
+
+## Images in Rex
+
+Jcode chooses its image protocol from the terminal's name and doesn't know Rex,
+so inside Rex it would draw images as half-block text. The packaged `jcode`
+is a small wrapper that sets `JCODE_MERMAID_PICKER_PROBE=1` when `REX_SESSION`
+is set or `TERM=xterm-rex`, so Jcode asks the terminal and gets Kitty graphics.
+An explicit `JCODE_MERMAID_PICKER_PROBE` in the environment still wins.
