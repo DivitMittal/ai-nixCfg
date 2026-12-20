@@ -498,14 +498,19 @@
           '';
 
         ## Every DAG the full config ships, checked by Dagu's own validator.
-        dagu-dags =
+        dagu-dags = let
+          dagFiles = lib.filterAttrs (name: _: lib.hasPrefix ".config/dagu/dags/" name) (composed {}).home.file;
+        in
           pkgs.runCommand "ai-nixCfg-dagu-dags" {
             nativeBuildInputs = [self.packages.${system}.dagu];
-            dags = lib.mapAttrsToList (_: f: f.source) (lib.filterAttrs (name: _: lib.hasPrefix ".config/dagu/dags/" name) (composed {}).home.file);
           } ''
-            export HOME="$TMPDIR/home" DAGU_HOME="$TMPDIR/dagu"
+            export HOME="$TMPDIR/home" DAGU_HOME="$TMPDIR/dagu" DAGU_SKIP_EXAMPLES=true
             mkdir -p "$HOME" "$TMPDIR/dags"
-            for dag in $dags; do cp "$dag" "$TMPDIR/dags/"; done
+            ## Keep the file names: Dagu takes the DAG name from them.
+            ${lib.concatStrings (lib.mapAttrsToList (name: f: ''
+                cp ${f.source} "$TMPDIR/dags/${baseNameOf name}"
+              '')
+              dagFiles)}
             dagu validate "$TMPDIR/dags"
             touch $out
           '';
