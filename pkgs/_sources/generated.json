@@ -68,11 +68,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-gduS2t3O9knU/dmRsBNGadZz76Y3fJ8wELFaKOQdRMc=",
+            "sha256": "sha256-nPqiJp6fFutvhJBCt+wPix6s7ZovcrAoj3mmefA9rIY=",
             "type": "url",
-            "url": "https://github.com/raine/aven/releases/download/v0.1.56/aven-darwin-arm64.tar.gz"
+            "url": "https://github.com/raine/aven/releases/download/v0.1.57/aven-darwin-arm64.tar.gz"
         },
-        "version": "v0.1.56"
+        "version": "v0.1.57"
     },
     "aven-aarch64-linux": {
         "cargoLock": null,
@@ -83,11 +83,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-+ONunvYmQvpi9aGZmsr81LsVoRaGmV8j6itRihf0BX8=",
+            "sha256": "sha256-B2pcOPzmKnb4CJUAJCLGOX9ot1xVr6lLerZOwEScndg=",
             "type": "url",
-            "url": "https://github.com/raine/aven/releases/download/v0.1.56/aven-linux-arm64.tar.gz"
+            "url": "https://github.com/raine/aven/releases/download/v0.1.57/aven-linux-arm64.tar.gz"
         },
-        "version": "v0.1.56"
+        "version": "v0.1.57"
     },
     "aven-x86_64-darwin": {
         "cargoLock": null,
@@ -98,11 +98,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-G0VY6ugj4ym94P7/YOqLV4kVRN9BUKbFveMFpAdzlas=",
+            "sha256": "sha256-ECIjweZX9bA9wQtIETepkt1j2ewjGAA8mD/xi09xYck=",
             "type": "url",
-            "url": "https://github.com/raine/aven/releases/download/v0.1.56/aven-darwin-amd64.tar.gz"
+            "url": "https://github.com/raine/aven/releases/download/v0.1.57/aven-darwin-amd64.tar.gz"
         },
-        "version": "v0.1.56"
+        "version": "v0.1.57"
     },
     "aven-x86_64-linux": {
         "cargoLock": null,
@@ -113,11 +113,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-7DqAZqqi4BS8QL0wlzufeoYDsmLvozaQ9Afe0AI4y7E=",
+            "sha256": "sha256-o4sWyHiPCGN83dVuULxr+BHn21ILe8iyEqwa1y2VPu8=",
             "type": "url",
-            "url": "https://github.com/raine/aven/releases/download/v0.1.56/aven-linux-amd64.tar.gz"
+            "url": "https://github.com/raine/aven/releases/download/v0.1.57/aven-linux-amd64.tar.gz"
         },
-        "version": "v0.1.56"
+        "version": "v0.1.57"
     },
     "cliproxyapi-plus-aarch64-darwin": {
         "cargoLock": null,
@@ -128,11 +128,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-mfNlqjrCAsofpINHuxWagdzSeSWwZmOJHN+4ytTuLjI=",
+            "sha256": "sha256-/2JObJVi/bTgpPwSF8Mn19eqUbzclDPlvIwnAQ95peI=",
             "type": "url",
-            "url": "https://github.com/kaitranntt/CLIProxyAPIPlus/releases/download/v8.1.20-0/CLIProxyAPIPlus_8.1.20-0_darwin_aarch64_no-plugin.tar.gz"
+            "url": "https://github.com/kaitranntt/CLIProxyAPIPlus/releases/download/v8.1.23-0/CLIProxyAPIPlus_8.1.23-0_darwin_aarch64_no-plugin.tar.gz"
         },
-        "version": "8.1.20-0"
+        "version": "8.1.23-0"
     },
     "cliproxyapi-plus-aarch64-linux": {
         "cargoLock": null,
@@ -143,11 +143,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-jQpP+kWlfu6AnwhaZ5M8ijNox3b0fghg1ijzW6sjsGo=",
+            "sha256": "sha256-9WX7B+/xCSwLpKluiyuDaLe2XyXbkyiTN/WqaNGW6Rg=",
             "type": "url",
-            "url": "https://github.com/kaitranntt/CLIProxyAPIPlus/releases/download/v8.1.20-0/CLIProxyAPIPlus_8.1.20-0_linux_aarch64_no-plugin.tar.gz"
+            "url": "https://github.com/kaitranntt/CLIProxyAPIPlus/releases/download/v8.1.23-0/CLIProxyAPIPlus_8.1.23-0_linux_aarch64_no-plugin.tar.gz"
         },
-        "version": "8.1.20-0"
+        "version": "8.1.23-0"
     },
     "cliproxyapi-plus-x86_64-darwin": {
         "cargoLock": null,
@@ -158,11 +158,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-b8CcTrmkkfCvmeYQG3nY1ZnmWo79FsjXefNmqBtQHX8=",
+            "sha256": "sha256-Yt3lbClYpnSS3nzlj0bYZYarsPt4ThbnwWTB5KtYMC8=",
             "type": "url",
-            "url": "https://github.com/kaitranntt/CLIProxyAPIPlus/releases/download/v8.1.20-0/CLIProxyAPIPlus_8.1.20-0_darwin_amd64_no-plugin.tar.gz"
+            "url": "https://github.com/kaitranntt/CLIProxyAPIPlus/releases/download/v8.1.23-0/CLIProxyAPIPlus_8.1.23-0_darwin_amd64_no-plugin.tar.gz"
         },
-        "version": "8.1.20-0"
+        "version": "8.1.23-0"
     },
     "cliproxyapi-plus-x86_64-linux": {
         "cargoLock": null,
@@ -173,11 +173,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-AW/DRmGZMXBqQ4dBS9X5XzB30crXSgIrVrgmLlIBCOg=",
+            "sha256": "sha256-lTYPiIyLBmrvQj8NdLyVIXqgsaveZtvmxWHb0wQbflE=",
             "type": "url",
-            "url": "https://github.com/kaitranntt/CLIProxyAPIPlus/releases/download/v8.1.20-0/CLIProxyAPIPlus_8.1.20-0_linux_amd64_no-plugin.tar.gz"
+            "url": "https://github.com/kaitranntt/CLIProxyAPIPlus/releases/download/v8.1.23-0/CLIProxyAPIPlus_8.1.23-0_linux_amd64_no-plugin.tar.gz"
         },
-        "version": "8.1.20-0"
+        "version": "8.1.23-0"
     },
     "composio-cli-aarch64-darwin": {
         "cargoLock": null,
@@ -188,11 +188,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-/5irRjCNbMoDHwmhM3FLSca2H79sEkxnnZKdUGW1sUI=",
+            "sha256": "sha256-7aKmtDOLuDN1c7KBd8SHSNNSM5uwcAwmE5o0cmehQAc=",
             "type": "url",
-            "url": "https://github.com/ComposioHQ/composio/releases/download/%40composio%2Fcli%400.6.7/composio-darwin-aarch64.tar.xz"
+            "url": "https://github.com/ComposioHQ/composio/releases/download/%40composio%2Fcli%400.6.8/composio-darwin-aarch64.tar.xz"
         },
-        "version": "0.6.7"
+        "version": "0.6.8"
     },
     "composio-cli-aarch64-linux": {
         "cargoLock": null,
@@ -203,11 +203,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-dgyksIcxLZMGYbf2bqWPcWEC1Lb5iwcxrjH/+AMM/LY=",
+            "sha256": "sha256-WnSJcwDuCDqeFbhkkvu1uIS5BWDZ5AK+ye2t/4/OY28=",
             "type": "url",
-            "url": "https://github.com/ComposioHQ/composio/releases/download/%40composio%2Fcli%400.6.7/composio-linux-aarch64.tar.xz"
+            "url": "https://github.com/ComposioHQ/composio/releases/download/%40composio%2Fcli%400.6.8/composio-linux-aarch64.tar.xz"
         },
-        "version": "0.6.7"
+        "version": "0.6.8"
     },
     "composio-cli-x86_64-darwin": {
         "cargoLock": null,
@@ -218,11 +218,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-EIrmIUD5mG0FN3VeQeni3HC6B8dyMc5VJ/ivp85Qkf0=",
+            "sha256": "sha256-5JGM+6KTcnTfDyUY8/x2pkkJ5Tb6md6Wvchlc649Iss=",
             "type": "url",
-            "url": "https://github.com/ComposioHQ/composio/releases/download/%40composio%2Fcli%400.6.7/composio-darwin-x64.tar.xz"
+            "url": "https://github.com/ComposioHQ/composio/releases/download/%40composio%2Fcli%400.6.8/composio-darwin-x64.tar.xz"
         },
-        "version": "0.6.7"
+        "version": "0.6.8"
     },
     "composio-cli-x86_64-linux": {
         "cargoLock": null,
@@ -233,11 +233,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-zKsMMbzj4NfE4Fow6AYbD4J1x92Bh3LzfOHhFmIrmzY=",
+            "sha256": "sha256-v1KJu7yfZFjRI7gu52dJCAsZEQrfL5s/FUyu2NlQhQw=",
             "type": "url",
-            "url": "https://github.com/ComposioHQ/composio/releases/download/%40composio%2Fcli%400.6.7/composio-linux-x64.tar.xz"
+            "url": "https://github.com/ComposioHQ/composio/releases/download/%40composio%2Fcli%400.6.8/composio-linux-x64.tar.xz"
         },
-        "version": "0.6.7"
+        "version": "0.6.8"
     },
     "discrawl-aarch64-darwin": {
         "cargoLock": null,
@@ -308,11 +308,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-bzHkTyzFiDTc8DuLX/exSk3hEAbJSVr+wXfdPqE0X5E=",
+            "sha256": "sha256-wNsQZvxh3tBUZ7NzbBX0EqJV/Mgw9eGoWbHGb/2MbnQ=",
             "type": "url",
-            "url": "https://github.com/elevenlabs/cli/releases/download/v1.19.0/elevenlabs-cli-aarch64-apple-darwin.tar.gz"
+            "url": "https://github.com/elevenlabs/cli/releases/download/v1.20.0/elevenlabs-cli-aarch64-apple-darwin.tar.gz"
         },
-        "version": "1.19.0"
+        "version": "1.20.0"
     },
     "elevenlabs-cli-aarch64-linux": {
         "cargoLock": null,
@@ -323,11 +323,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-RhMzO51hKjIjRsIAy/hGTJv7lDD0Tk1bTLmptZrhhdU=",
+            "sha256": "sha256-i5svJH/ZfyRoYWCdpG3XU9GBMGWMs/vMWO8tkXU/ckI=",
             "type": "url",
-            "url": "https://github.com/elevenlabs/cli/releases/download/v1.19.0/elevenlabs-cli-aarch64-unknown-linux-gnu.tar.gz"
+            "url": "https://github.com/elevenlabs/cli/releases/download/v1.20.0/elevenlabs-cli-aarch64-unknown-linux-gnu.tar.gz"
         },
-        "version": "1.19.0"
+        "version": "1.20.0"
     },
     "elevenlabs-cli-x86_64-darwin": {
         "cargoLock": null,
@@ -338,11 +338,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-s15WvDcjFlbg7osLSgngmNzuzRo8KsWu7edVorWchU4=",
+            "sha256": "sha256-7aVtfvsXTfnUD8BpbldGl124Eg7zZt9rnFPq2bsHocM=",
             "type": "url",
-            "url": "https://github.com/elevenlabs/cli/releases/download/v1.19.0/elevenlabs-cli-x86_64-apple-darwin.tar.gz"
+            "url": "https://github.com/elevenlabs/cli/releases/download/v1.20.0/elevenlabs-cli-x86_64-apple-darwin.tar.gz"
         },
-        "version": "1.19.0"
+        "version": "1.20.0"
     },
     "elevenlabs-cli-x86_64-linux": {
         "cargoLock": null,
@@ -353,11 +353,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-REC+HUoGkvcSbrJgzz0iPrMOsxopfbv96hL44AEx98A=",
+            "sha256": "sha256-LWdJWlEmOc4DdEN2Kr4A+XrTdbeUJUo7frnpizi4kk8=",
             "type": "url",
-            "url": "https://github.com/elevenlabs/cli/releases/download/v1.19.0/elevenlabs-cli-x86_64-unknown-linux-gnu.tar.gz"
+            "url": "https://github.com/elevenlabs/cli/releases/download/v1.20.0/elevenlabs-cli-x86_64-unknown-linux-gnu.tar.gz"
         },
-        "version": "1.19.0"
+        "version": "1.20.0"
     },
     "elevenlabs-skills": {
         "cargoLock": null,
@@ -389,11 +389,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-WlclkJmmHl2ygTEIpj1V/kZvYagOjZsBsimAYGdVOCw=",
+            "sha256": "sha256-M/woeXrWO5t7txV/W1ys3HorHwfgYrSuklnHMX7NHnU=",
             "type": "url",
-            "url": "https://github.com/ByteLandTechnology/flow-music-mcp/releases/download/v1.4.1/flow-music-mcp-macos-arm64"
+            "url": "https://github.com/ByteLandTechnology/flow-music-mcp/releases/download/v1.6.0/flow-music-mcp-macos-arm64"
         },
-        "version": "1.4.1"
+        "version": "1.6.0"
     },
     "flow-music-mcp-aarch64-linux": {
         "cargoLock": null,
@@ -404,11 +404,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-ioMi/QazQYAl/EZ0YdmOG+KrGiO3ef5gQNbhCHNmudE=",
+            "sha256": "sha256-D6APoZJ4BG+CDSEBO9iMy3SKwI+oFbOH+9ShXpiJxyo=",
             "type": "url",
-            "url": "https://github.com/ByteLandTechnology/flow-music-mcp/releases/download/v1.4.1/flow-music-mcp-linux-arm64"
+            "url": "https://github.com/ByteLandTechnology/flow-music-mcp/releases/download/v1.6.0/flow-music-mcp-linux-arm64"
         },
-        "version": "1.4.1"
+        "version": "1.6.0"
     },
     "flow-music-mcp-x86_64-darwin": {
         "cargoLock": null,
@@ -419,11 +419,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-ED4/XDQ7uO7Z08EIkaIWT2NtRTeKUNCrZZV7YFBsL6o=",
+            "sha256": "sha256-fOL+32/ZF/XYu/d6FmP4ADrTEEW1pVRDjcrA+9HUna8=",
             "type": "url",
-            "url": "https://github.com/ByteLandTechnology/flow-music-mcp/releases/download/v1.4.1/flow-music-mcp-macos-x86_64"
+            "url": "https://github.com/ByteLandTechnology/flow-music-mcp/releases/download/v1.6.0/flow-music-mcp-macos-x86_64"
         },
-        "version": "1.4.1"
+        "version": "1.6.0"
     },
     "flow-music-mcp-x86_64-linux": {
         "cargoLock": null,
@@ -434,11 +434,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-j6fCJdIij3ppSdzMojg12EOw6BHhaE2iHari3ANOjOI=",
+            "sha256": "sha256-nbNLFklv9rZgQrbaRi0yg7LrRwY7gyxtxBd0PQWVIZo=",
             "type": "url",
-            "url": "https://github.com/ByteLandTechnology/flow-music-mcp/releases/download/v1.4.1/flow-music-mcp-linux-x86_64"
+            "url": "https://github.com/ByteLandTechnology/flow-music-mcp/releases/download/v1.6.0/flow-music-mcp-linux-x86_64"
         },
-        "version": "1.4.1"
+        "version": "1.6.0"
     },
     "gc-runtime-rex-aarch64-darwin": {
         "cargoLock": null,
@@ -514,12 +514,12 @@
             "name": null,
             "owner": "ffroliva",
             "repo": "gflow-cli",
-            "rev": "v0.119.0",
-            "sha256": "sha256-gXz6wXxYpwIA0K3IEA+crB5sjALdWAeCSOfW1ieAr3Q=",
+            "rev": "v0.120.0",
+            "sha256": "sha256-dWEmnF2Yx5aVCNS2+bg0Iwgjp8KJLJrxlznxk0hYg4g=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "v0.119.0"
+        "version": "v0.120.0"
     },
     "higgsfield-cli-aarch64-darwin": {
         "cargoLock": null,
@@ -530,11 +530,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-YT2DuSiKvewIuF4NqYTfYvr1UOORl2x/5EaNWqNNrq4=",
+            "sha256": "sha256-K5ee+N0HvVcQH2NaW9kE78funSZGiXIBNEK6VA9qDHg=",
             "type": "url",
-            "url": "https://github.com/higgsfield-ai/cli/releases/download/v1.2.3/hf_1.2.3_darwin_arm64.tar.gz"
+            "url": "https://github.com/higgsfield-ai/cli/releases/download/v1.2.4/hf_1.2.4_darwin_arm64.tar.gz"
         },
-        "version": "1.2.3"
+        "version": "1.2.4"
     },
     "higgsfield-cli-aarch64-linux": {
         "cargoLock": null,
@@ -545,11 +545,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-76MC1tGJuB2Y0JiEgw9rD4nKt6jAcReCW3WNLMa0klk=",
+            "sha256": "sha256-R2Xs5Vv/n0i/0/hdRMAMsH7NRQZN6iLBhUlPU8z0r5c=",
             "type": "url",
-            "url": "https://github.com/higgsfield-ai/cli/releases/download/v1.2.3/hf_1.2.3_linux_arm64.tar.gz"
+            "url": "https://github.com/higgsfield-ai/cli/releases/download/v1.2.4/hf_1.2.4_linux_arm64.tar.gz"
         },
-        "version": "1.2.3"
+        "version": "1.2.4"
     },
     "higgsfield-cli-x86_64-darwin": {
         "cargoLock": null,
@@ -560,11 +560,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-yXxwISftdDgb0k6v3IzwuRfZxKHtHVEkg6dnbdHT/So=",
+            "sha256": "sha256-MjOwXKh8co4JrZQN8ElpH23ZwhxG/u9NHlMfi9xRz50=",
             "type": "url",
-            "url": "https://github.com/higgsfield-ai/cli/releases/download/v1.2.3/hf_1.2.3_darwin_amd64.tar.gz"
+            "url": "https://github.com/higgsfield-ai/cli/releases/download/v1.2.4/hf_1.2.4_darwin_amd64.tar.gz"
         },
-        "version": "1.2.3"
+        "version": "1.2.4"
     },
     "higgsfield-cli-x86_64-linux": {
         "cargoLock": null,
@@ -575,11 +575,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-DtWUrkJkbUlLnq7sQ1khH2z9ZTzk95CqTKakjBpDFSk=",
+            "sha256": "sha256-9zTWET6s8WXZgUFa0VAuNjvSGkdznHbMi1Zsp5qpXt4=",
             "type": "url",
-            "url": "https://github.com/higgsfield-ai/cli/releases/download/v1.2.3/hf_1.2.3_linux_amd64.tar.gz"
+            "url": "https://github.com/higgsfield-ai/cli/releases/download/v1.2.4/hf_1.2.4_linux_amd64.tar.gz"
         },
-        "version": "1.2.3"
+        "version": "1.2.4"
     },
     "higgsfield-skills": {
         "cargoLock": null,
@@ -686,11 +686,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-ieri7gUg9rDIBRm6L+PrE5XFLYDB5B1iZc85U5Q79ag=",
+            "sha256": "sha256-udXJ7YRz9G526G+r6Py12LThYxHPwwC0VeOdIISd2y4=",
             "type": "url",
-            "url": "https://github.com/lightpanda-io/browser/releases/download/1.0.9/lightpanda-aarch64-macos"
+            "url": "https://github.com/lightpanda-io/browser/releases/download/1.0.10/lightpanda-aarch64-macos"
         },
-        "version": "1.0.9"
+        "version": "1.0.10"
     },
     "lightpanda-aarch64-linux": {
         "cargoLock": null,
@@ -701,11 +701,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-r2wKIIq8ZEILnTKOftpc9dqORtYYYqdKQ1iyNohZprU=",
+            "sha256": "sha256-PkgyTynoiU43eU8y1habj1ppu77aR0Q4n4UR8M5sEmA=",
             "type": "url",
-            "url": "https://github.com/lightpanda-io/browser/releases/download/1.0.9/lightpanda-aarch64-linux"
+            "url": "https://github.com/lightpanda-io/browser/releases/download/1.0.10/lightpanda-aarch64-linux"
         },
-        "version": "1.0.9"
+        "version": "1.0.10"
     },
     "lightpanda-x86_64-darwin": {
         "cargoLock": null,
@@ -716,11 +716,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-MUzrUNWPZ3ygIfd8uddWih2rcDk9aHkOuOUjhKNFu2Q=",
+            "sha256": "sha256-LqtQkOFgxImmvzI0iTUBHysxkcbWv+3mY4hJa5RG8DQ=",
             "type": "url",
-            "url": "https://github.com/lightpanda-io/browser/releases/download/1.0.9/lightpanda-x86_64-macos"
+            "url": "https://github.com/lightpanda-io/browser/releases/download/1.0.10/lightpanda-x86_64-macos"
         },
-        "version": "1.0.9"
+        "version": "1.0.10"
     },
     "lightpanda-x86_64-linux": {
         "cargoLock": null,
@@ -731,11 +731,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-U5QXsIcwcFbzKRsHkr/E5QvsPLQIQVsfvJr4rWbViwY=",
+            "sha256": "sha256-crLQK53t29Fo6a717ldjb9AWWFQT0m9tWEbUiUQ0PoI=",
             "type": "url",
-            "url": "https://github.com/lightpanda-io/browser/releases/download/1.0.9/lightpanda-x86_64-linux"
+            "url": "https://github.com/lightpanda-io/browser/releases/download/1.0.10/lightpanda-x86_64-linux"
         },
-        "version": "1.0.9"
+        "version": "1.0.10"
     },
     "lumen-aarch64-darwin": {
         "cargoLock": null,
@@ -940,7 +940,7 @@
     },
     "spotify-mcp-server": {
         "cargoLock": null,
-        "date": "2026-11-14",
+        "date": "2026-12-17",
         "extract": null,
         "name": "spotify-mcp-server",
         "passthru": null,
@@ -952,12 +952,12 @@
             "name": null,
             "owner": "marcelmarais",
             "repo": "spotify-mcp-server",
-            "rev": "8c772fe5628bb63df41ed1358f6d84d20422e49a",
-            "sha256": "sha256-7x3yTI/spYF3+wg4IYrkXiMFouUe+C+3xTnZHMyFvco=",
+            "rev": "a75fccef31a53d7664e1bd1cd9267c9b77f65c42",
+            "sha256": "sha256-IcUdH7mosu9lgnXX/7ODHpy28JMeq0nCNBA5Zt2ugko=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "8c772fe5628bb63df41ed1358f6d84d20422e49a"
+        "version": "a75fccef31a53d7664e1bd1cd9267c9b77f65c42"
     },
     "terminal-browser-aarch64-darwin": {
         "cargoLock": null,
