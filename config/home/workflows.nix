@@ -17,7 +17,7 @@ in {
     environmentFile = "${config.home.homeDirectory}/.config/dagu/env";
     # Steps see only an allowlist of host variables; pass these through.
     settings.env_passthrough = ["NTFY_TOPIC" "NTFY_TOKEN" "GH_TOKEN"];
-    dags.ci-watch = import ./dagu/ci-watch.nix {inherit lib pkgs;};
+    dags.ci-watch = import ./_dagu/ci-watch.nix {inherit lib pkgs;};
   };
 
   # Kept for its integrations catalogue; run on demand with `n8n start`.

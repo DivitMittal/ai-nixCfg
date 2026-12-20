@@ -1,3 +1,4 @@
+## Under _dagu/ so import-tree does not load it as a module.
 ## Every 6 hours, look at the latest run of each workflow on the default
 ## branch of every source repo of the owners below, and send an ntfy
 ## notification when the set of failing ones changes (including back to
