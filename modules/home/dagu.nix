@@ -9,6 +9,12 @@
   cfg = config.programs.dagu;
 
   yamlFormat = pkgs.formats.yaml {};
+  ## Drop the `%YAML 1.1` / `---` header: Dagu reads `---` as a document
+  ## separator and rejects a DAG whose first document is empty.
+  toYaml = name: value:
+    pkgs.runCommand name {} ''
+      ${pkgs.gnused}/bin/sed '/^%YAML/,/^---$/d' ${yamlFormat.generate name value} > $out
+    '';
 
   ## Dagu reads ~/.config/dagu whatever XDG_CONFIG_HOME says (unless DAGU_HOME
   ## is set or a legacy ~/.dagu exists), so files go there by home-relative path.
@@ -35,11 +41,11 @@
     // lib.optionalAttrs hasDags {dag_discovery.symlinks = true;};
 
   settings = lib.recursiveUpdate defaultSettings cfg.settings;
-  configFile = yamlFormat.generate "dagu-config.yaml" settings;
+  configFile = toYaml "dagu-config.yaml" settings;
 
   dagFile = name: value:
     if builtins.isAttrs value && !lib.isDerivation value
-    then yamlFormat.generate "${name}.yaml" value
+    then toYaml "${name}.yaml" value
     else value;
 
   startAll = "${lib.getExe cfg.package} start-all --config ${configFile}";
