@@ -441,6 +441,10 @@
           else cfg.systemd.user.services ? dagu;
         expected = true;
       };
+      testDaguCiWatchInFullConfig = {
+        expr = (composed {}).home.file ? ".config/dagu/dags/ci-watch.yaml";
+        expected = true;
+      };
       testN8nServiceIsLinuxOnly = {
         expr =
           failedAssertions m.n8n {
@@ -490,6 +494,19 @@
             grep -Fq 'telemetry = false' "$grokManagedConfig"
             grep -Fq 'trace_upload = false' "$grokManagedConfig"
             grep -Fq 'error_reporting = false' "$grokManagedConfig"
+            touch $out
+          '';
+
+        ## Every DAG the full config ships, checked by Dagu's own validator.
+        dagu-dags =
+          pkgs.runCommand "ai-nixCfg-dagu-dags" {
+            nativeBuildInputs = [self.packages.${system}.dagu];
+            dags = lib.mapAttrsToList (_: f: f.source) (lib.filterAttrs (name: _: lib.hasPrefix ".config/dagu/dags/" name) (composed {}).home.file);
+          } ''
+            export HOME="$TMPDIR/home" DAGU_HOME="$TMPDIR/dagu"
+            mkdir -p "$HOME" "$TMPDIR/dags"
+            for dag in $dags; do cp "$dag" "$TMPDIR/dags/"; done
+            dagu validate "$TMPDIR/dags"
             touch $out
           '';
 

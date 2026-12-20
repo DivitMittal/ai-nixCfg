@@ -303,7 +303,7 @@ Or import specific subsets by path:
 | **Companion tools** | `cliproxyapi-plus`, `ccusage`, `ccstatusline`, `gnhf` |
 | **LLM CLI tools** | `aichat` (OpenRouter model zoo), `fabric-ai` |
 | **VCS tools** | `geminicommit`, `aicommit2`, `lumen` |
-| **Workflow / SDD** | `openspec` + `openspecui`, `dagu` (user service, MCP at `/mcp`), `n8n` (on demand), `aven`, `bead` (bd), `Beads-Viewer` (bv), `mardi-gras` |
+| **Workflow / SDD** | `openspec` + `openspecui`, `dagu` (user service, MCP at `/mcp`, `ci-watch` DAG: ntfy when default-branch CI turns red), `n8n` (on demand), `aven`, `bead` (bd), `Beads-Viewer` (bv), `mardi-gras` |
 | **Orchestration** | `caveman`, `gascity` (gc) with the Rex runtime (`gc-runtime-rex`), `zeroshot` |
 | **Multiplexers** | `kolu`, `herdr`, `gnhf` |
 | **Browser** | `lightpanda`, `agent-browser`, `playwright-mcp` |

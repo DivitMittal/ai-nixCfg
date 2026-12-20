@@ -112,8 +112,9 @@ in {
       example = "/run/agenix/dagu-env";
       description = ''
         Runtime file of `KEY=value` lines loaded into the service's
-        environment, for DAG `secrets` with `provider: env`. Keep it out of
-        the Nix store.
+        environment, for DAG `secrets` with `provider: env` or variables
+        listed in `settings.env_passthrough`. It may be missing. Keep it out
+        of the Nix store.
       '';
     };
 
@@ -172,7 +173,8 @@ in {
           Restart = "on-failure";
         }
         // lib.optionalAttrs (cfg.environmentFile != null) {
-          EnvironmentFile = cfg.environmentFile;
+          # "-": a missing file is not an error, as in the launchd wrapper.
+          EnvironmentFile = "-${cfg.environmentFile}";
         };
       Install.WantedBy = cfg.service.wantedBy;
     };
