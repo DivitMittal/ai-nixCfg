@@ -37,7 +37,7 @@ are exported separately from the personal configuration composed on top of them.
 
 | Plane | Coverage |
 | --- | --- |
-| Interactive harnesses | [Claude Code](https://github.com/anthropics/claude-code), [Codex](https://github.com/openai/codex), [Copilot CLI](https://github.com/github/copilot-cli), [OpenCode](https://github.com/anomalyco/opencode), [Crush](https://github.com/charmbracelet/crush), [Antigravity CLI](https://antigravity.google/), [Pi](https://github.com/earendil-works/pi), [Kimi Code](https://github.com/MoonshotAI/kimi-cli), [Jcode](https://github.com/1jehuang/jcode) |
+| Interactive harnesses | [Claude Code](https://github.com/anthropics/claude-code), [Codex](https://github.com/openai/codex), [Copilot CLI](https://github.com/github/copilot-cli), [OpenCode](https://github.com/anomalyco/opencode), [Crush](https://github.com/charmbracelet/crush), [Antigravity CLI](https://antigravity.google/), [IBM Bob](https://bob.ibm.com/), [Pi](https://github.com/earendil-works/pi), [Kimi Code](https://github.com/MoonshotAI/kimi-cli), [Jcode](https://github.com/1jehuang/jcode) |
 | Persistent agents | [Hermes Agent](https://github.com/NousResearch/hermes-agent), [OpenClaw](https://github.com/openclaw/openclaw) |
 | Tool protocol | [MCP](https://modelcontextprotocol.io/) registry with per-harness projection: repository documentation, code research, neural search, mobile UI automation |
 | Shared semantics | Commands, skills, subagents and rules from one content library |
@@ -80,7 +80,7 @@ down.
 
 ## Packaging
 
-34 first-party derivations cover agents, model CLIs, MCP servers and skill
+36 first-party derivations cover agents, model CLIs, MCP servers and skill
 bundles, tracked by [nvfetcher](https://github.com/berberman/nvfetcher) and refreshed in CI. [`llm-agents.nix`](https://github.com/numtide/llm-agents.nix) supplies most
 of the rest, with pinned ephemeral launchers where it lacks a platform.
 
