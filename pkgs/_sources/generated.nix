@@ -134,6 +134,38 @@
       sha256 = "sha256-v1KJu7yfZFjRI7gu52dJCAsZEQrfL5s/FUyu2NlQhQw=";
     };
   };
+  dagu-aarch64-darwin = {
+    pname = "dagu-aarch64-darwin";
+    version = "2.30.1";
+    src = fetchurl {
+      url = "https://github.com/dagucloud/dagu/releases/download/v2.30.1/dagu_2.30.1_darwin_arm64.tar.gz";
+      sha256 = "sha256-d7QIBtHvHPqN8r9STVhjfShD1pfUNoefRlpMIUQ10ao=";
+    };
+  };
+  dagu-aarch64-linux = {
+    pname = "dagu-aarch64-linux";
+    version = "2.30.1";
+    src = fetchurl {
+      url = "https://github.com/dagucloud/dagu/releases/download/v2.30.1/dagu_2.30.1_linux_arm64.tar.gz";
+      sha256 = "sha256-XVO/qz/sDfSsYq512zLnna7QWwpEnp818D1j4TOKnJY=";
+    };
+  };
+  dagu-x86_64-darwin = {
+    pname = "dagu-x86_64-darwin";
+    version = "2.30.1";
+    src = fetchurl {
+      url = "https://github.com/dagucloud/dagu/releases/download/v2.30.1/dagu_2.30.1_darwin_amd64.tar.gz";
+      sha256 = "sha256-pBAstMJUXCYOobR+CjX9Dq/mdFUdBFsn11zePEttfrc=";
+    };
+  };
+  dagu-x86_64-linux = {
+    pname = "dagu-x86_64-linux";
+    version = "2.30.1";
+    src = fetchurl {
+      url = "https://github.com/dagucloud/dagu/releases/download/v2.30.1/dagu_2.30.1_linux_amd64.tar.gz";
+      sha256 = "sha256-xQVl783guynzIgRjFfS4u0/DbG4WhfWB5fueMH3oZk4=";
+    };
+  };
   discrawl-aarch64-darwin = {
     pname = "discrawl-aarch64-darwin";
     version = "0.23.0";

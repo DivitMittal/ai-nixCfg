@@ -164,6 +164,13 @@
         expr = evaluates (standalone m.crush {programs.crush.enable = true;});
         expected = true;
       };
+      testDaguStandalone = {
+        expr = evaluates (standalone m.dagu {
+          programs.dagu.enable = true;
+          programs.dagu.service.enable = true;
+        });
+        expected = true;
+      };
       testN8nStandalone = {
         expr = evaluates (standalone m.n8n {
           programs.n8n.enable = true;
@@ -415,6 +422,29 @@
           kimi = false;
         };
       };
+      testDaguLinksDags = {
+        expr = let
+          cfg = standalone m.dagu {
+            programs.dagu.enable = true;
+            programs.dagu.dags.hello.steps = [{command = "echo hello";}];
+          };
+        in
+          lib.filter (lib.hasPrefix ".config/dagu/") (lib.attrNames cfg.home.file);
+        expected = [".config/dagu/config.yaml" ".config/dagu/dags/hello.yaml"];
+      };
+      testDaguServiceOnBothPlatforms = {
+        expr = let
+          cfg = composed {};
+        in
+          if isDarwin
+          then cfg.launchd.agents.dagu.enable
+          else cfg.systemd.user.services ? dagu;
+        expected = true;
+      };
+      testDaguCiWatchInFullConfig = {
+        expr = (composed {}).home.file ? ".config/dagu/dags/ci-watch.yaml";
+        expected = true;
+      };
       testN8nServiceIsLinuxOnly = {
         expr =
           failedAssertions m.n8n {
@@ -464,6 +494,24 @@
             grep -Fq 'telemetry = false' "$grokManagedConfig"
             grep -Fq 'trace_upload = false' "$grokManagedConfig"
             grep -Fq 'error_reporting = false' "$grokManagedConfig"
+            touch $out
+          '';
+
+        ## Every DAG the full config ships, checked by Dagu's own validator.
+        dagu-dags = let
+          dagFiles = lib.filterAttrs (name: _: lib.hasPrefix ".config/dagu/dags/" name) (composed {}).home.file;
+        in
+          pkgs.runCommand "ai-nixCfg-dagu-dags" {
+            nativeBuildInputs = [self.packages.${system}.dagu];
+          } ''
+            export HOME="$TMPDIR/home" DAGU_HOME="$TMPDIR/dagu" DAGU_SKIP_EXAMPLES=true
+            mkdir -p "$HOME" "$TMPDIR/dags"
+            ## Keep the file names: Dagu takes the DAG name from them.
+            ${lib.concatStrings (lib.mapAttrsToList (name: f: ''
+                cp ${f.source} "$TMPDIR/dags/${baseNameOf name}"
+              '')
+              dagFiles)}
+            dagu validate "$TMPDIR/dags"
             touch $out
           '';
 

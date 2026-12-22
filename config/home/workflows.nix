@@ -8,6 +8,19 @@
 }: let
   customPkgs = ai-nixCfg.packages.${pkgs.stdenvNoCC.hostPlatform.system};
 in {
+  # Main workflow engine: DAGs are YAML files, state is plain files, and the
+  # server exposes an MCP endpoint at /mcp for agents.
+  programs.dagu = {
+    enable = true;
+    service.enable = true;
+    # Optional KEY=value file kept out of the store (NTFY_TOPIC, NTFY_TOKEN, GH_TOKEN).
+    environmentFile = "${config.home.homeDirectory}/.config/dagu/env";
+    # Steps see only an allowlist of host variables; pass these through.
+    settings.env_passthrough = ["NTFY_TOPIC" "NTFY_TOKEN" "GH_TOKEN"];
+    dags.ci-watch = import ./_dagu/ci-watch.nix {inherit lib pkgs;};
+  };
+
+  # Kept for its integrations catalogue; run on demand with `n8n start`.
   programs.n8n = {
     enable = true;
     # Avoid the nixpkgs pnpm build. Bun installs the published CLI, which runs

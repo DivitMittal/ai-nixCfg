@@ -55,7 +55,7 @@ This repository provides reusable Nix home-manager modules and personal configur
 | **Companion tools** | `cliproxyapi-plus`, `ccusage`, `ccstatusline`, `gnhf` |
 | **LLM CLI tools** | `aichat`, `fabric-ai` |
 | **VCS tools** | `geminicommit`, `aicommit2`, `lumen` |
-| **Workflow / SDD** | `openspec`, `openspecui`, `n8n`, `aven`, `bead` (bd), `Beads-Viewer` (bv), `mardi-gras` |
+| **Workflow / SDD** | `openspec`, `openspecui`, `dagu`, `n8n`, `aven`, `bead` (bd), `Beads-Viewer` (bv), `mardi-gras` |
 | **Orchestration** | `caveman`, `gascity` (gc) with the Rex runtime (`gc-runtime-rex`), `zeroshot` |
 | **Multiplexers** | `kolu`, `herdr`, `gnhf` |
 | **Browser automation** | `lightpanda`, `agent-browser`, `playwright-mcp` |
@@ -89,6 +89,7 @@ graph TD
     MOD --> Mcodex[codex.nix]
     MOD --> Mcrush[crush.nix]
     MOD --> Mherdr[herdr.nix]
+    MOD --> Mdagu[dagu.nix]
     MOD --> Mn8n[n8n.nix]
     MOD --> Mtalon[talon.nix]
     MOD --> Mghnf[ghnf.nix]
@@ -213,6 +214,7 @@ Import individual home-manager modules into your configuration:
     inputs.ai-nixCfg.homeManagerModules.codex
     inputs.ai-nixCfg.homeManagerModules.crush
     inputs.ai-nixCfg.homeManagerModules.herdr
+    inputs.ai-nixCfg.homeManagerModules.dagu
     inputs.ai-nixCfg.homeManagerModules.n8n
     inputs.ai-nixCfg.homeManagerModules.talon
     inputs.ai-nixCfg.homeManagerModules.ghnf
@@ -228,6 +230,7 @@ Import individual home-manager modules into your configuration:
 | `codex` | Skills & prompts management via `xdg.configFile` |
 | `crush` | MCP servers, LSP, permissions, commands (typed submodules) |
 | `herdr` | Terminal multiplexer for AI agents — panes, tabs, agent labels (alias `herdr`) |
+| `dagu` | Dagu workflow engine: `config.yaml`, DAGs from Nix (`programs.dagu.dags`), launchd/systemd user service with an env file for secrets |
 | `n8n` | Workflow automation with SQLite backend via pinned Bunx launcher |
 | `talon` | Talon voice programming — `~/.talon` user dir, talon-community store link |
 | `ghnf` | (re-export from upstream) |
@@ -300,7 +303,7 @@ Or import specific subsets by path:
 | **Companion tools** | `cliproxyapi-plus`, `ccusage`, `ccstatusline`, `gnhf` |
 | **LLM CLI tools** | `aichat` (OpenRouter model zoo), `fabric-ai` |
 | **VCS tools** | `geminicommit`, `aicommit2`, `lumen` |
-| **Workflow / SDD** | `openspec` + `openspecui`, `n8n`, `aven`, `bead` (bd), `Beads-Viewer` (bv), `mardi-gras` |
+| **Workflow / SDD** | `openspec` + `openspecui`, `dagu` (user service, MCP at `/mcp`, `ci-watch` DAG: ntfy when default-branch CI turns red), `n8n` (on demand), `aven`, `bead` (bd), `Beads-Viewer` (bv), `mardi-gras` |
 | **Orchestration** | `caveman`, `gascity` (gc) with the Rex runtime (`gc-runtime-rex`), `zeroshot` |
 | **Multiplexers** | `kolu`, `herdr`, `gnhf` |
 | **Browser** | `lightpanda`, `agent-browser`, `playwright-mcp` |
@@ -971,10 +974,11 @@ ______________________________________________________________________
 │       └── flake-lock-update.nix # flake-lock-update.yml
 │
 ├── modules/                    # Home-manager modules (reusable)
-│   ├── default.nix             # Exports: codex, crush, herdr, n8n, talon, ghnf
+│   ├── default.nix             # Exports: codex, crush, dagu, herdr, n8n, talon, ghnf
 │   └── home/
 │       ├── codex.nix           # Skills + prompts
 │       ├── crush.nix           # MCP/LSP/permissions/commands
+│       ├── dagu.nix            # Dagu workflow engine
 │       ├── ghnf.nix            # gnhf auto-committer
 │       ├── herdr.nix           # Terminal multiplexer for agents
 │       ├── n8n.nix             # n8n workflow automation
@@ -1024,7 +1028,7 @@ ______________________________________________________________________
 │       ├── tasks.nix           # aven, bead (bd), Beads-Viewer (bv)
 │       ├── review.nix          # lumen
 │       ├── usage.nix           # ccusage
-│       ├── workflows.nix       # gnhf, openspec, openspecui, …
+│       ├── workflows.nix       # dagu, n8n, gnhf, openspec, openspecui, …
 │       ├── forge.nix           # kaggle, hf
 │       ├── mcp.nix             # Shared MCP servers (deepwiki, octocode, exa)
 │       ├── browser.nix         # lightpanda, agent-browser, terminal-browser, playwright-mcp
