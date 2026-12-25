@@ -1,6 +1,12 @@
-{customLib, ...}: let
+{
+  config,
+  customLib,
+  ...
+}: let
   bunxCommand = name: pkg: "${customLib.mkBunxBin name pkg}/bin/${name}";
 in {
+  home.sessionVariables.SERENA_HOME = "${config.xdg.configHome}/serena";
+
   programs.mcp = {
     enable = true;
     servers = {

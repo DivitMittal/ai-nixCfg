@@ -117,19 +117,22 @@ in {
         run ${pkgs.coreutils}/bin/touch ${lib.escapeShellArg "${jcodeHome}/no_telemetry"}
       '';
 
-    home.activation.kimiCodeDataCollection = lib.hm.dag.entryAfter ["writeBoundary"] ''
-      run ${lib.getExe (pkgs.python3.withPackages (ps: [ps.tomlkit]))} ${pkgs.writeText "kimi-code-telemetry.py" ''
-        import sys
-        from pathlib import Path
-        import tomlkit
+    home.activation.kimiCodeDataCollection = let
+      kimiHome = config.home.sessionVariables.KIMI_CODE_HOME or "${config.home.homeDirectory}/.kimi-code";
+    in
+      lib.hm.dag.entryAfter ["writeBoundary"] ''
+        run ${lib.getExe (pkgs.python3.withPackages (ps: [ps.tomlkit]))} ${pkgs.writeText "kimi-code-telemetry.py" ''
+          import sys
+          from pathlib import Path
+          import tomlkit
 
-        path = Path(sys.argv[1])
-        path.parent.mkdir(parents=True, exist_ok=True)
-        doc = tomlkit.parse(path.read_text()) if path.exists() else tomlkit.document()
-        doc["telemetry"] = False
-        path.write_text(tomlkit.dumps(doc))
-      ''} ${lib.escapeShellArg "${config.home.homeDirectory}/.kimi-code/config.toml"}
-    '';
+          path = Path(sys.argv[1])
+          path.parent.mkdir(parents=True, exist_ok=True)
+          doc = tomlkit.parse(path.read_text()) if path.exists() else tomlkit.document()
+          doc["telemetry"] = False
+          path.write_text(tomlkit.dumps(doc))
+        ''} ${lib.escapeShellArg "${kimiHome}/config.toml"}
+      '';
 
     home.activation.ibmBobDataCollection = lib.hm.dag.entryAfter ["writeBoundary"] ''
       run ${lib.getExe pkgs.python3} ${pkgs.writeText "ibm-bob-telemetry.py" ''
