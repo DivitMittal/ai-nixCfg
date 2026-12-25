@@ -25,7 +25,7 @@ in
 
     ## Upstream requires Node >= 26.8.1.
     nodejs = nodejs_latest;
-    npmDepsHash = "sha256-zpiJwy2hbuUFF8ij99/q75ASnwwXScYyIb0fNNFmr1E=";
+    npmDepsHash = "sha256-7/SKBzEIdP03952gviIeHZBn3bzY4sMFydmrQwgn8uw=";
 
     postPatch = ''
       substituteInPlace src/utils.ts \
