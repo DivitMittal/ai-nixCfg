@@ -119,6 +119,66 @@
         },
         "version": "v0.1.57"
     },
+    "cliproxy-antigravity-aarch64-darwin": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "cliproxy-antigravity-aarch64-darwin",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-2SU53J3Ds5zq3wZ9i+sh/kNgk06TIxDR0bOfhSKitGQ=",
+            "type": "url",
+            "url": "https://github.com/adeebahmad01/cliproxy-antigravity/releases/download/v0.13.0/cliproxy-antigravity_0.13.0_darwin_arm64.zip"
+        },
+        "version": "0.13.0"
+    },
+    "cliproxy-antigravity-aarch64-linux": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "cliproxy-antigravity-aarch64-linux",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-GDsE/yJejXRPqhNqTymQWzMrabB9o2swXBhCxeajG2s=",
+            "type": "url",
+            "url": "https://github.com/adeebahmad01/cliproxy-antigravity/releases/download/v0.13.0/cliproxy-antigravity_0.13.0_linux_arm64.zip"
+        },
+        "version": "0.13.0"
+    },
+    "cliproxy-antigravity-x86_64-darwin": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "cliproxy-antigravity-x86_64-darwin",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-miOZ1YuVizvTHavqz4Bu6IrqlWtNovEyDHUnBD1lT/o=",
+            "type": "url",
+            "url": "https://github.com/adeebahmad01/cliproxy-antigravity/releases/download/v0.13.0/cliproxy-antigravity_0.13.0_darwin_amd64.zip"
+        },
+        "version": "0.13.0"
+    },
+    "cliproxy-antigravity-x86_64-linux": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "cliproxy-antigravity-x86_64-linux",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-tH91Sl5a7cI7sOlk8FB3ebNnEkEqSqri7RO/Qj5dcP8=",
+            "type": "url",
+            "url": "https://github.com/adeebahmad01/cliproxy-antigravity/releases/download/v0.13.0/cliproxy-antigravity_0.13.0_linux_amd64.zip"
+        },
+        "version": "0.13.0"
+    },
     "cliproxyapi-plus-aarch64-darwin": {
         "cargoLock": null,
         "date": null,

@@ -70,6 +70,38 @@
       sha256 = "sha256-o4sWyHiPCGN83dVuULxr+BHn21ILe8iyEqwa1y2VPu8=";
     };
   };
+  cliproxy-antigravity-aarch64-darwin = {
+    pname = "cliproxy-antigravity-aarch64-darwin";
+    version = "0.13.0";
+    src = fetchurl {
+      url = "https://github.com/adeebahmad01/cliproxy-antigravity/releases/download/v0.13.0/cliproxy-antigravity_0.13.0_darwin_arm64.zip";
+      sha256 = "sha256-2SU53J3Ds5zq3wZ9i+sh/kNgk06TIxDR0bOfhSKitGQ=";
+    };
+  };
+  cliproxy-antigravity-aarch64-linux = {
+    pname = "cliproxy-antigravity-aarch64-linux";
+    version = "0.13.0";
+    src = fetchurl {
+      url = "https://github.com/adeebahmad01/cliproxy-antigravity/releases/download/v0.13.0/cliproxy-antigravity_0.13.0_linux_arm64.zip";
+      sha256 = "sha256-GDsE/yJejXRPqhNqTymQWzMrabB9o2swXBhCxeajG2s=";
+    };
+  };
+  cliproxy-antigravity-x86_64-darwin = {
+    pname = "cliproxy-antigravity-x86_64-darwin";
+    version = "0.13.0";
+    src = fetchurl {
+      url = "https://github.com/adeebahmad01/cliproxy-antigravity/releases/download/v0.13.0/cliproxy-antigravity_0.13.0_darwin_amd64.zip";
+      sha256 = "sha256-miOZ1YuVizvTHavqz4Bu6IrqlWtNovEyDHUnBD1lT/o=";
+    };
+  };
+  cliproxy-antigravity-x86_64-linux = {
+    pname = "cliproxy-antigravity-x86_64-linux";
+    version = "0.13.0";
+    src = fetchurl {
+      url = "https://github.com/adeebahmad01/cliproxy-antigravity/releases/download/v0.13.0/cliproxy-antigravity_0.13.0_linux_amd64.zip";
+      sha256 = "sha256-tH91Sl5a7cI7sOlk8FB3ebNnEkEqSqri7RO/Qj5dcP8=";
+    };
+  };
   cliproxyapi-plus-aarch64-darwin = {
     pname = "cliproxyapi-plus-aarch64-darwin";
     version = "8.1.23-0";
