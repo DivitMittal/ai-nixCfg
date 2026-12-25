@@ -75,7 +75,7 @@ in {
     ## launchd installs agenix secrets after this activation, so decrypt the
     ## store copy here instead of reading ~/.config/agenix.
     home.activation.bskyProfiles = lib.hm.dag.entryAfter ["writeBoundary"] ''
-      bskyDir="$HOME/.config/bsky"
+      bskyDir=${lib.escapeShellArg "${config.xdg.configHome}/bsky"}
       mkdir -p "$bskyDir"
       chmod 700 "$bskyDir"
       ${lib.concatStrings (lib.mapAttrsToList writeProfile available)}

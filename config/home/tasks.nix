@@ -1,4 +1,5 @@
 {
+  config,
   pkgs,
   lib,
   ai-nixCfg,
@@ -8,6 +9,8 @@
   customPkgs = ai-nixCfg.packages.${pkgs.stdenvNoCC.hostPlatform.system};
   isX86Darwin = pkgs.stdenvNoCC.hostPlatform.system == "x86_64-darwin";
 in {
+  home.sessionVariables.BEADS_DIR = "${config.xdg.dataHome}/beads";
+
   home.packages = lib.attrsets.attrValues {
     ### Task Manager
     ## Aven: one local task queue for you (TUI) and agents (CLI). Agents get

@@ -17,7 +17,7 @@
   isTomlConfig = lib.versionAtLeast packageVersion "0.2.0";
 
   useXdgDirectories = config.home.preferXdgDirectories && isTomlConfig;
-  xdgConfigHome = lib.removePrefix config.home.homeDirectory config.xdg.configHome;
+  xdgConfigHome = lib.removePrefix "${config.home.homeDirectory}/" config.xdg.configHome;
   configDir =
     if useXdgDirectories
     then "${xdgConfigHome}/codex"
