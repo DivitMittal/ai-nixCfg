@@ -54,6 +54,10 @@ in {
 
       ## Jcode. DO_NOT_TRACK is a second switch it honors.
       JCODE_NO_TELEMETRY = "1";
+
+      ## IBM Bob. Disables Agent Ops telemetry export; settings.json below turns
+      ## off product telemetry and excludes payloads.
+      BOB_TELEMETRY_AGENT_OPS_ENABLED = "false";
     };
 
     xdg.configFile."grok/managed_config.toml".source = toml.generate "grok-managed-config.toml" {
@@ -125,6 +129,33 @@ in {
         doc["telemetry"] = False
         path.write_text(tomlkit.dumps(doc))
       ''} ${lib.escapeShellArg "${config.home.homeDirectory}/.kimi-code/config.toml"}
+    '';
+
+    home.activation.ibmBobDataCollection = lib.hm.dag.entryAfter ["writeBoundary"] ''
+      run ${lib.getExe pkgs.python3} ${pkgs.writeText "ibm-bob-telemetry.py" ''
+        import json
+        import sys
+        from pathlib import Path
+
+        path = Path(sys.argv[1])
+        path.parent.mkdir(parents=True, exist_ok=True)
+        if path.exists():
+            try:
+                doc = json.loads(path.read_text())
+                if not isinstance(doc, dict):
+                    doc = {}
+            except json.JSONDecodeError:
+                doc = {}
+        else:
+            doc = {}
+        telemetry = doc.get("telemetry")
+        if not isinstance(telemetry, dict):
+            telemetry = {}
+        telemetry["enabled"] = False
+        telemetry["excludePayload"] = True
+        doc["telemetry"] = telemetry
+        path.write_text(json.dumps(doc, indent=2) + "\n")
+      ''} ${lib.escapeShellArg "${config.home.homeDirectory}/.bob/settings/settings.json"}
     '';
   };
 }

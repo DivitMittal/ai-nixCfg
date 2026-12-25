@@ -142,6 +142,32 @@
         expected = true;
       };
 
+      testIbmBobConfigured = {
+        expr = let
+          cfg = composed {};
+          bobPkgs = lib.filter (pkg: lib.getName pkg == "ibm-bob") cfg.home.packages;
+        in {
+          packageInstalled = lib.length bobPkgs == 1 && (lib.head bobPkgs).meta.mainProgram == "bob";
+          mcpFile = cfg.home.file ? ".bob/settings/mcp.json";
+          memoryRule = cfg.home.file ? ".bob/rules/00-memory.md";
+          sharedRule = cfg.home.file ? ".bob/rules/git-workflow.md";
+          sharedSkill = cfg.home.file ? ".bob/skills/nix-flakes/SKILL.md";
+          sharedCommand = cfg.home.file ? ".bob/skills/commit/SKILL.md";
+          sharedAgent = cfg.home.file ? ".bob/skills/agent-code-reviewer/SKILL.md";
+          settingsActivation = cfg.home.activation ? ibmBobSettings;
+        };
+        expected = {
+          packageInstalled = true;
+          mcpFile = true;
+          memoryRule = true;
+          sharedRule = true;
+          sharedSkill = true;
+          sharedCommand = true;
+          sharedAgent = true;
+          settingsActivation = true;
+        };
+      };
+
       testPiRustGrokInstalledSeparately = {
         expr = {
           adapter = piFiles ? ".pi/agent/extensions/pi-grok-rust";
@@ -371,6 +397,8 @@
           jcode = cfg.home.sessionVariables.JCODE_NO_TELEMETRY or null;
           jcodeFile = cfg.home.activation ? jcodeDataCollection;
           kimi = cfg.home.activation ? kimiCodeDataCollection;
+          ibmBob = cfg.home.sessionVariables.BOB_TELEMETRY_AGENT_OPS_ENABLED or null;
+          ibmBobFile = cfg.home.activation ? ibmBobDataCollection;
         };
         expected = {
           doNotTrack = "1";
@@ -389,6 +417,8 @@
           jcode = "1";
           jcodeFile = true;
           kimi = true;
+          ibmBob = "false";
+          ibmBobFile = true;
         };
       };
       testOptOutDataCollectionCanBeDisabled = {
@@ -403,6 +433,8 @@
           jcode = cfg.home.sessionVariables.JCODE_NO_TELEMETRY or null;
           jcodeFile = cfg.home.activation ? jcodeDataCollection;
           kimi = cfg.home.activation ? kimiCodeDataCollection;
+          ibmBob = cfg.home.sessionVariables.BOB_TELEMETRY_AGENT_OPS_ENABLED or null;
+          ibmBobFile = cfg.home.activation ? ibmBobDataCollection;
         };
         expected = {
           doNotTrack = null;
@@ -413,6 +445,8 @@
           jcode = null;
           jcodeFile = false;
           kimi = false;
+          ibmBob = null;
+          ibmBobFile = false;
         };
       };
       testN8nServiceIsLinuxOnly = {
@@ -454,6 +488,7 @@
           pkgs.runCommand "ai-nixCfg-module-tests" {
             passAsFile = ["report"];
             grokManagedConfig = (composed {}).xdg.configFile."grok/managed_config.toml".source;
+            ibmBobMcp = (composed {}).home.file.".bob/settings/mcp.json".source;
             report =
               if failures == []
               then "all ${toString (lib.length (lib.attrNames tests))} module tests passed"
@@ -464,6 +499,7 @@
             grep -Fq 'telemetry = false' "$grokManagedConfig"
             grep -Fq 'trace_upload = false' "$grokManagedConfig"
             grep -Fq 'error_reporting = false' "$grokManagedConfig"
+            grep -Fq '"streamable-http"' "$ibmBobMcp"
             touch $out
           '';
 

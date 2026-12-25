@@ -154,7 +154,7 @@ Or import specific subsets by path:
 
 | Layer | Contents |
 |-------|----------|
-| **Coding assistants** | Claude Code, Codex, Copilot CLI, OpenCode, Crush, Antigravity CLI, Pi, plus commands/skills/agents/rules from `_common` |
+| **Coding assistants** | Claude Code, Codex, Copilot CLI, OpenCode, Crush, Antigravity CLI, IBM Bob (`bob`), Pi, plus commands/skills/agents/rules from `_common` |
 | **Companion tools** | `cliproxyapi-plus`, `ccusage`, `ccstatusline`, `gnhf` |
 | **LLM CLI tools** | `aichat` (OpenRouter model zoo), `fabric-ai` |
 | **VCS tools** | `geminicommit`, `aicommit2`, `lumen` |
@@ -211,6 +211,7 @@ Each tool under `config/home/harnesses/<tool>/` follows the same shape:
 | OpenCode | ✓ providers (Antigravity + Google) | ✓ | – | – | ✓ (`antigravity-auth`, `beads`, `pty`) | – | context (memory + rules) |
 | Crush | ✓ | ✓ | ✓ | – | – | – | commands |
 | Antigravity CLI | ✓ | ✓ | – | – | – | – | commands |
+| IBM Bob (`bob`) | ✓ (`settings.json` merge) | ✓ (`mcp.json`) | – | – | – | – | rules + skills + commands + agents |
 | Pi | ✓ | – | – | – | 14 extensions (bash-blacklist, codex-fast, fetch, lsp, plan-mode, …) | – | rules + skills + prompt templates |
 
 ### Claude Code Hooks
@@ -444,6 +445,7 @@ Messaging tools are installed as launchers by `config/home/messaging.nix`, witho
 | Crush | `crush/mcp.nix` | Native MCP |
 | OpenCode | `opencode/mcp.nix` | Native MCP via `mcp` block |
 | Antigravity CLI | `antigravity-cli/mcp.nix` | Native MCP |
+| IBM Bob | `ibm-bob/mcp.nix` | Translates `programs.mcp.servers` (`http` → `streamable-http`) to `~/.bob/settings/mcp.json` |
 
 ______________________________________________________________________
 
