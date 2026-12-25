@@ -1,4 +1,5 @@
 {
+  config,
   lib,
   pkgs,
   ai-nixCfg,
@@ -7,6 +8,8 @@
 }: let
   customPkgs = ai-nixCfg.packages.${pkgs.stdenvNoCC.hostPlatform.system};
 in {
+  home.sessionVariables.WACLI_STORE_DIR = "${config.xdg.stateHome}/wacli";
+
   ## Messaging tools act on personal accounts and pass other people's messages
   ## to agents, so the MCP servers are launchers on PATH rather than entries in
   ## programs.mcp.servers: register one per tool once you've logged in, e.g.

@@ -8,6 +8,8 @@
   proxy = config.programs.cliproxyapi;
   common = import ../_common {inherit lib;};
   jcode = ai-nixCfg.packages.${pkgs.stdenvNoCC.hostPlatform.system}.jcode;
+  jcodeHome = config.home.sessionVariables.JCODE_HOME or "${config.home.homeDirectory}/.jcode";
+  jcodeHomeRel = lib.removePrefix "${config.home.homeDirectory}/" jcodeHome;
 
   ## Rex (built on libghostty) supports Kitty graphics, but jcode picks its
   ## image protocol from terminal names (kitty, ghostty, WezTerm, iTerm2) and
@@ -31,7 +33,7 @@
     passthru = {inherit (jcode) version;};
   };
 in {
-  home.file.".jcode/skills/pocock/SKILL.md".text =
+  home.file."${jcodeHomeRel}/skills/pocock/SKILL.md".text =
     common.lib.mkYamlFrontmatter common.skills.skillMeta.pocock
     + common.skills.readSkill "pocock";
 

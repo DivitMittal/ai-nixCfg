@@ -105,10 +105,13 @@ in {
     };
 
     ## Jcode's opt-out file. The env var above is enough on its own.
-    home.activation.jcodeDataCollection = lib.hm.dag.entryAfter ["writeBoundary"] ''
-      run ${pkgs.coreutils}/bin/mkdir -p ${lib.escapeShellArg "${config.home.homeDirectory}/.jcode"}
-      run ${pkgs.coreutils}/bin/touch ${lib.escapeShellArg "${config.home.homeDirectory}/.jcode/no_telemetry"}
-    '';
+    home.activation.jcodeDataCollection = let
+      jcodeHome = config.home.sessionVariables.JCODE_HOME or "${config.home.homeDirectory}/.jcode";
+    in
+      lib.hm.dag.entryAfter ["writeBoundary"] ''
+        run ${pkgs.coreutils}/bin/mkdir -p ${lib.escapeShellArg jcodeHome}
+        run ${pkgs.coreutils}/bin/touch ${lib.escapeShellArg "${jcodeHome}/no_telemetry"}
+      '';
 
     home.activation.kimiCodeDataCollection = lib.hm.dag.entryAfter ["writeBoundary"] ''
       run ${lib.getExe (pkgs.python3.withPackages (ps: [ps.tomlkit]))} ${pkgs.writeText "kimi-code-telemetry.py" ''

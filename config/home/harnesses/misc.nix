@@ -9,7 +9,8 @@
   customPkgs = ai-nixCfg.packages.${pkgs.stdenvNoCC.hostPlatform.system};
   isX86Darwin = pkgs.stdenvNoCC.hostPlatform.system == "x86_64-darwin";
   activeTools = {
-    inherit (customPkgs) jcode zoetrope zehn showagent cursor-agent;
+    # jcode is installed (wrapped for Rex) by programs.jcode in harnesses/jcode/setup.nix.
+    inherit (customPkgs) zoetrope zehn showagent cursor-agent;
     grok =
       if isX86Darwin
       ## Prefer Grok's self-updating native binary so auth refresh never waits

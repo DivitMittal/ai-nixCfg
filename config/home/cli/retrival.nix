@@ -1,4 +1,5 @@
 {
+  config,
   lib,
   pkgs,
   ai-nixCfg,
@@ -8,6 +9,8 @@
   customPkgs = ai-nixCfg.packages.${pkgs.stdenvNoCC.hostPlatform.system};
   isX86Darwin = pkgs.stdenvNoCC.hostPlatform.system == "x86_64-darwin";
 in {
+  home.sessionVariables.DOLT_ROOT_PATH = "${config.xdg.dataHome}/dolt";
+
   home.packages = lib.attrsets.attrValues ({
       ## codegraph — semantic code intelligence for AI coding agents.
       ## llm-agents.nix has no x86_64-darwin packages; codegraph is
