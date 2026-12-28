@@ -60,6 +60,23 @@ class ActivationTests(unittest.TestCase):
         self.overlay.write_text("")
         module.apply(self.overlay, self.target, manage_providers=True)
         self.assertEqual(dict(tomlkit.parse(self.target.read_text())["providers"]), {})
+        first = self.target.read_bytes()
+        module.apply(self.overlay, self.target, manage_providers=True)
+        self.assertEqual(self.target.read_bytes(), first)
+
+    def test_authoritative_after_array_of_tables_does_not_stack_blank_lines(self):
+        self.target.write_text(
+            '[[launch_hotkeys.entries]]\nchord = "cmd+;"\n\n'
+            '[providers.cliproxy]\nbase_url = "http://t3:8317/v1"\n'
+            'model_catalog = true\n'
+        )
+        original = self.target.read_bytes()
+        stamp = self.target.stat().st_mtime_ns
+        for _ in range(3):
+            module.apply(self.overlay, self.target, manage_providers=True)
+        self.assertEqual(self.target.read_bytes(), original)
+        self.assertEqual(self.target.stat().st_mtime_ns, stamp)
+        self.assertNotIn("\n\n\n", self.target.read_text())
 
     def test_invalid_overlay_does_not_modify_target(self):
         before = self.target.read_bytes()
