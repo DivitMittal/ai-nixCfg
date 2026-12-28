@@ -455,3 +455,10 @@ src.github_tag = "ComposioHQ/composio"
 src.include_regex = "^@composio/cli@[0-9]+\\.[0-9]+\\.[0-9]+$"
 src.prefix = "@composio/cli@"
 fetch.url = "https://github.com/ComposioHQ/composio/releases/download/%40composio%2Fcli%40$ver/composio-darwin-aarch64.tar.xz"
+
+# duetforge — Rust engine for Claude Duet (CLI, local HTTP/SSE/Responses server,
+# CDP browser bridge, and stdio MCP server). Untagged, so track the default branch.
+[duetforge]
+src.git = "https://github.com/flaviomartil/duetforge"
+fetch.github = "flaviomartil/duetforge"
+cargo_lock = ["Cargo.lock"]
