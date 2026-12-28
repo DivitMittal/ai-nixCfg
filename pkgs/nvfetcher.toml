@@ -436,3 +436,36 @@ fetch.url = "https://github.com/ComposioHQ/composio/releases/download/%40composi
 src.git = "https://github.com/flaviomartil/duetforge"
 fetch.github = "flaviomartil/duetforge"
 cargo_lock = ["Cargo.lock"]
+
+# treg — tool catalog and credential proxy CLI (Go, CGO_ENABLED=0 static binary).
+# Prebuilt release archives per platform; beta releases are excluded.
+[treg-x86_64-linux]
+src.github = "superdesigndev/treg"
+src.prefix = "v"
+src.exclude_regex = "-beta|-rc|alpha"
+fetch.url = "https://github.com/superdesigndev/treg/releases/download/v$ver/treg_$ver_linux_amd64.tar.gz"
+
+[treg-aarch64-linux]
+src.github = "superdesigndev/treg"
+src.prefix = "v"
+src.exclude_regex = "-beta|-rc|alpha"
+fetch.url = "https://github.com/superdesigndev/treg/releases/download/v$ver/treg_$ver_linux_arm64.tar.gz"
+
+[treg-x86_64-darwin]
+src.github = "superdesigndev/treg"
+src.prefix = "v"
+src.exclude_regex = "-beta|-rc|alpha"
+fetch.url = "https://github.com/superdesigndev/treg/releases/download/v$ver/treg_$ver_darwin_amd64.tar.gz"
+
+[treg-aarch64-darwin]
+src.github = "superdesigndev/treg"
+src.prefix = "v"
+src.exclude_regex = "-beta|-rc|alpha"
+fetch.url = "https://github.com/superdesigndev/treg/releases/download/v$ver/treg_$ver_darwin_arm64.tar.gz"
+
+# treg-skills — release tag carries .claude-plugin/marketplace.json, plugins/treg
+# (skill + hosted MCP server config), and plugins/workflows/*.
+[treg-skills]
+src.github = "superdesigndev/treg"
+src.exclude_regex = "-beta|-rc|alpha"
+fetch.github = "superdesigndev/treg"

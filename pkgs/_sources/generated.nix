@@ -583,6 +583,49 @@
       sha256 = "sha256-6PwNGgvt/Sa6TZYmfqsMk731Q2pzgDvpRVGvG/93bB4=";
     };
   };
+  treg-aarch64-darwin = {
+    pname = "treg-aarch64-darwin";
+    version = "1.4.0";
+    src = fetchurl {
+      url = "https://github.com/superdesigndev/treg/releases/download/v1.4.0/treg_1.4.0_darwin_arm64.tar.gz";
+      sha256 = "sha256-i8klPGnMTfDTfrRfhQTJoKz4PPXHzk9HRELH7wOPxHg=";
+    };
+  };
+  treg-aarch64-linux = {
+    pname = "treg-aarch64-linux";
+    version = "1.4.0";
+    src = fetchurl {
+      url = "https://github.com/superdesigndev/treg/releases/download/v1.4.0/treg_1.4.0_linux_arm64.tar.gz";
+      sha256 = "sha256-13zEHznxE4H3AZ0OtbAKeXYr1N4ldS5BFArghBaJoKI=";
+    };
+  };
+  treg-skills = {
+    pname = "treg-skills";
+    version = "v1.4.0";
+    src = fetchFromGitHub {
+      owner = "superdesigndev";
+      repo = "treg";
+      rev = "v1.4.0";
+      fetchSubmodules = false;
+      sha256 = "sha256-d1YI0xezjwi/9UwgL/AYON5bugH1fCqUyj+mql698GI=";
+    };
+  };
+  treg-x86_64-darwin = {
+    pname = "treg-x86_64-darwin";
+    version = "1.4.0";
+    src = fetchurl {
+      url = "https://github.com/superdesigndev/treg/releases/download/v1.4.0/treg_1.4.0_darwin_amd64.tar.gz";
+      sha256 = "sha256-jypVV7+9qwLEtwmteHeEdMDaLlp9H6dZFDn2F+SqZYA=";
+    };
+  };
+  treg-x86_64-linux = {
+    pname = "treg-x86_64-linux";
+    version = "1.4.0";
+    src = fetchurl {
+      url = "https://github.com/superdesigndev/treg/releases/download/v1.4.0/treg_1.4.0_linux_amd64.tar.gz";
+      sha256 = "sha256-vDB2BLCU06gSt08W5ruO5OIWECZ6JjvBdieyWKClGa4=";
+    };
+  };
   wacli-aarch64-darwin = {
     pname = "wacli-aarch64-darwin";
     version = "0.31.0";

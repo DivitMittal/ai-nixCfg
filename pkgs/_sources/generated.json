@@ -1075,6 +1075,87 @@
         },
         "version": "v0.19.0"
     },
+    "treg-aarch64-darwin": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "treg-aarch64-darwin",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-i8klPGnMTfDTfrRfhQTJoKz4PPXHzk9HRELH7wOPxHg=",
+            "type": "url",
+            "url": "https://github.com/superdesigndev/treg/releases/download/v1.4.0/treg_1.4.0_darwin_arm64.tar.gz"
+        },
+        "version": "1.4.0"
+    },
+    "treg-aarch64-linux": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "treg-aarch64-linux",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-13zEHznxE4H3AZ0OtbAKeXYr1N4ldS5BFArghBaJoKI=",
+            "type": "url",
+            "url": "https://github.com/superdesigndev/treg/releases/download/v1.4.0/treg_1.4.0_linux_arm64.tar.gz"
+        },
+        "version": "1.4.0"
+    },
+    "treg-skills": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "treg-skills",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "superdesigndev",
+            "repo": "treg",
+            "rev": "v1.4.0",
+            "sha256": "sha256-d1YI0xezjwi/9UwgL/AYON5bugH1fCqUyj+mql698GI=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "v1.4.0"
+    },
+    "treg-x86_64-darwin": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "treg-x86_64-darwin",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-jypVV7+9qwLEtwmteHeEdMDaLlp9H6dZFDn2F+SqZYA=",
+            "type": "url",
+            "url": "https://github.com/superdesigndev/treg/releases/download/v1.4.0/treg_1.4.0_darwin_amd64.tar.gz"
+        },
+        "version": "1.4.0"
+    },
+    "treg-x86_64-linux": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "treg-x86_64-linux",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-vDB2BLCU06gSt08W5ruO5OIWECZ6JjvBdieyWKClGa4=",
+            "type": "url",
+            "url": "https://github.com/superdesigndev/treg/releases/download/v1.4.0/treg_1.4.0_linux_amd64.tar.gz"
+        },
+        "version": "1.4.0"
+    },
     "wacli-aarch64-darwin": {
         "cargoLock": null,
         "date": null,
