@@ -37,6 +37,11 @@ in {
     common.lib.mkYamlFrontmatter common.skills.skillMeta.pocock
     + common.skills.readSkill "pocock";
 
+  ## Without a pin, jcode picks the highest-ranked model in Copilot's catalog,
+  ## which plans without model choice reject. settings.default_model applies to
+  ## every provider, so it can't pin Copilot alone.
+  home.sessionVariables.JCODE_COPILOT_MODEL = "gpt-4.1";
+
   programs.jcode = {
     enable = true;
     package = jcodeRexAware;
