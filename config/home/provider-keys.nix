@@ -11,6 +11,7 @@
     MOONSHOT_API_KEY = "ai/moonshot.age";
     # CLIProxyAPI uses a different credential in ai/openrouter.age.
     OPENROUTER_API_KEY = "ai/openrouter-env.age";
+    TREG_TOKEN = "ai/treg.age";
     ZAI_API_KEY = "ai/zai.age";
   };
   fileFor = name: inputs.infra-nixCfg-secrets + "/secrets/${name}";

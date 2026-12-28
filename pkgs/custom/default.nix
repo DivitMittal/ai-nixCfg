@@ -21,6 +21,8 @@ in
     ibm-bob = pkgs.callPackage ./ibm-bob/package.nix {};
     spotify-library-mcp = pkgs.callPackage ./spotify-library-mcp/package.nix {inherit sources;};
     spotify-mcp-server = pkgs.callPackage ./spotify-mcp-server/package.nix {inherit sources;};
+    treg = pkgs.callPackage ./treg/package.nix {inherit sources;};
+    treg-skills = pkgs.callPackage ./treg-skills/package.nix {inherit sources;};
     wacli = pkgs.callPackage ./wacli/package.nix {inherit sources;};
     zoetrope = pkgs.callPackage ./zoetrope/package.nix {inherit sources;};
     cliproxy-antigravity = pkgs.callPackage ./cliproxy-antigravity/package.nix {inherit sources;};
