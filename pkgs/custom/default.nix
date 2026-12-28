@@ -31,7 +31,6 @@ in
     pi-durable = pkgs.callPackage ./pi-durable/package.nix {};
     showagent = pkgs.callPackage ./showagent/package.nix {inherit sources;};
     zai = pkgs.callPackage ./zai/package.nix {inherit sources;};
-    zehn = pkgs.callPackage ./zehn/package.nix {inherit sources;};
   }
   // pkgs.lib.optionalAttrs (pkgs.stdenvNoCC.hostPlatform.system == "x86_64-linux") {
     leetui = pkgs.callPackage ./leetui/package.nix {inherit sources;};

@@ -10,7 +10,7 @@
   isX86Darwin = pkgs.stdenvNoCC.hostPlatform.system == "x86_64-darwin";
   activeTools = {
     # jcode is installed (wrapped for Rex) by programs.jcode in harnesses/jcode/setup.nix.
-    inherit (customPkgs) zoetrope zehn showagent;
+    inherit (customPkgs) zoetrope showagent;
     # llm-agents.nix dropped cursor-agent; nixpkgs' cursor-cli installs the same command.
     cursor-agent =
       if isX86Darwin

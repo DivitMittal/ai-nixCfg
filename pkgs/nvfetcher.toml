@@ -382,29 +382,6 @@ fetch.url = "https://github.com/jnsahaj/lumen/releases/download/$ver/lumen-x86_6
 src.github = "jnsahaj/lumen"
 fetch.url = "https://github.com/jnsahaj/lumen/releases/download/$ver/lumen-aarch64-unknown-linux-musl.tar.gz"
 
-# zehn ships binaries only under the rolling `nightly` tag, so pin it by
-# commit (src.manual) rather than tracking version tags, whose source no
-# longer builds. Refresh the pin with `pkgs-update`.
-[zehn-x86_64-linux]
-src.manual = "nightly"
-fetch.url = "https://github.com/al3rez/zehn/releases/download/nightly/zehn-nightly-x86_64-linux.tar.gz"
-fetch.force_fetch_rev = "v0.3.0"
-
-[zehn-aarch64-linux]
-src.manual = "nightly"
-fetch.url = "https://github.com/al3rez/zehn/releases/download/nightly/zehn-nightly-aarch64-linux.tar.gz"
-fetch.force_fetch_rev = "v0.3.0"
-
-[zehn-x86_64-darwin]
-src.manual = "nightly"
-fetch.url = "https://github.com/al3rez/zehn/releases/download/nightly/zehn-nightly-x86_64-macos.tar.gz"
-fetch.force_fetch_rev = "v0.3.0"
-
-[zehn-aarch64-darwin]
-src.manual = "nightly"
-fetch.url = "https://github.com/al3rez/zehn/releases/download/nightly/zehn-nightly-aarch64-macos.tar.gz"
-fetch.force_fetch_rev = "v0.3.0"
-
 # gc-runtime-rex: Gas City's runtime provider for Rex panes (docbobo/rex-gascity).
 # Upstream ships the bare executable per platform; its pack would otherwise
 # download it at first use. Keep this version equal to the version you
