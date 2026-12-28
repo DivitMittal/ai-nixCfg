@@ -18,6 +18,49 @@ def merge(current, declared):
             current[key] = value
 
 
+def sync_table(current, declared):
+    for key in list(current.keys()):
+        if key not in declared:
+            del current[key]
+    for key, value in declared.items():
+        old = current.get(key)
+        if isinstance(old, MutableMapping) and isinstance(value, Mapping):
+            sync_table(old, value)
+        elif key not in current or type(old) is not type(value) or old != value:
+            current[key] = value
+            if isinstance(current[key], tomlkit.items.Table) and len(current) == 1:
+                current[key].trivia.indent = ""
+
+
+def set_managed_providers(current, declared):
+    # This table is authoritative, not additive: profiles and fields removed
+    # from Nix (including models/default_model) must disappear on activation.
+    # Credentials live in separate env files, which this script never opens.
+    declared_providers = declared.get("providers")
+    has_declared = isinstance(declared_providers, Mapping) and bool(declared_providers)
+    old = current.get("providers")
+
+    # Mutate in place when possible so tomlkit doesn't stack blank lines after
+    # an immediately preceding array-of-tables on every activation.
+    if has_declared and isinstance(old, MutableMapping) and old:
+        sync_table(old, declared_providers)
+        return
+
+    if (
+        not has_declared
+        and isinstance(old, tomlkit.items.Table)
+        and not old
+        and not old.is_super_table()
+    ):
+        return
+
+    current.pop("providers", None)
+    ends_with_blank_line = tomlkit.dumps(current).endswith("\n\n")
+    current["providers"] = declared_providers if has_declared else tomlkit.table()
+    if ends_with_blank_line and isinstance(current["providers"], tomlkit.items.Table):
+        current["providers"].trivia.indent = ""
+
+
 def apply(overlay, target, *, manage_providers=False):
     if target.is_symlink():
         raise ValueError(f"refusing to replace symlink {target}; use a writable file")
@@ -28,11 +71,7 @@ def apply(overlay, target, *, manage_providers=False):
     current = tomlkit.parse(original)
     declared = tomlkit.parse(overlay.read_text(encoding="utf-8"))
     if manage_providers:
-        # This table is authoritative, not additive: profiles and fields removed
-        # from Nix (including models/default_model) must disappear on activation.
-        # Credentials live in separate env files, which this script never opens.
-        current.pop("providers", None)
-        current["providers"] = declared.get("providers", tomlkit.table())
+        set_managed_providers(current, declared)
     merge(current, declared)
     rendered = tomlkit.dumps(current)
     if rendered == original:
