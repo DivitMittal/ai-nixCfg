@@ -5,7 +5,7 @@
   ...
 }: {
   perSystem = {system, ...}: let
-    ## The config sets unfree packages (e.g. zehn), so the standalone app needs an
+    ## The config sets unfree packages (e.g. pi-agent-rust), so the standalone app needs an
     ## allowUnfree pkgs — flake-parts' default perSystem pkgs has neither config
     ## nor overlays.
     ##
@@ -54,7 +54,7 @@
           home.username = username;
           home.homeDirectory = homeDir;
           home.stateVersion = "25.05";
-          ## Some configs (e.g. aichat) read $EDITOR from sessionVariables, which
+          ## Some configs (e.g. antigravity-cli, pi) read $EDITOR from sessionVariables, which
           ## the consuming host normally provides. Supply a default for the
           ## standalone app so package enumeration doesn't fault on a missing key.
           home.sessionVariables.EDITOR = lib.mkDefault "vim";

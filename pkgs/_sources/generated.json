@@ -1156,66 +1156,6 @@
         },
         "version": "v0.4.1"
     },
-    "zehn-aarch64-darwin": {
-        "cargoLock": null,
-        "date": null,
-        "extract": null,
-        "name": "zehn-aarch64-darwin",
-        "passthru": null,
-        "pinned": false,
-        "src": {
-            "name": null,
-            "sha256": "sha256-2yWzrsZyz81tc4v1XsQHtyxv/96tRtMwXbG2dsurRL4=",
-            "type": "url",
-            "url": "https://github.com/al3rez/zehn/releases/download/nightly/zehn-nightly-aarch64-macos.tar.gz"
-        },
-        "version": "nightly"
-    },
-    "zehn-aarch64-linux": {
-        "cargoLock": null,
-        "date": null,
-        "extract": null,
-        "name": "zehn-aarch64-linux",
-        "passthru": null,
-        "pinned": false,
-        "src": {
-            "name": null,
-            "sha256": "sha256-mz2X7vdK9IxvsViQpzXpokpm1QDwm6lhZQGNcU2vVDI=",
-            "type": "url",
-            "url": "https://github.com/al3rez/zehn/releases/download/nightly/zehn-nightly-aarch64-linux.tar.gz"
-        },
-        "version": "nightly"
-    },
-    "zehn-x86_64-darwin": {
-        "cargoLock": null,
-        "date": null,
-        "extract": null,
-        "name": "zehn-x86_64-darwin",
-        "passthru": null,
-        "pinned": false,
-        "src": {
-            "name": null,
-            "sha256": "sha256-aETozeAJ+IYARRcEoRJWNg2+TmJRdlZp6FTO9sMB99E=",
-            "type": "url",
-            "url": "https://github.com/al3rez/zehn/releases/download/nightly/zehn-nightly-x86_64-macos.tar.gz"
-        },
-        "version": "nightly"
-    },
-    "zehn-x86_64-linux": {
-        "cargoLock": null,
-        "date": null,
-        "extract": null,
-        "name": "zehn-x86_64-linux",
-        "passthru": null,
-        "pinned": false,
-        "src": {
-            "name": null,
-            "sha256": "sha256-mRFfpoFwmRFWp3+Iyi7xCT8+T4jxMimg68JSUe/0OhA=",
-            "type": "url",
-            "url": "https://github.com/al3rez/zehn/releases/download/nightly/zehn-nightly-x86_64-linux.tar.gz"
-        },
-        "version": "nightly"
-    },
     "zerobrew-zb-aarch64": {
         "cargoLock": null,
         "date": null,
