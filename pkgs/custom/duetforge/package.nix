@@ -17,6 +17,13 @@ in
     #    non-root DUETFORGE_HOME directory at runtime and in unit tests.
     # 2. On macOS, browser_detect.rs only probes ~/Applications and /Applications,
     #    missing Nix-profile/Home Manager browsers on PATH and in Nix app dirs.
+    # 3. Chromium CDP Network.setCookies rejects __Host-* cookies when `domain`
+    #    is set (-32602 Invalid cookie fields); pass `url` instead of `domain`.
+    # 4. duetforge-api writes camelCase `httpOnly`/`sameSite` into session.json
+    #    (Playwright storageState format), while duetforge-browser's Cookie
+    #    struct only accepted snake_case `http_only`/`same_site`. Silently
+    #    dropping `httpOnly` caused Chrome CDP to reject `__Host-Http-*`
+    #    cookies with -32602 Invalid cookie fields. Accept both via serde alias.
     postPatch = ''
       substituteInPlace crates/duetforge-cli/src/client.rs \
         --replace-fail \
@@ -77,6 +84,38 @@ in
                   _ => &["Opera.app/Contents/MacOS/Opera", "opera", "opera-stable"],
               },
           );'
+
+      substituteInPlace crates/duetforge-browser/src/cdp_driver.rs \
+        --replace-fail \
+          'fn cookie_to_param(c: &Cookie) -> CookieParam {
+          let mut p = CookieParam::new(c.name.clone(), c.value.clone());
+          p.domain = c.domain.clone();' \
+          'fn cookie_to_param(c: &Cookie) -> CookieParam {
+          let mut p = CookieParam::new(c.name.clone(), c.value.clone());
+          if c.name.starts_with("__Host-") {
+              if let Some(d) = c.domain.as_deref() {
+                  p.url = Some(format!("https://{}/", d.trim_start_matches(".")));
+              }
+          } else {
+              p.domain = c.domain.clone();
+          }'
+
+      substituteInPlace crates/duetforge-browser/src/session.rs \
+        --replace-fail \
+          '    #[serde(default, skip_serializing_if = "Option::is_none")]
+          pub http_only: Option<bool>,
+          #[serde(default, skip_serializing_if = "Option::is_none")]
+          pub secure: Option<bool>,
+          /// "Strict" | "Lax" | "None" (Playwright storage-state spelling).
+          #[serde(default, skip_serializing_if = "Option::is_none")]
+          pub same_site: Option<String>,' \
+          '    #[serde(default, alias = "httpOnly", skip_serializing_if = "Option::is_none")]
+          pub http_only: Option<bool>,
+          #[serde(default, skip_serializing_if = "Option::is_none")]
+          pub secure: Option<bool>,
+          /// "Strict" | "Lax" | "None" (Playwright storage-state spelling).
+          #[serde(default, alias = "sameSite", skip_serializing_if = "Option::is_none")]
+          pub same_site: Option<String>,'
     '';
 
     meta = {
