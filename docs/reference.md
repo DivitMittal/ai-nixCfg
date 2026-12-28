@@ -156,7 +156,7 @@ Or import specific subsets by path:
 |-------|----------|
 | **Coding assistants** | Claude Code, Codex, Copilot CLI, OpenCode, Crush, Antigravity CLI, IBM Bob (`bob`), Pi, plus commands/skills/agents/rules from `_common` |
 | **Companion tools** | `cliproxyapi-plus`, `ccusage`, `ccstatusline`, `gnhf` |
-| **LLM CLI tools** | `aichat` (OpenRouter model zoo), `fabric-ai` |
+| **LLM CLI tools** | `fabric-ai` |
 | **VCS tools** | `geminicommit`, `aicommit2`, `lumen` |
 | **Workflow / SDD** | `openspec` + `openspecui`, `n8n`, `aven`, `bead` (bd), `Beads-Viewer` (bv), `mardi-gras` |
 | **Orchestration** | `caveman`, `gascity` (gc) with the Rex runtime (`gc-runtime-rex`), `zeroshot` |
@@ -882,7 +882,6 @@ ______________________________________________________________________
 │       │   ├── hermes-agent/   # Hermes Agent setup
 │       │   └── openclaw/       # OpenClaw setup (aarch64-darwin)
 │       ├── cli/                # LLM CLI tools
-│       │   ├── aichat.nix      # Multi-provider LLM client (OpenRouter zoo)
 │       │   ├── fabric.nix      # Pattern-based AI workflows
 │       │   ├── vcs.nix         # geminicommit, aicommit2
 │       │   ├── retrival.nix    # ck, codegraph, dolt

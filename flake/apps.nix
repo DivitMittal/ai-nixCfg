@@ -54,7 +54,7 @@
           home.username = username;
           home.homeDirectory = homeDir;
           home.stateVersion = "25.05";
-          ## Some configs (e.g. aichat) read $EDITOR from sessionVariables, which
+          ## Some configs (e.g. antigravity-cli, pi) read $EDITOR from sessionVariables, which
           ## the consuming host normally provides. Supply a default for the
           ## standalone app so package enumeration doesn't fault on a missing key.
           home.sessionVariables.EDITOR = lib.mkDefault "vim";
