@@ -853,7 +853,7 @@ ______________________________________________________________________
 │   └── home/
 │       ├── codex.nix           # Skills + prompts
 │       ├── crush.nix           # MCP/LSP/permissions/commands
-│       ├── ghnf.nix            # gnhf auto-committer
+│       ├── gnhf.nix            # gnhf auto-committer
 │       ├── herdr.nix           # Terminal multiplexer for agents
 │       ├── n8n.nix             # n8n workflow automation
 │       └── talon.nix           # Talon voice programming
