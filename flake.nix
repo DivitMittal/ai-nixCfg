@@ -80,13 +80,6 @@
       # Don't follow our nixpkgs: nixos-25.11 lacks buildPythonApplication finalAttrs
       # support required by some llm-agents packages (e.g. apm).
     };
-    lumen = {
-      url = "github:jnsahaj/lumen";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        flake-utils.inputs.systems.follows = "systems";
-      };
-    };
     ## Hermes Agent (home-manager module from upstream PR #9087)
     ## Pinned to 9f3eea62 — tip (7b385468) has a missing '' in checks.nix that breaks eval
     hermes-agent-hm = {
