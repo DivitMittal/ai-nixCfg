@@ -190,6 +190,79 @@
         expr = evaluates (standalone m.crush {programs.crush.enable = true;});
         expected = true;
       };
+      testDuetforgeStandalone = {
+        expr = evaluates (standalone m.duetforge {programs.duetforge.enable = true;});
+        expected = true;
+      };
+      testDuetforgeInComposedConfig = {
+        expr = let
+          cfg = composed {};
+        in {
+          enable = cfg.programs.duetforge.enable;
+          mainProgram = cfg.programs.duetforge.package.meta.mainProgram;
+          homeVar = cfg.home.sessionVariables.DUETFORGE_HOME;
+          portVar = cfg.home.sessionVariables.DUETFORGE_PORT;
+          endpoint = cfg.programs.duetforge.endpoint;
+          mcpRegistered = cfg.programs.mcp.servers ? duetforge;
+          launchd = cfg.launchd.agents ? duetforge && cfg.launchd.agents.duetforge.enable;
+          systemd = cfg.systemd.user.services ? duetforge;
+        };
+        expected = {
+          enable = true;
+          mainProgram = "duetforge";
+          homeVar = "${(composed {}).xdg.stateHome}/duetforge";
+          portVar = "8788";
+          endpoint = "http://127.0.0.1:8788";
+          mcpRegistered = false;
+          launchd = false;
+          systemd = false;
+        };
+      };
+      testDuetforgeOptInMcpAndService = {
+        expr = let
+          cfg = standalone m.duetforge {
+            programs.duetforge = {
+              enable = true;
+              port = 9001;
+              mcp = {
+                enable = true;
+                compat = true;
+              };
+              service = {
+                enable = true;
+                apiProduct = true;
+              };
+            };
+          };
+        in {
+          endpoint = cfg.programs.duetforge.endpoint;
+          mcpArgs = cfg.programs.mcp.servers.duetforge.args;
+          mcpType = cfg.programs.mcp.servers.duetforge.type;
+          launchd = cfg.launchd.agents ? duetforge && cfg.launchd.agents.duetforge.enable;
+          systemd = cfg.systemd.user.services ? duetforge;
+        };
+        expected = {
+          endpoint = "http://127.0.0.1:9001";
+          mcpArgs = ["mcp" "--compat"];
+          mcpType = "stdio";
+          launchd = isDarwin;
+          systemd = isLinux;
+        };
+      };
+      testDuetforgeServiceAndMcpNeedPackage = {
+        expr = failedAssertions m.duetforge {
+          programs.duetforge = {
+            enable = true;
+            package = null;
+            service.enable = true;
+            mcp.enable = true;
+          };
+        };
+        expected = [
+          "programs.duetforge.service.enable requires programs.duetforge.package to be non-null."
+          "programs.duetforge.mcp.enable requires programs.duetforge.package to be non-null."
+        ];
+      };
       testN8nStandalone = {
         expr = evaluates (standalone m.n8n {
           programs.n8n.enable = true;

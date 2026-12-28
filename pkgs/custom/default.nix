@@ -6,6 +6,7 @@ in
     aven = pkgs.callPackage ./aven/package.nix {inherit sources;};
     composio-cli = pkgs.callPackage ./composio-cli/package.nix {inherit sources;};
     discrawl = pkgs.callPackage ./discrawl/package.nix {inherit sources;};
+    duetforge = pkgs.callPackage ./duetforge/package.nix {inherit sources;};
     elevenlabs-cli = pkgs.callPackage ./elevenlabs-cli/package.nix {inherit sources;};
     elevenlabs-skills = pkgs.callPackage ./elevenlabs-skills/package.nix {inherit sources;};
     flow-music-mcp = pkgs.callPackage ./flow-music-mcp/package.nix {inherit sources;};

@@ -359,6 +359,32 @@
         },
         "version": "0.25.2"
     },
+    "duetforge": {
+        "cargoLock": {
+            "Cargo.lock": [
+                "sha256-4GjNjGdzlsnTMBDEDusfoAcw16DmrX1VfMDnDkVgkK0=/Cargo.lock",
+                {}
+            ]
+        },
+        "date": "2026-12-16",
+        "extract": null,
+        "name": "duetforge",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "flaviomartil",
+            "repo": "duetforge",
+            "rev": "85c5a92087b89ee49e8d43e53583186273c5a8fb",
+            "sha256": "sha256-4GjNjGdzlsnTMBDEDusfoAcw16DmrX1VfMDnDkVgkK0=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "85c5a92087b89ee49e8d43e53583186273c5a8fb"
+    },
     "elevenlabs-cli-aarch64-darwin": {
         "cargoLock": null,
         "date": null,

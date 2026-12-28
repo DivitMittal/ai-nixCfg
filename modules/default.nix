@@ -10,14 +10,23 @@
       _module.args.talon-nix = inputs.talon-nix;
       _module.args.talon-community = inputs.talon-community;
       imports = [(inputs.import-tree ./home)];
-      # Nixpkgs has no jcode. The selective module sets this too; the default
-      # import must, or programs.jcode.enable fails to find a package.
+      # Nixpkgs has no duetforge or jcode. Selective modules set these too; the
+      # default import must as well, or enabling them fails to find a package.
+      programs.duetforge.package = lib.mkDefault inputs.self.packages.${pkgs.stdenvNoCC.hostPlatform.system}.duetforge;
       programs.jcode.package = lib.mkDefault inputs.self.packages.${pkgs.stdenvNoCC.hostPlatform.system}.jcode;
     };
 
     ## Individual imports (for selective usage)
     codex = import ./home/codex.nix;
     crush = import ./home/crush.nix;
+    duetforge = {
+      lib,
+      pkgs,
+      ...
+    }: {
+      imports = [./home/duetforge.nix];
+      programs.duetforge.package = lib.mkDefault inputs.self.packages.${pkgs.stdenvNoCC.hostPlatform.system}.duetforge;
+    };
     jcode = {
       lib,
       pkgs,
