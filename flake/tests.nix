@@ -193,6 +193,9 @@
       testN8nStandalone = {
         expr = evaluates (standalone m.n8n {
           programs.n8n.enable = true;
+          # nixpkgs' n8n builds with a pnpm it marks insecure, so it doesn't
+          # evaluate. The shipped config wraps the published CLI as well.
+          programs.n8n.package = pkgs.writeShellScriptBin "n8n" "";
           programs.n8n.service.enable = false;
         });
         expected = true;

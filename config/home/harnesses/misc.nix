@@ -10,7 +10,12 @@
   isX86Darwin = pkgs.stdenvNoCC.hostPlatform.system == "x86_64-darwin";
   activeTools = {
     # jcode is installed (wrapped for Rex) by programs.jcode in harnesses/jcode/setup.nix.
-    inherit (customPkgs) zoetrope zehn showagent cursor-agent;
+    inherit (customPkgs) zoetrope zehn showagent;
+    # llm-agents.nix dropped cursor-agent; nixpkgs' cursor-cli installs the same command.
+    cursor-agent =
+      if isX86Darwin
+      then customPkgs.cursor-agent
+      else pkgs.cursor-cli;
     grok =
       if isX86Darwin
       ## Prefer Grok's self-updating native binary so auth refresh never waits
