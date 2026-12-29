@@ -2,10 +2,10 @@
   lib,
   pkgs,
 }: let
-  coding = ../config/home/coding;
-  claude = (import (coding + "/claude/common.nix") {inherit lib;}).programs.claude-code;
-  codex = (import (coding + "/codex/common.nix") {inherit lib;}).programs.codex;
-  inherit (import (coding + "/_common/commands") {inherit lib;}) commandMeta;
+  harnesses = ../config/home/harnesses;
+  claude = (import (harnesses + "/claude/common.nix") {inherit lib;}).programs.claude-code;
+  codex = (import (harnesses + "/codex/common.nix") {inherit lib;}).programs.codex;
+  inherit (import (harnesses + "/_common/commands") {inherit lib;}) commandMeta;
   # Project slash commands require a string for argument-hint, including bracketed hints.
   claudeCommands = lib.mapAttrs (name: content: let
     hint = commandMeta.${name}.argument-hint or null;
@@ -14,8 +14,8 @@
     then content
     else lib.replaceStrings ["argument-hint: ${hint}\n"] ["argument-hint: ${builtins.toJSON hint}\n"] content)
   claude.commands;
-  deny = ((import (coding + "/claude/permissions.nix") {}).programs.claude-code.settings.permissions).deny;
-  deepwiki = import (coding + "/_common/deepwiki.nix");
+  deny = (import (harnesses + "/claude/permissions.nix") {}).programs.claude-code.settings.permissions.deny;
+  deepwiki = import (harnesses + "/_common/deepwiki.nix");
   json = pkgs.formats.json {};
   file = name: text: {
     inherit name;
@@ -26,7 +26,15 @@
     In a prepared cloud worker, load the toolchain in Bash with
     `source "$HOME/.local/state/ai-nixcfg-cloud/env"`.
   '';
-  portableSkills = builtins.removeAttrs codex.skills ["herdr"];
+  # Allowlist cloud-portable skills; local-only skills (e.g. aven, herdr, pocock)
+  # depend on host tools or home-manager paths unavailable in cloud workers.
+  portableSkillNames = [
+    "conventional-commits"
+    "home-manager-modules"
+    "nix-flakes"
+  ];
+  portableCodexSkills = lib.getAttrs portableSkillNames codex.skills;
+  portableClaudeSkills = lib.getAttrs portableSkillNames claude.skills;
   settings = json.generate "claude-settings.json" {
     permissions = {inherit deny;};
     hooks.SessionStart = [
@@ -34,7 +42,7 @@
         hooks = [
           {
             type = "command";
-            command = ''bash "$CLAUDE_PROJECT_DIR/.claude/ai-nixcfg-session.sh"'';
+            command = ''bash "''${CLAUDE_PROJECT_DIR:-.}/.claude/ai-nixcfg-session.sh"'';
             timeout = 10;
           }
         ];
@@ -71,9 +79,9 @@ in
         path = json.generate "cursor-deepwiki.json" {inherit (deepwiki) url;};
       }
     ]
-    ++ textFiles "codex/.agents/skills/" "/SKILL.md" portableSkills
-    ++ textFiles "cursor/.cursor/skills/" "/SKILL.md" portableSkills
-    ++ textFiles "claude/.claude/skills/" "/SKILL.md" (builtins.removeAttrs claude.skills ["herdr"])
+    ++ textFiles "codex/.agents/skills/" "/SKILL.md" portableCodexSkills
+    ++ textFiles "cursor/.cursor/skills/" "/SKILL.md" portableCodexSkills
+    ++ textFiles "claude/.claude/skills/" "/SKILL.md" portableClaudeSkills
     ++ textFiles "claude/.claude/agents/" ".md" claude.agents
     ++ textFiles "claude/.claude/commands/" ".md" claudeCommands
   )

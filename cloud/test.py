@@ -157,10 +157,49 @@ ln -s "$HOME/result" "$2"
     def test_failed_refresh_preserves_active_profile(self):
         result = self.provision("claude", REVISION)
         self.assertEqual(result.returncode, 0, result.stderr)
+        sentinel = "# sentinel-env\n"
+        (self.state / "env").write_text(sentinel)
         result = self.provision("claude", "b" * 40, TEST_BUILD_STATUS="1")
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("Pinned flake build failed", result.stderr)
         self.assertEqual((self.state / "current/revision").read_text().strip(), REVISION)
+        self.assertEqual((self.state / "env").read_text(), sentinel)
+
+        (self.result / "bin/nix").unlink()
+        result = self.provision("claude", "c" * 40)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("verification failed", result.stderr)
+        self.assertEqual((self.state / "current/revision").read_text().strip(), REVISION)
+        self.assertEqual((self.state / "env").read_text(), sentinel)
+
+    def test_env_file_posix_and_bash_compatible(self):
+        result = self.provision("codex", REVISION)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        (self.state / "single-user").touch()
+        env_file = self.state / "env"
+        for shell in ("sh", "bash"):
+            output = subprocess.check_output(
+                [
+                    shell,
+                    "-c",
+                    '. "$1"; . "$1"; printf "%s\\n---\\n%s\\n---\\n%s" "$PATH" "$NIX_REMOTE" "$NIX_CONFIG"',
+                    shell,
+                    str(env_file),
+                ],
+                env={"HOME": str(self.root), "PATH": "/usr/bin:/bin"},
+                text=True,
+            )
+            path_val, remote_val, nix_config = output.split("\n---\n")
+            expected_bin = f"{self.state}/current/bin"
+            self.assertTrue(path_val.startswith(f"{expected_bin}:"), f"{shell}: {path_val}")
+            self.assertEqual(path_val.split(":").count(expected_bin), 1)
+            self.assertEqual(remote_val, "local")
+            self.assertNotIn("$", nix_config)
+            self.assertNotIn("\\n", nix_config)
+            lines = nix_config.splitlines()
+            self.assertEqual(lines.count("extra-experimental-features = nix-command flakes"), 1)
+            self.assertEqual(lines.count("build-users-group ="), 1)
+            self.assertEqual(lines.count("sandbox = false"), 1)
 
     def test_permissions_and_missing_tools(self):
         result = self.provision("codex", REVISION, TEST_PING_STATUS="1")
@@ -171,6 +210,52 @@ ln -s "$HOME/result" "$2"
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("verification failed", result.stderr)
         self.assertFalse((self.state / "current").exists())
+        self.assertFalse((self.state / "env").exists())
+
+    def test_artifact_import_success_https_and_local_file(self):
+        store_path = f"/nix/store/{'a' * 32}-cloud-agent-core"
+        body = b"FAKE-NIX-EXPORT-STREAM\n"
+        payload = gzip.compress(
+            f"ai-nixcfg-cloud-v1 {REVISION} x86_64-linux core {store_path}\n".encode() + body
+        )
+        digest = hashlib.sha256(payload).hexdigest()
+        closure_file = self.root / "closure.gz"
+        closure_file.write_bytes(payload)
+        self.stub(
+            "nix-store",
+            """
+case "$1" in
+  --import) cat > "$HOME/imported.bin" ;;
+  --realise)
+    output=$2
+    while [[ $1 != --add-root ]]; do shift; done
+    printf '%s\\n' "$output" > "$HOME/realised.txt"
+    ln -s "$HOME/result" "$2"
+    ;;
+  *) exit 99 ;;
+esac
+""",
+        )
+        self.stub("curl", 'while [[ $1 != --output ]]; do shift; done; cp "$HOME/closure.gz" "$2"')
+
+        https_result = self.provision("claude", REVISION, "core", "https://example.invalid/cloud.gz", digest)
+        self.assertEqual(https_result.returncode, 0, https_result.stderr)
+        self.assertEqual((self.root / "imported.bin").read_bytes(), body)
+        self.assertEqual((self.root / "realised.txt").read_text().strip(), store_path)
+        self.assertEqual((self.state / "current/revision").read_text().strip(), REVISION)
+
+        # Fresh generation via local absolute file path (no curl needed).
+        rev2 = "d" * 40
+        payload2 = gzip.compress(
+            f"ai-nixcfg-cloud-v1 {rev2} x86_64-linux core {store_path}\n".encode() + body
+        )
+        digest2 = hashlib.sha256(payload2).hexdigest()
+        local_file = self.root / "local-closure.gz"
+        local_file.write_bytes(payload2)
+        self.stub("curl", "exit 7")
+        local_result = self.provision("codex", rev2, "core", str(local_file), digest2)
+        self.assertEqual(local_result.returncode, 0, local_result.stderr)
+        self.assertEqual((self.state / "current/revision").read_text().strip(), rev2)
 
     def test_artifact_failure_modes(self):
         url = "https://example.invalid/cloud.gz"
@@ -179,13 +264,53 @@ ln -s "$HOME/result" "$2"
         self.stub("curl", 'while [[ $1 != --output ]]; do shift; done; printf garbage > "$2"')
         result = self.provision("claude", REVISION, "core", url, "0" * 64)
         self.assertIn("SHA-256 verification failed", result.stderr)
+        empty_payload = gzip.compress(b"")
+        (self.root / "payload").write_bytes(empty_payload)
+        self.stub("curl", 'while [[ $1 != --output ]]; do shift; done; cp "$HOME/payload" "$2"')
+        result = self.provision("claude", REVISION, "core", url, hashlib.sha256(empty_payload).hexdigest())
+        self.assertIn("Closure metadata does not match", result.stderr)
+        self.assertNotEqual(result.returncode, 0)
         payload = gzip.compress(b"ai-nixcfg-cloud-v1 wrong x86_64-linux core /nix/store/test\n")
         (self.root / "payload").write_bytes(payload)
-        self.stub("curl", 'while [[ $1 != --output ]]; do shift; done; cp "$HOME/payload" "$2"')
         result = self.provision("claude", REVISION, "core", url, hashlib.sha256(payload).hexdigest())
         self.assertIn("Closure metadata does not match", result.stderr)
         self.assertNotEqual(result.returncode, 0)
         self.assertFalse((self.state / "current").exists())
+
+    def test_render_setup_script(self):
+        repo = self.root / "repo"
+        (repo / "cloud").mkdir(parents=True)
+        shutil.copy2(CLOUD / "bootstrap.sh", repo / "cloud/bootstrap.sh")
+        shutil.copy2(CLOUD / "render-setup.sh", repo / "cloud/render-setup.sh")
+        git_env = dict(
+            self.env,
+            GIT_AUTHOR_NAME="Test",
+            GIT_AUTHOR_EMAIL="test@example.invalid",
+            GIT_COMMITTER_NAME="Test",
+            GIT_COMMITTER_EMAIL="test@example.invalid",
+        )
+        subprocess.run(["git", "init", "-q"], cwd=repo, env=git_env, check=True)
+        subprocess.run(["git", "add", "cloud"], cwd=repo, env=git_env, check=True)
+        subprocess.run(["git", "commit", "-q", "-m", "init"], cwd=repo, env=git_env, check=True)
+        sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo, env=git_env, text=True).strip()
+
+        rendered = subprocess.check_output(
+            ["bash", str(repo / "cloud/render-setup.sh"), "codex", sha, "core"],
+            env=git_env,
+            text=True,
+        )
+        self.assertTrue(rendered.startswith("#!/usr/bin/env bash\n"))
+        self.assertIn(f"# Generated from ai-nixCfg {sha}\n", rendered)
+        self.assertIn(f"set -- codex {sha} core\n", rendered)
+
+        bad = subprocess.run(
+            ["bash", str(repo / "cloud/render-setup.sh"), "codex", "not-a-sha", "core"],
+            env=git_env,
+            capture_output=True,
+            text=True,
+        )
+        self.assertNotEqual(bad.returncode, 0)
+        self.assertIn("Git commit SHA", bad.stderr)
 
     def test_missing_dependency(self):
         bash = shutil.which("bash")

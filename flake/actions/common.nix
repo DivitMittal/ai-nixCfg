@@ -16,6 +16,7 @@
           "pkgs/**"
           "modules/**"
           "config/**"
+          "cloud/**"
         ];
       };
       pull_request = push;

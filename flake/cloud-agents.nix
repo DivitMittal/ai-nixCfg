@@ -23,7 +23,7 @@ _: {
       env = pkgs.buildEnv {
         name = "cloud-agent-${profile}-bin";
         paths = builtins.attrValues tools;
-        pathsToLink = ["/bin" "/share/man"];
+        pathsToLink = ["/bin"];
       };
     in
       pkgs.runCommand "cloud-agent-${profile}" {} ''
@@ -49,6 +49,7 @@ _: {
             (pkgs.python3.withPackages (ps: [ps.pyyaml]))
             pkgs.bash
             pkgs.coreutils
+            pkgs.git
             pkgs.gzip
             pkgs.shellcheck
           ]

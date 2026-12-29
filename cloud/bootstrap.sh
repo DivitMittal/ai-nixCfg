@@ -24,8 +24,8 @@ fi
 
 need uname
 case "$(uname -s)/$(uname -m)" in
-  Linux/x86_64) system=x86_64-linux; nix_hash=eafe5042404e818505e28c5ca3d0885f3ec45c31f955489a25bb38258f87560e ;;
-  Linux/aarch64|Linux/arm64) system=aarch64-linux; nix_hash=f1cee64ae7a02330c6421924c28f597c41813f2214ff108622087d8056378b08 ;;
+  Linux/x86_64) system=x86_64-linux; nix_hash=b12ab64a291e41846b9da37b7f56eafa7683deaa267bafb2ed43440ab2f45f13 ;;
+  Linux/aarch64|Linux/arm64) system=aarch64-linux; nix_hash=1f177b572baadf8c09750028f047fe943a3615a34f3e4a43927367a1e0120801 ;;
   *) fail "Unsupported platform: $(uname -s)/$(uname -m). A 64-bit Linux worker is required." ;;
 esac
 
@@ -71,8 +71,8 @@ setup_nix() {
     fi
     [[ -d /nix && -w /nix ]] ||
       fail "Nix is unavailable and /nix is unwritable. Use a Nix-enabled base or the provider's native tools."
-    local release="nix-2.34.7-$system"
-    download "https://releases.nixos.org/nix/nix-2.34.7/$release.tar.xz" "$work/nix.tar.xz"
+    local release="nix-2.35.6-$system"
+    download "https://releases.nixos.org/nix/nix-2.35.6/$release.tar.xz" "$work/nix.tar.xz"
     verify_hash "$nix_hash" "$work/nix.tar.xz"
     tar -xJf "$work/nix.tar.xz" -C "$work"
     export NIX_REMOTE=local
@@ -105,12 +105,14 @@ import_closure() {
   fi
   verify_hash "$checksum" "$work/closure.gz"
   gzip -dc "$work/closure.gz" | (
-    read -r kind pinned arch variant output extra
+    read -r kind pinned arch variant output extra ||
+      fail "Closure metadata does not match revision, architecture, and profile"
     [[ $kind == ai-nixcfg-cloud-v1 && $pinned == "$revision" && $arch == "$system" &&
        $variant == "$profile" && $output =~ ^/nix/store/[0-9a-z]{32}-cloud-agent-$profile$ &&
        -z $extra ]] || fail "Closure metadata does not match revision, architecture, and profile"
     nix-store --import >/dev/null || fail "Cannot import closure into this Nix store"
-    nix-store --realise "$output" --add-root "$generation/result" --indirect >/dev/null
+    nix-store --realise "$output" --add-root "$generation/result" --indirect >/dev/null ||
+      fail "Cannot realise imported closure"
   )
 }
 
@@ -141,10 +143,13 @@ case ":$PATH:" in
   *) export PATH="$_ai_cloud_state/current/bin:$PATH" ;;
 esac
 if [ "${AI_NIXCFG_CLOUD_ACTIVE:-}" != "$_ai_cloud_state" ]; then
-  export NIX_CONFIG="${NIX_CONFIG:-}"$'\nextra-experimental-features = nix-command flakes'
+  export NIX_CONFIG="${NIX_CONFIG:-}
+extra-experimental-features = nix-command flakes"
   if [ -f "$_ai_cloud_state/single-user" ]; then
     export NIX_REMOTE=local
-    export NIX_CONFIG="$NIX_CONFIG"$'\nbuild-users-group =\nsandbox = false'
+    export NIX_CONFIG="$NIX_CONFIG
+build-users-group =
+sandbox = false"
     if [ -z "${NIX_SSL_CERT_FILE:-}" ] && [ -r /etc/ssl/certs/ca-certificates.crt ]; then
       export NIX_SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
     fi
@@ -153,9 +158,9 @@ if [ "${AI_NIXCFG_CLOUD_ACTIVE:-}" != "$_ai_cloud_state" ]; then
 fi
 unset _ai_cloud_state
 ENV
-mv -f "$work/env" "$state/env"
-bash "$generation/smoke.sh" "$provider" "$revision" ||
+AI_NIXCFG_CLOUD_ENV_FILE="$work/env" bash "$generation/smoke.sh" "$provider" "$revision" ||
   fail "Toolchain or provider configuration verification failed"
+mv -f "$work/env" "$state/env"
 touch "$generation/ready"
 ln -s "$generation" "$work/current"
 mv -Tf "$work/current" "$state/current"

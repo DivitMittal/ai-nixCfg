@@ -24,7 +24,7 @@ case "$provider" in
 esac
 [[ -s "$bundle/config/$provider/$instruction" ]]
 [[ -s "$bundle/config/$provider/$skills/nix-flakes/SKILL.md" ]]
-[[ -s "$state/env" ]]
+[[ -s "${AI_NIXCFG_CLOUD_ENV_FILE:-$state/env}" ]]
 printf 'Verified %s at ai-nixCfg %s\n' "$provider" "$revision"
 
 if [[ -n ${3:-} ]]; then

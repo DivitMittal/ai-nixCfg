@@ -4,10 +4,7 @@ in {
   programs.mcp = {
     enable = true;
     servers = {
-      deepwiki = {
-        type = "http";
-        url = "https://mcp.deepwiki.com/mcp";
-      };
+      deepwiki = import ./harnesses/_common/deepwiki.nix;
       octocode = {
         type = "stdio";
         command = bunxCommand "octocode-mcp" "octocode-mcp@latest";

@@ -51,6 +51,7 @@ jobs:
     - pkgs/**
     - modules/**
     - config/**
+    - cloud/**
   push:
     branches:
     - master
@@ -61,4 +62,5 @@ jobs:
     - pkgs/**
     - modules/**
     - config/**
+    - cloud/**
   workflow_dispatch: {}

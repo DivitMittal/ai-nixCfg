@@ -10,11 +10,12 @@ case "$profile" in
   infra) package=cloud-agent-tools-infra ;;
   *) echo "Choose core or infra" >&2; exit 1 ;;
 esac
-system=$(nix eval --impure --raw --expr builtins.currentSystem)
+system=$(nix eval --extra-experimental-features 'nix-command flakes' --impure --raw --expr builtins.currentSystem)
 case "$system" in x86_64-linux|aarch64-linux) ;; *) echo "Export on the target Linux architecture" >&2; exit 1;; esac
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
-nix build --option accept-flake-config false --out-link "$work/result" \
+nix build --extra-experimental-features 'nix-command flakes' --option accept-flake-config false \
+  --no-write-lock-file --out-link "$work/result" \
   "github:DivitMittal/ai-nixCfg/$revision#packages.$system.$package"
 result=$(readlink "$work/result")
 paths=$(nix-store --query --requisites "$result")
