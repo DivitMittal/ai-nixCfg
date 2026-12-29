@@ -8,7 +8,7 @@
 }: let
   ## mattn/bsky reads the app password from config-<profile>.json and has no
   ## password-file flag. Handles stay here; passwords stay in
-  ## infra-nixCfg-secrets. Activation decrypts them and writes the JSON
+  ## secrets. Activation decrypts them and writes the JSON
   ## outside the Nix store.
   profiles = {
     divitm = {
@@ -20,7 +20,7 @@
       secret = "comms/bsky/qezta.age";
     };
   };
-  secretsInput = inputs.infra-nixCfg-secrets or null;
+  secretsInput = inputs.secrets or null;
   fileFor = name: secretsInput + "/secrets/${name}";
   available =
     if secretsInput == null

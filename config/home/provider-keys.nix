@@ -14,7 +14,7 @@
     TREG_TOKEN = "ai/treg.age";
     ZAI_API_KEY = "ai/zai.age";
   };
-  fileFor = name: inputs.infra-nixCfg-secrets + "/secrets/${name}";
+  fileFor = name: inputs.secrets + "/secrets/${name}";
   available = lib.filterAttrs (_: name: builtins.pathExists (fileFor name)) providers;
   render = f: lib.concatStrings (lib.mapAttrsToList (var: name: f var config.age.secrets.${name}.path) available);
   shellInit = render (var: path: ''
@@ -23,7 +23,7 @@
     fi
   '');
 in {
-  config = lib.optionalAttrs (options ? age.secrets && inputs ? infra-nixCfg-secrets) {
+  config = lib.optionalAttrs (options ? age.secrets && inputs ? secrets) {
     age.secrets = lib.genAttrs (builtins.attrValues available) (name: {file = fileFor name;});
     programs = {
       bash.initExtra = lib.mkIf config.programs.bash.enable shellInit;

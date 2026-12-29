@@ -9,7 +9,7 @@
   inherit (lib) concatMapStrings concatStrings concatStringsSep escapeShellArg mapAttrs mapAttrsToList replaceStrings;
   ## toot keeps every login in one config.json. It also needs the instance
   ## OAuth app (client id and secret) next to each access token. Usernames
-  ## stay here; tokens and app credentials stay in infra-nixCfg-secrets.
+  ## stay here; tokens and app credentials stay in secrets.
   ## Activation decrypts them and writes the JSON outside the Nix store.
   ## `toot activate` and `toot login` last until the next switch, which
   ## rewrites this file.
@@ -41,7 +41,7 @@
   ## Account used when a command does not pass `--as`.
   active = "qezta";
 
-  secretsInput = inputs.infra-nixCfg-secrets or null;
+  secretsInput = inputs.secrets or null;
   fileFor = name: secretsInput + "/secrets/${name}";
   declared =
     mapAttrsToList (_: profile: profile.secret) profiles
