@@ -5,8 +5,8 @@
   options,
   ...
 }: {
-  config = lib.optionalAttrs (options ? age.secrets && inputs ? infra-nixCfg-secrets) {
-    age.secrets."ai/lightpanda.age".file = inputs.infra-nixCfg-secrets + "/secrets/ai/lightpanda.age";
+  config = lib.optionalAttrs (options ? age.secrets && inputs ? secrets) {
+    age.secrets."ai/lightpanda.age".file = inputs.secrets + "/secrets/ai/lightpanda.age";
 
     # The lightpanda-cloud MCP reads LP_TOKEN. Load it from the
     # decrypted file at shell startup so the value never enters the Nix store.

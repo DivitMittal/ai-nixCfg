@@ -5,8 +5,8 @@
   options,
   ...
 }: let
-  clientKey = inputs.infra-nixCfg-secrets + "/secrets/homelab/cliproxyapi-client.age";
-  hasClientKey = options ? age.secrets && inputs ? infra-nixCfg-secrets && builtins.pathExists clientKey;
+  clientKey = inputs.secrets + "/secrets/homelab/cliproxyapi-client.age";
+  hasClientKey = options ? age.secrets && inputs ? secrets && builtins.pathExists clientKey;
 in {
   config = lib.mkMerge [
     (lib.optionalAttrs hasClientKey {age.secrets.cliproxyapi-client.file = clientKey;})
