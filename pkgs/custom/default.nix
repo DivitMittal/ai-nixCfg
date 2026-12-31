@@ -24,6 +24,7 @@ in
     treg = pkgs.callPackage ./treg/package.nix {inherit sources;};
     treg-skills = pkgs.callPackage ./treg-skills/package.nix {inherit sources;};
     wacli = pkgs.callPackage ./wacli/package.nix {inherit sources;};
+    zeroclaw-bin = pkgs.callPackage ./zeroclaw/package.nix {};
     zoetrope = pkgs.callPackage ./zoetrope/package.nix {inherit sources;};
     cliproxy-antigravity = pkgs.callPackage ./cliproxy-antigravity/package.nix {inherit sources;};
     cliproxyapi-plus = pkgs.callPackage ./cliproxyapi-plus/package.nix {inherit sources;};

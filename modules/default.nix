@@ -13,6 +13,7 @@
       # Nixpkgs has no duetforge or jcode. Selective modules set these too; the
       # default import must as well, or enabling them fails to find a package.
       programs.duetforge.package = lib.mkDefault inputs.self.packages.${pkgs.stdenvNoCC.hostPlatform.system}.duetforge;
+      programs.zeroclaw.package = lib.mkDefault inputs.self.packages.${pkgs.stdenvNoCC.hostPlatform.system}.zeroclaw-bin;
       programs.jcode.package = lib.mkDefault inputs.self.packages.${pkgs.stdenvNoCC.hostPlatform.system}.jcode;
     };
 
@@ -34,6 +35,14 @@
     }: {
       imports = [./home/jcode.nix];
       programs.jcode.package = lib.mkDefault inputs.self.packages.${pkgs.stdenvNoCC.hostPlatform.system}.jcode;
+    };
+    zeroclaw = {
+      lib,
+      pkgs,
+      ...
+    }: {
+      imports = [./home/zeroclaw.nix];
+      programs.zeroclaw.package = lib.mkDefault inputs.self.packages.${pkgs.stdenvNoCC.hostPlatform.system}.zeroclaw-bin;
     };
     n8n = import ./home/n8n.nix;
     talon = {

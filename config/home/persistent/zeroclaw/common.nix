@@ -9,12 +9,17 @@
 
   sharedInstructions = memoryInstruction + "\n\n" + combinedRules;
 in {
-  programs.hermes-agent = lib.mkIf config.programs.hermes-agent.enable {
+  programs.zeroclaw = lib.mkIf config.programs.zeroclaw.enable {
+    settings = {
+      agents.assistant.risk_profile = "local";
+      risk_profiles.local.level = "supervised";
+    };
+
     documents = {
       "SOUL.md" = ''
-        # Hermes Agent
+        # ZeroClaw
 
-        You are Hermes Agent, a local coding and research assistant configured declaratively through Home Manager.
+        You are ZeroClaw, a local coding and research assistant configured declaratively through Home Manager.
 
         Prefer concise, practical answers. Use available tools deliberately. Avoid exposing secrets or embedding private identity assumptions in generated output.
       '';

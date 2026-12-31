@@ -7,7 +7,7 @@ applyTo: "**"
 
 ## OVERVIEW
 
-Nix flake with home-manager modules and personal configs for AI coding assistants (Claude Code, Codex, GitHub Copilot CLI, Gemini, OpenCode, OpenClaw, Crush), LLM CLI/workflow tools, and custom packages (wacli, discrawl). Uses flake-parts, home-manager, treefmt-nix, git-hooks, actions-nix, nix-direnv; imports customLib from infra-nixCfg for scanPaths.
+Nix flake with home-manager modules and personal configs for AI coding assistants (Claude Code, Codex, GitHub Copilot CLI, Gemini, OpenCode, OpenClaw, ZeroClaw, Crush), LLM CLI/workflow tools, and custom packages (wacli, discrawl). Uses flake-parts, home-manager, treefmt-nix, git-hooks, actions-nix, nix-direnv; imports customLib from infra-nixCfg for scanPaths.
 
 ## STRUCTURE
 
@@ -29,7 +29,7 @@ Nix flake with home-manager modules and personal configs for AI coding assistant
 | AI coding generators | config/home/harnesses/\_common/default.nix | Shared commands/skills/agents/rules library (pure data) |
 | Tool-specific generators | config/home/harnesses/{claude,codex,copilot,crush,gemini,opencode}/common.nix | Each owns its mk* generators |
 | Tool configs | config/home/harnesses/{claude,codex,copilot,crush,gemini,opencode}/ | Per-tool setup/settings/mcp/permissions |
-| Persistent harnesses | config/home/persistent/{hermes-agent,openclaw}/ | Always-on persistent agent setup |
+| Persistent harnesses | config/home/persistent/{zeroclaw,openclaw}/ | ZeroClaw is opt-in and starts no daemon |
 | CLI tools | config/home/cli/*.nix | aichat, fabric, vcs |
 | CI/formatting/hooks | flake/actions/*, flake/formatters.nix, flake/checks.nix | Render workflows via nix run .#render-workflows |
 

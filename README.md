@@ -38,7 +38,7 @@ are exported separately from the personal configuration composed on top of them.
 | Plane | Coverage |
 | --- | --- |
 | Interactive harnesses | [Claude Code](https://github.com/anthropics/claude-code), [Codex](https://github.com/openai/codex), [Copilot CLI](https://github.com/github/copilot-cli), [OpenCode](https://github.com/anomalyco/opencode), [Crush](https://github.com/charmbracelet/crush), [Antigravity CLI](https://antigravity.google/), [IBM Bob](https://bob.ibm.com/), [Pi](https://github.com/earendil-works/pi), [Kimi Code](https://github.com/MoonshotAI/kimi-cli), [Jcode](https://github.com/1jehuang/jcode) |
-| Persistent agents | [Hermes Agent](https://github.com/NousResearch/hermes-agent), [OpenClaw](https://github.com/openclaw/openclaw) |
+| Persistent agents | [ZeroClaw](docs/reference.md#zeroclaw) (opt-in), [OpenClaw](https://github.com/openclaw/openclaw) |
 | Tool protocol | [MCP](https://modelcontextprotocol.io/) registry with per-harness projection: repository documentation, code research, neural search, mobile UI automation |
 | Shared semantics | Commands, skills, subagents and rules from one content library |
 | Inference gateway | [CLIProxyAPI](https://github.com/kaitranntt/CLIProxyAPIPlus) client with OpenAI- and Anthropic-compatible surfaces |
