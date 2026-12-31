@@ -26,7 +26,13 @@
           if [ -x "$native" ]; then exec "$native" "$@"; fi
           exec ${customLib.mkBunxBin "grok" "@xai-official/grok@1.0.116"}/bin/grok "$@"
         ''
-      else customPkgs.grok;
+      ## The Linux package also ships agent/cursor-agent launchers, which
+      ## collide with cursor-cli. Expose only grok itself.
+      else
+        pkgs.runCommand "grok-${customPkgs.grok.version or "bin"}" {meta.mainProgram = "grok";} ''
+          mkdir -p $out/bin
+          ln -s ${customPkgs.grok}/bin/grok $out/bin/grok
+        '';
     ax =
       if isX86Darwin
       then customLib.mkBunxBin "ax" "github:yusukebe/ax"
