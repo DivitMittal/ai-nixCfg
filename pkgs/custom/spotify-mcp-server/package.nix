@@ -35,6 +35,17 @@ in
 
     nativeBuildInputs = [makeWrapper];
 
+    # New npm returns an object for pack --json, not the array the hook expects.
+    installPhase = ''
+      runHook preInstall
+      npm prune --omit=dev --ignore-scripts --offline
+      mkdir -p ${libexec} $out/bin
+      cp -r build node_modules package.json ${libexec}/
+      test -f ${libexec}/build/index.js
+      test -f ${libexec}/build/auth.js
+      runHook postInstall
+    '';
+
     postInstall = ''
       rm -f $out/bin/spotify-mcp
       makeWrapper ${lib.getExe nodejs_latest} $out/bin/spotify-mcp \

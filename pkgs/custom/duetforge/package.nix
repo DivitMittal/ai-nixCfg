@@ -1,6 +1,7 @@
 {
   lib,
   rustPlatform,
+  sqlite,
   sources,
 }: let
   source = sources.duetforge;
@@ -11,6 +12,12 @@ in
     inherit (source) src;
 
     cargoLock = source.cargoLock."Cargo.lock";
+
+    # duetforge-cli links against system libsqlite3.
+    buildInputs = [sqlite];
+
+    # Needs a real Chromium executable, which the build sandbox lacks.
+    checkFlags = ["--skip=virtual_display_validates_bounds_and_replaces_cdp_settings"];
 
     # 1. Upstream's client.rs computes euid() via /proc/<pid> with unwrap_or(0).
     #    macOS has no /proc, so euid() always returned 0 and rejected every
